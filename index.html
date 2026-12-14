@@ -158,6 +158,7 @@
       <label class="chave"><input type="checkbox" id="chk-limites" checked> Limites municipais</label>
       <label class="chave"><input type="checkbox" id="chk-lugares" checked> Lugares</label>
       <label class="chave"><input type="checkbox" id="chk-base" checked> Nomes do mapa base</label>
+      <label class="chave"><input type="checkbox" id="chk-verde" checked> Áreas verdes</label>
       <label class="chave"><input type="checkbox" id="chk-sombra" checked> Sombreado do relevo</label>
     </div>
   </section>
@@ -617,6 +618,19 @@
       console.error('Falha ao carregar agua_osm.geojson:', err);
     }
 
+    // Áreas verdes (OSM: parques, bosques, campos). Arquivo opcional, gerado pela consulta Overpass do README.
+    try {
+      const rv = await fetch('areas_verdes.geojson');
+      if (rv.ok) {
+        map.addSource('areas-verdes', { type: 'geojson', data: await rv.json() });
+        const antesSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+        map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas-verdes',
+          paint: { 'fill-color': '#cfdcc4', 'fill-opacity': 0.9 } }, antesSimbolo);
+      }
+    } catch (err) {
+      console.warn('areas_verdes.geojson não carregado:', err);
+    }
+
     // Camada própria: prédios com altura (OSM + estimativa do raster)
     let camadaPropria = false;
     let prediosNomes = null;
@@ -766,7 +780,7 @@
       'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
       'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
       ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
-    const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
+    const NOSSAS = ['areas-verdes', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     let temaAtual = 'claro';
     function aplicarTema(nome) {
       temaAtual = nome;
@@ -810,6 +824,7 @@
         set('limite-mascara', 'fill', 'fill-opacity', T.mascaraOp);
       }
       if (map.getLayer('sombreado')) set('sombreado', 'hillshade', 'hillshade-shadow-color', T.sombra);
+      if (map.getLayer('areas-verdes')) set('areas-verdes', 'fill', 'fill-color', nome === 'claro' ? '#cfdcc4' : '#1d3a2d');
       if (map.getLayer('limite-linha')) set('limite-linha', 'line', 'line-color', nome === 'claro' ? '#17555a' : '#8fd0c9');
       if (map.getLayer('lugares-rotulo')) set('lugares-rotulo', 'symbol', 'text-halo-color', nome === 'claro' ? '#ffffff' : '#12161b');
       if (map.getLayer('lugares-ponto')) set('lugares-ponto', 'circle', 'circle-stroke-color', nome === 'claro' ? '#ffffff' : '#12161b');
@@ -834,6 +849,7 @@
     'chk-base':    () => map.getStyle().layers
                            .filter(l => l.type === 'symbol' && !l.id.startsWith('lugares-'))
                            .map(l => l.id),
+    'chk-verde':   () => ['areas-verdes'],
     'chk-sombra':  () => ['sombreado']
   };
   Object.entries(GRUPOS_CAMADAS).forEach(([idCaixa, obterIds]) => {
