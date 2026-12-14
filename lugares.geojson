@@ -1,0 +1,3269 @@
+{
+  "type": "FeatureCollection",
+  "generator": "overpass-turbo",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
+  "timestamp": "2026-12-14T14:40:54Z",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/217914991",
+      "properties": {
+        "@id": "way/217914991",
+        "leisure": "park",
+        "name": "Área de Lazer \"Maria Dionete Morales\"",
+        "related_law": "https://www.legislacaodigital.com.br/RioDasPedras-SP/LeisOrdinarias/2551",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6132932,
+          -22.8556387
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/217914992",
+      "properties": {
+        "@id": "way/217914992",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6079715,
+          -22.8418877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/217914993",
+      "properties": {
+        "@id": "way/217914993",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6076925,
+          -22.8426367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/271152712",
+      "properties": {
+        "@id": "way/271152712",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5085548,
+          -22.9918784
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/271152714",
+      "properties": {
+        "@id": "way/271152714",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5281646,
+          -23.0190148
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/271152716",
+      "properties": {
+        "@id": "way/271152716",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5293175,
+          -23.0192647
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/271152724",
+      "properties": {
+        "@id": "way/271152724",
+        "addr:city": "Capivari",
+        "addr:postcode": "13.360-000",
+        "addr:street": "Rua Regente Feijó",
+        "addr:suburb": "Centro",
+        "garden:type": "public",
+        "leisure": "park",
+        "name": "Praça Doutor Cesário Motta",
+        "operator": "Prefeitura Municipal de Capivari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5036397,
+          -22.9998357
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/364449990",
+      "properties": {
+        "@id": "way/364449990",
+        "addr:street": "Rodovia do Açúcar",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "building": "roof",
+        "fuel:diesel": "yes",
+        "fuel:ethanol": "yes",
+        "fuel:gasoline": "yes",
+        "layer": "1",
+        "name": "Shell",
+        "opening_hours": "24/7",
+        "operator": "Posto Formigão",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4742107,
+          -22.9685702
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/447554396",
+      "properties": {
+        "@id": "way/447554396",
+        "amenity": "fuel",
+        "building": "roof",
+        "delivery": "no",
+        "fuel:diesel": "yes",
+        "fuel:ethanol": "yes",
+        "fuel:gasoline": "yes",
+        "layer": "1",
+        "name": "Posto Benfica",
+        "opening_hours": "24/7",
+        "operator": "Ipiranga",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4021941,
+          -23.0757727
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/482163444",
+      "properties": {
+        "@id": "way/482163444",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6717645,
+          -22.8336606
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/482163555",
+      "properties": {
+        "@id": "way/482163555",
+        "leisure": "park",
+        "name": "Praça \"Ana Luiza Bertassi\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6089894,
+          -22.8369452
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/482163582",
+      "properties": {
+        "@id": "way/482163582",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5942594,
+          -22.8321866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/494900106",
+      "properties": {
+        "@id": "way/494900106",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6111995,
+          -22.8341244
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/494907882",
+      "properties": {
+        "@id": "way/494907882",
+        "amenity": "bus_station",
+        "building": "transportation",
+        "bus": "yes",
+        "name": "Terminal Rodoviário de Rio das Pedras",
+        "public_transport": "station",
+        "tourist_bus": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6086595,
+          -22.8429242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/533015540",
+      "properties": {
+        "@id": "way/533015540",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5073375,
+          -23.0073762
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/533015544",
+      "properties": {
+        "@id": "way/533015544",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5052668,
+          -23.0088353
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/533023897",
+      "properties": {
+        "@id": "way/533023897",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.502715,
+          -22.9823061
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/533023905",
+      "properties": {
+        "@id": "way/533023905",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4983766,
+          -22.9789419
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/536961996",
+      "properties": {
+        "@id": "way/536961996",
+        "addr:city": "Mumbuca",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5653891,
+          -22.9334737
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/544868243",
+      "properties": {
+        "@id": "way/544868243",
+        "leisure": "park",
+        "name": "Praça Tancredo Neves",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3721106,
+          -23.0395616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/544868245",
+      "properties": {
+        "@id": "way/544868245",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3717696,
+          -23.042417
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/544926907",
+      "properties": {
+        "@id": "way/544926907",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3722161,
+          -23.0287998
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548257665",
+      "properties": {
+        "@id": "way/548257665",
+        "leisure": "park",
+        "name": "Praça Antonio Campos",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3724364,
+          -23.0425258
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548257666",
+      "properties": {
+        "@id": "way/548257666",
+        "addr:city": "Elias Fausto",
+        "addr:country": "BR",
+        "addr:housenumber": "171",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Ângelo Carnevalli",
+        "addr:suburb": "Centro",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "roman_catholic",
+        "name": "Paróquia São José",
+        "religion": "christian",
+        "start_date": "1935-12-15",
+        "website": "http://saojoseeliasfausto.com.br/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3742628,
+          -23.0438132
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548257667",
+      "properties": {
+        "@id": "way/548257667",
+        "leisure": "park",
+        "name": "Praça Tancredo Neves",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.374112,
+          -23.0436226
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548648749",
+      "properties": {
+        "@id": "way/548648749",
+        "addr:city": "Elias Fausto",
+        "addr:housenumber": "100",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Siqueira Campos",
+        "addr:suburb": "Centro",
+        "amenity": "townhall",
+        "building": "public",
+        "name": "Prefeitura Municipal de Elias Fausto",
+        "operator": "Prefeitura Municipal de Elias Fausto",
+        "phone": "+55 19 3821 8899",
+        "website": "http://www.site.eliasfausto.sp.gov.br/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3731138,
+          -23.0427825
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548699495",
+      "properties": {
+        "@id": "way/548699495",
+        "addr:city": "Elias Fausto",
+        "addr:country": "BR",
+        "addr:housenumber": "590",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Quinze de Novembro",
+        "addr:suburb": "Centro",
+        "amenity": "school",
+        "contact:phone": "+55 19 3821 2003",
+        "email": "e020941a@educacao.sp.gov.br",
+        "name": "Escola Estadual General Mascarenhas de Moraes",
+        "operator": "Secretaria da Educação do Estado de São Paulo",
+        "phone": "+55 19 3821 1331",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3767802,
+          -23.0448939
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548703131",
+      "properties": {
+        "@id": "way/548703131",
+        "addr:city": "Elias Fausto",
+        "addr:country": "BR",
+        "addr:housenumber": "354",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Abel de Camargo",
+        "addr:suburb": "Vila Camatari",
+        "amenity": "school",
+        "contact:phone": "+55 19 3821 1704",
+        "name": "Escola Municipal de Educação Básica Professora Rute Thoni Bergamo",
+        "phone": "+55 19 3821 1192",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.370955,
+          -23.0255944
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548703739",
+      "properties": {
+        "@id": "way/548703739",
+        "addr:city": "Elias Fausto",
+        "addr:country": "BR",
+        "addr:housenumber": "150",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Teófilo Maluf",
+        "addr:suburb": "Vila Camatari",
+        "amenity": "school",
+        "contact:phone": "+55 19 3821 2377",
+        "email": "educacaoeliasfausto@yahoo.com.br",
+        "name": "Escola Municipal de Educação Fundamental Professora Maria Cândida Alves Pinto",
+        "phone": "+55 19 3821 2002",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3709285,
+          -23.0261083
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548704643",
+      "properties": {
+        "@id": "way/548704643",
+        "addr:city": "Elias Fausto",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Suzano Aguiar",
+        "addr:suburb": "Centro",
+        "amenity": "school",
+        "name": "Escola Municipal Prefeito Lupércio Guedes Pinto (Titico)",
+        "note": "sem numeração",
+        "phone": "+55 19 3821 7174",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3678515,
+          -23.047243
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548704649",
+      "properties": {
+        "@id": "way/548704649",
+        "leisure": "stadium",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3674183,
+          -23.0477342
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/548706798",
+      "properties": {
+        "@id": "way/548706798",
+        "addr:city": "Elias Fausto",
+        "addr:country": "BR",
+        "addr:housenumber": "70",
+        "addr:postcode": "13350-000",
+        "addr:street": "Rua Iracema B.Juliani",
+        "addr:suburb": "Jardim Tornatore",
+        "amenity": "school",
+        "contact:phone": "+55 19 38211 680",
+        "email": "educacaoeliasfausto@yahoo.com.br",
+        "name": "Escola Municipal Gerardo Mário Tornatore",
+        "phone": "+55 19 3821 1396",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3675519,
+          -23.0360317
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/580205177",
+      "properties": {
+        "@id": "way/580205177",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3695419,
+          -23.0473186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/580207203",
+      "properties": {
+        "@id": "way/580207203",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3699721,
+          -23.0457538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/580257204",
+      "properties": {
+        "@id": "way/580257204",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3695966,
+          -23.0485931
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/580257205",
+      "properties": {
+        "@id": "way/580257205",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3740017,
+          -23.0418067
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/584816636",
+      "properties": {
+        "@id": "way/584816636",
+        "alt_name": "Igreja Matriz Sagrado Coração de Jesus",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "name": "Paróquia Sagrado Coração de Jesus",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6766219,
+          -22.8471272
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/584816637",
+      "properties": {
+        "@id": "way/584816637",
+        "leisure": "park",
+        "name": "Praça Nossa Senhora de Fátima",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6764546,
+          -22.8464639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/584816638",
+      "properties": {
+        "@id": "way/584816638",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6792257,
+          -22.8426437
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/588229561",
+      "properties": {
+        "@id": "way/588229561",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3709277,
+          -23.0344862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/588229562",
+      "properties": {
+        "@id": "way/588229562",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3732755,
+          -23.0416605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/614764694",
+      "properties": {
+        "@id": "way/614764694",
+        "alt_name": "Estádio Municipal Carlos Colnaghi",
+        "check_date": "2025-05-04",
+        "leisure": "stadium",
+        "name": "Arena Capivari",
+        "sport": "soccer",
+        "wikidata": "Q10277181",
+        "wikipedia": "pt:Arena Capivari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5143793,
+          -22.9939057
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/660258064",
+      "properties": {
+        "@id": "way/660258064",
+        "amenity": "place_of_worship",
+        "building": "chapel",
+        "denomination": "roman_catholic",
+        "name": "Capela Santa Cruz",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5050782,
+          -22.9952808
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/660261310",
+      "properties": {
+        "@id": "way/660261310",
+        "fixme": "name",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5065818,
+          -22.9958466
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/664140297",
+      "properties": {
+        "@id": "way/664140297",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.513488,
+          -23.0052554
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/664140302",
+      "properties": {
+        "@id": "way/664140302",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5165751,
+          -23.0095247
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/664140344",
+      "properties": {
+        "@id": "way/664140344",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5095833,
+          -23.0146178
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/664140362",
+      "properties": {
+        "@id": "way/664140362",
+        "access": "private",
+        "leisure": "garden",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4982189,
+          -23.0133068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/667352457",
+      "properties": {
+        "@id": "way/667352457",
+        "alt_name": "Praça da Matriz",
+        "leisure": "park",
+        "name": "Praça Donato Marino Neto - Natim Marino",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.606921,
+          -22.8436365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/667352458",
+      "properties": {
+        "@id": "way/667352458",
+        "addr:street": "Ladeira José Leite de Negreiros",
+        "amenity": "police",
+        "building": "warehouse",
+        "description": "Antigo armazém ferroviário. A estação foi demolida em 1984.",
+        "name": "Guarda Municipal",
+        "old_name": "Antigo Armazém da Estação Rio das Pedras",
+        "website": "http://www.estacoesferroviarias.com.br/r/riopedras.htm",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.60795,
+          -22.84415
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/667352459",
+      "properties": {
+        "@id": "way/667352459",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "name": "Paróquia Bom Jesus",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6067356,
+          -22.8437352
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/681472832",
+      "properties": {
+        "@id": "way/681472832",
+        "leisure": "park",
+        "name": "Área de Lazer Gennati Soave",
+        "related_law": "https://www.legislacaodigital.com.br/RioDasPedras-SP/LeisOrdinarias/2430",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6038798,
+          -22.8516805
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/684164094",
+      "properties": {
+        "@id": "way/684164094",
+        "addr:hamlet": "Sete Fogões",
+        "amenity": "place_of_worship",
+        "building": "chapel",
+        "denomination": "roman_catholic",
+        "name": "Capela da Santa Cruz",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6094396,
+          -23.0934826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/684180162",
+      "properties": {
+        "@id": "way/684180162",
+        "addr:hamlet": "Sete Fogões",
+        "addr:suburb": "Sete Fogões",
+        "amenity": "school",
+        "name": "Escola Municipal Lázaro Aguirre Siqueira Filho",
+        "official_name": "Escola Municipal de Ensino Básico Lázaro Aguirre de Siqueira Filho",
+        "operator": "Prefeitura Municipal de Tietê",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.61164,
+          -23.0936826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/684180405",
+      "properties": {
+        "@id": "way/684180405",
+        "amenity": "community_centre",
+        "building": "civic",
+        "community_centre": "parish_hall",
+        "name": "Barracão de festas do Bairro Sete Fogões",
+        "operator": "Capela da Santa Cruz",
+        "operator:type": "religious",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6093339,
+          -23.0936755
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/696000926",
+      "properties": {
+        "@id": "way/696000926",
+        "addr:street": "Rua Papa João Paulo II",
+        "alt_name": "UBS Bairro Sete Fogões",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "healthcare:speciality": "general",
+        "name": "Unidade Básica de Saúde Angelo Uliara",
+        "ref:CNES": "2062992",
+        "short_name": "UBS Angelo Uliara",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6087524,
+          -23.0937108
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/698939523",
+      "properties": {
+        "@id": "way/698939523",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "name": "Igreja de São João Batista",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6701889,
+          -23.0738408
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/792238999",
+      "properties": {
+        "@id": "way/792238999",
+        "name": "Hotel Gran Tour",
+        "operator": "Gran Tour",
+        "tourism": "hotel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4789606,
+          -22.9937628
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/792239009",
+      "properties": {
+        "@id": "way/792239009",
+        "amenity": "townhall",
+        "building": "public",
+        "name": "Palácio 10 de Julho",
+        "operator": "Câmara Municipal de Capivari",
+        "townhall:type": "city",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4752921,
+          -22.9944578
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/792556216",
+      "properties": {
+        "@id": "way/792556216",
+        "amenity": "fuel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4513915,
+          -23.018043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801849103",
+      "properties": {
+        "@id": "way/801849103",
+        "amenity": "school",
+        "name": "Escola Professor Antônio do Amaral Mello",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6738886,
+          -22.8447644
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801849104",
+      "properties": {
+        "@id": "way/801849104",
+        "amenity": "community_centre",
+        "building": "civic",
+        "name": "Centro Comunitário",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6739494,
+          -22.845186
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801851329",
+      "properties": {
+        "@id": "way/801851329",
+        "addr:housenumber": "151",
+        "addr:postcode": "13440-000",
+        "addr:street": "Rua Fermiano Rodrigues da Silva",
+        "addr:suburb": "Centro",
+        "amenity": "school",
+        "contact:phone": "+55 19 3439 2289",
+        "name": "CIEMS Professor Roque Névio Fioravante",
+        "phone": "+55 19 3439 1665",
+        "ref": "35246384",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.673055,
+          -22.8478649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801851332",
+      "properties": {
+        "@id": "way/801851332",
+        "leisure": "park",
+        "name": "Praça do Jardim Palmares",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6757372,
+          -22.8505764
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801851334",
+      "properties": {
+        "@id": "way/801851334",
+        "leisure": "park",
+        "name": "Praça Estela Mandro Angeleli",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6794062,
+          -22.8487653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801862226",
+      "properties": {
+        "@id": "way/801862226",
+        "amenity": "townhall",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6757315,
+          -22.8464148
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801862228",
+      "properties": {
+        "@id": "way/801862228",
+        "amenity": "school",
+        "name": "Escola Municipal Nossa Senhora Aparecida",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6825354,
+          -22.8422356
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/801862230",
+      "properties": {
+        "@id": "way/801862230",
+        "leisure": "park",
+        "name": "Área Verde \"Nossa Senhora Aparecida 2\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6825558,
+          -22.8405163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/817397155",
+      "properties": {
+        "@id": "way/817397155",
+        "amenity": "school",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6776421,
+          -22.8464495
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/838392179",
+      "properties": {
+        "@id": "way/838392179",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "fixme": "adicionar nome, religião e denominação",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6748618,
+          -23.1215164
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/841491741",
+      "properties": {
+        "@id": "way/841491741",
+        "leisure": "sports_centre",
+        "name": "Ginásio Show de Bola",
+        "sport": "soccer",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.616106,
+          -22.8552235
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/940218396",
+      "properties": {
+        "@id": "way/940218396",
+        "leisure": "park",
+        "name": "Praça do Cristo",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5055314,
+          -22.9826551
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/961135573",
+      "properties": {
+        "@id": "way/961135573",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5804099,
+          -22.828596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996044",
+      "properties": {
+        "@id": "way/988996044",
+        "leisure": "park",
+        "name": "Praça Vice-Prefeito Décio Orestes Limongi",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6064983,
+          -22.8442569
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996045",
+      "properties": {
+        "@id": "way/988996045",
+        "leisure": "park",
+        "name": "Praça Leonel Giovanini",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6044616,
+          -22.8429947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996046",
+      "properties": {
+        "@id": "way/988996046",
+        "leisure": "park",
+        "name": "Praça Paulo Pascon",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6050534,
+          -22.8465639
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996048",
+      "properties": {
+        "@id": "way/988996048",
+        "leisure": "park",
+        "name": "Praça “Luíza Brugnaro Bortolam”",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6058912,
+          -22.8383015
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996049",
+      "properties": {
+        "@id": "way/988996049",
+        "leisure": "park",
+        "name": "Praça da Bíblia Pastor José Pedro de Alcântara Neto",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6076324,
+          -22.8392811
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996057",
+      "properties": {
+        "@id": "way/988996057",
+        "leisure": "park",
+        "name": "Área de Lazer  Maria Lúcia de Moraes Rocha - Vovó Tita",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6123533,
+          -22.8521511
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996058",
+      "properties": {
+        "@id": "way/988996058",
+        "leisure": "park",
+        "name": "Praça \"Sargento Pedro Salgado\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6087348,
+          -22.8464734
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996059",
+      "properties": {
+        "@id": "way/988996059",
+        "leisure": "park",
+        "name": "Praça \"Paulo Penatti\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6057923,
+          -22.845428
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996062",
+      "properties": {
+        "@id": "way/988996062",
+        "leisure": "park",
+        "name": "Praça \"Francisco Manesco\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6075197,
+          -22.8491927
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996063",
+      "properties": {
+        "@id": "way/988996063",
+        "leisure": "park",
+        "name": "Praça de Esportes Antônio Arthuso",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.611446,
+          -22.8529094
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/988996064",
+      "properties": {
+        "@id": "way/988996064",
+        "leisure": "park",
+        "name": "Praça \"João Schiavolim Filho\"",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6069835,
+          -22.8346374
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/992561345",
+      "properties": {
+        "@id": "way/992561345",
+        "addr:street": "Avenida dos Operários",
+        "leisure": "park",
+        "name": "Praça Luiz Dutra",
+        "related_law": "https://www.legislacaodigital.com.br/RioDasPedras-SP/LeisOrdinarias/1545",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6082297,
+          -22.8423441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1109708534",
+      "properties": {
+        "@id": "way/1109708534",
+        "building": "yes",
+        "disused:railway": "station",
+        "historic": "yes",
+        "name": "Estação Capivari",
+        "wikidata": "Q115015269",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5061612,
+          -23.0046732
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1128052289",
+      "properties": {
+        "@id": "way/1128052289",
+        "amenity": "bus_station",
+        "bus": "yes",
+        "name": "Rodoviária de Capivari",
+        "public_transport": "station",
+        "tourist_bus": "yes",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5032992,
+          -22.9961566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1128055759",
+      "properties": {
+        "@id": "way/1128055759",
+        "amenity": "clinic",
+        "building": "yes",
+        "healthcare": "clinic",
+        "name": "UBS Engenho Velho",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5175969,
+          -22.9912206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1182390844",
+      "properties": {
+        "@id": "way/1182390844",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4868077,
+          -22.826145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1198435415",
+      "properties": {
+        "@id": "way/1198435415",
+        "area": "yes",
+        "historic": "yes",
+        "name": "Quilombo de Capivari",
+        "website": "https://capivari.sp.gov.br/portal/cidade/pontos-turisticos",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4030817,
+          -22.9854261
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319353",
+      "properties": {
+        "@id": "way/1223319353",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4895468,
+          -22.9798566
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319355",
+      "properties": {
+        "@id": "way/1223319355",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4874795,
+          -22.9799513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319360",
+      "properties": {
+        "@id": "way/1223319360",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4901262,
+          -22.9803024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319361",
+      "properties": {
+        "@id": "way/1223319361",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4911293,
+          -22.9804295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319362",
+      "properties": {
+        "@id": "way/1223319362",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4893014,
+          -22.9798924
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319363",
+      "properties": {
+        "@id": "way/1223319363",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4889983,
+          -22.980043
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319364",
+      "properties": {
+        "@id": "way/1223319364",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4900778,
+          -22.9807828
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319365",
+      "properties": {
+        "@id": "way/1223319365",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4904257,
+          -22.9808163
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1223319366",
+      "properties": {
+        "@id": "way/1223319366",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4904811,
+          -22.9802674
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1259017494",
+      "properties": {
+        "@id": "way/1259017494",
+        "amenity": "school",
+        "name": "EICAP Dirceu Ortolani Stein",
+        "operator": "Prefeitura de Capivari",
+        "operator:type": "public",
+        "website": "https://www.facebook.com/p/Eicap-Dirceu-Ortolani-Stein-100062628033152",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.504915,
+          -22.9829844
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1320516424",
+      "properties": {
+        "@id": "way/1320516424",
+        "addr:street": "Avenida Pio XII",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "building": "roof",
+        "fuel:etanol_comum": "yes",
+        "fuel:gasoline_87": "yes",
+        "name": "Shell",
+        "self_service": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5222977,
+          -23.0070146
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1320516425",
+      "properties": {
+        "@id": "way/1320516425",
+        "addr:street": "Avenida Pio XII",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "building": "roof",
+        "name": "Shell",
+        "self_service": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5220911,
+          -23.0067516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1320744359",
+      "properties": {
+        "@id": "way/1320744359",
+        "addr:postcode": "13370-053",
+        "addr:street": "Rua IV Centenário",
+        "addr:suburb": "Centro",
+        "amenity": "townhall",
+        "building": "public",
+        "name": "Camâra Municipal de Rafard",
+        "townhall:type": "city",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5319262,
+          -23.0166472
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343799022",
+      "properties": {
+        "@id": "way/1343799022",
+        "addr:street": "Avenida Prefeito Nicolau Marino",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "name": "Paróquia São Judas Tadeu",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6189433,
+          -22.8576316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343799024",
+      "properties": {
+        "@id": "way/1343799024",
+        "addr:street": "Rua Silvio Severino",
+        "amenity": "school",
+        "religion": "none",
+        "short_name": "Escola Municipal Professora Immaculada Greco Civolani",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6221297,
+          -22.8576004
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343807920",
+      "properties": {
+        "@id": "way/1343807920",
+        "leisure": "park",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5285801,
+          -23.0222265
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343812885",
+      "properties": {
+        "@id": "way/1343812885",
+        "addr:street": "Rua IV Centenário",
+        "addr:suburb": "Centro",
+        "amenity": "police",
+        "building": "yes",
+        "name": "Delegacia de Polícia de Rafard",
+        "operator": "Polícia Civil do Estado de São Paulo",
+        "operator:wikidata": "Q10350993",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5299019,
+          -23.0157301
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343812887",
+      "properties": {
+        "@id": "way/1343812887",
+        "addr:street": "Avenida Doutor José Soares de Faria",
+        "addr:suburb": "Centro",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "baptist",
+        "name": "Igreja Batista Nova Aliança",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5296362,
+          -23.0146173
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343812888",
+      "properties": {
+        "@id": "way/1343812888",
+        "addr:postcode": "13370-033",
+        "addr:street": "Avenida Doutor José Soares de Faria",
+        "addr:suburb": "Centro",
+        "amenity": "school",
+        "name": "E.E. Professora Jeni Apprilante",
+        "operator": "Secretaria da Educação do Estado de São Paulo",
+        "operator:type": "government",
+        "operator:wikidata": "Q10369245",
+        "religion": "none",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5303519,
+          -23.0150558
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343812892",
+      "properties": {
+        "@id": "way/1343812892",
+        "addr:postcode": "13370-047",
+        "addr:street": "Rua Marechal Deodoro da Fonseca",
+        "addr:suburb": "Centro",
+        "amenity": "school",
+        "name": "Escola Municipal Professora Josefina Chiari Borghesi",
+        "religion": "none",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5308523,
+          -23.0154898
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343816037",
+      "properties": {
+        "@id": "way/1343816037",
+        "addr:postcode": "13370-047",
+        "addr:street": "Rua Marechal Deodoro da Fonseca",
+        "addr:suburb": "Centro",
+        "amenity": "kindergarten",
+        "name": "EMEI Enzo Henrique Vieira",
+        "religion": "none",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.531279,
+          -23.015832
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343816040",
+      "properties": {
+        "@id": "way/1343816040",
+        "addr:housenumber": "100",
+        "addr:street": "Praça da Independência",
+        "addr:suburb": "Centro",
+        "amenity": "townhall",
+        "building": "public",
+        "opening_hours": "Mo-Fr 08:00-17:00; PH off",
+        "phone": "+55 19 3496 7520",
+        "website": "https://rafard.sp.gov.br/",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5310455,
+          -23.0140197
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343816041",
+      "properties": {
+        "@id": "way/1343816041",
+        "leisure": "park",
+        "name": "Praça da Independência",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5309635,
+          -23.0140624
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343860107",
+      "properties": {
+        "@id": "way/1343860107",
+        "addr:street": "Rua Eugênio Tezotto",
+        "amenity": "school",
+        "religion": "none",
+        "short_name": "E.M. Professor Aurélio Sotto",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5329335,
+          -23.0225826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1343866221",
+      "properties": {
+        "@id": "way/1343866221",
+        "addr:housenumber": "537",
+        "addr:street": "Rua Pedro Turatti",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "pentecostal",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5279953,
+          -23.0224392
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352144513",
+      "properties": {
+        "@id": "way/1352144513",
+        "addr:street": "Avenida Elias Cândido Ayres",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "building": "roof",
+        "fuel:etanol_comum": "yes",
+        "fuel:gasoline_87": "yes",
+        "name": "Shell",
+        "self_service": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6088454,
+          -22.8435548
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352144516",
+      "properties": {
+        "@id": "way/1352144516",
+        "addr:street": "Rua João Augusti",
+        "building": "yes",
+        "name": "Elite Hotel",
+        "phone": "+55 19 3493 2590",
+        "tourism": "hotel",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6179251,
+          -22.839047
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352144517",
+      "properties": {
+        "@id": "way/1352144517",
+        "addr:street": "Rua Helena Gerônimo da Silveira",
+        "amenity": "fuel",
+        "building": "roof",
+        "fuel:etanol_comum": "yes",
+        "fuel:ethanol": "yes",
+        "fuel:gasoline_87": "yes",
+        "fuel:octane_87": "yes",
+        "name": "GD Posto",
+        "self_service": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6139108,
+          -22.8432086
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352144518",
+      "properties": {
+        "@id": "way/1352144518",
+        "addr:street": "Rua Antonio Martins",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6139686,
+          -22.843601
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352144519",
+      "properties": {
+        "@id": "way/1352144519",
+        "addr:housenumber": "10",
+        "addr:postcode": "13390-049",
+        "addr:street": "Ladeira José Leite de Negreiros",
+        "amenity": "townhall",
+        "building": "public",
+        "email": "contato@riodaspedras.sp.gov.br",
+        "name": "Prefeitura de Rio das Pedras",
+        "opening_hours": "Mo-Fr 08:00-17:00; PH off",
+        "phone": "+55 19 3493 9490",
+        "smoking": "outside",
+        "website": "https://www.riodaspedras.sp.gov.br/index.php",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.608117,
+          -22.84358
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352232406",
+      "properties": {
+        "@id": "way/1352232406",
+        "addr:street": "Avenida dos Operários",
+        "amenity": "fuel",
+        "building": "roof",
+        "fuel:etanol_comum": "yes",
+        "fuel:gasoline_87": "yes",
+        "self_service": "no",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6081748,
+          -22.8407657
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1352232408",
+      "properties": {
+        "@id": "way/1352232408",
+        "addr:city": "Rio das Pedras",
+        "addr:housenumber": "27",
+        "addr:postcode": "13390-100",
+        "addr:street": "Rua Doutor Resk Coury",
+        "amenity": "school",
+        "barrier": "wall",
+        "name": "E.E Professor Manoel Costa Neves",
+        "operator": "Governo do Estado de São Paulo",
+        "operator:type": "government",
+        "operator:wikidata": "Q10290787",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6016177,
+          -22.8430723
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1427545957",
+      "properties": {
+        "@id": "way/1427545957",
+        "addr:city": "Rio das Pedras",
+        "addr:street": "Rua Prudente de Moraes",
+        "amenity": "bank",
+        "brand": "Banco Santander",
+        "brand:wikidata": "Q6496310",
+        "building": "yes",
+        "name": "Banco Santander",
+        "official_name": "Santander Group",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6072349,
+          -22.8430024
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1427545958",
+      "properties": {
+        "@id": "way/1427545958",
+        "addr:city": "Rio das Pedras",
+        "addr:street": "Rua Prudente de Moraes",
+        "amenity": "bank",
+        "branch": "economica",
+        "brand": "Caixa Econômica Federal",
+        "brand:wikidata": "Q835283",
+        "building": "yes",
+        "name": "Caixa Econômica Federal",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6066091,
+          -22.8425959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1427545959",
+      "properties": {
+        "@id": "way/1427545959",
+        "addr:city": "Rio das Pedras",
+        "addr:street": "Rua Prudente de Moraes",
+        "amenity": "bank",
+        "branch": "Cocre",
+        "brand": "Sicoob",
+        "brand:wikidata": "Q28679754",
+        "building": "yes",
+        "name": "Sicoob",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6058785,
+          -22.8421513
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1427545960",
+      "properties": {
+        "@id": "way/1427545960",
+        "addr:city": "Rio das Pedras",
+        "addr:street": "Rua Prudente de Moraes",
+        "amenity": "bank",
+        "brand": "Banco do Brasil",
+        "brand:wikidata": "Q610817",
+        "building": "yes",
+        "name": "Banco do Brasil",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6054767,
+          -22.8418494
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1427545962",
+      "properties": {
+        "@id": "way/1427545962",
+        "addr:city": "Rio das Pedras",
+        "addr:street": "Rua Prudente de Moraes",
+        "amenity": "bank",
+        "brand": "Bradesco",
+        "brand:wikidata": "Q806181",
+        "building": "yes",
+        "name": "Bradesco",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6047184,
+          -22.8417158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1428864774",
+      "properties": {
+        "@id": "way/1428864774",
+        "addr:city": "Capivari",
+        "addr:street": "Rua Barão do Rio Branco",
+        "amenity": "townhall",
+        "building": "public",
+        "height": "14",
+        "name": "Prefeitura Municipal de Capívari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5043563,
+          -22.9985948
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1451337623",
+      "properties": {
+        "@id": "way/1451337623",
+        "addr:city": "Saltinho",
+        "addr:street": "Rodovia Cornélio Pires",
+        "amenity": "fuel",
+        "brand": "Ale",
+        "brand:wikidata": "Q9600717",
+        "building": "roof",
+        "height": "5.5",
+        "layer": "1",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6810783,
+          -22.8460377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1454190673",
+      "properties": {
+        "@id": "way/1454190673",
+        "addr:city": "Mombuca",
+        "addr:street": "Rua Amadeu Amaral",
+        "amenity": "townhall",
+        "building": "public",
+        "name": "Prefeitura Municipal Mombuca",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5662234,
+          -22.929321
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1454190674",
+      "properties": {
+        "@id": "way/1454190674",
+        "amenity": "fuel",
+        "building": "roof",
+        "height": "5.5",
+        "layer": "1",
+        "name": "Auto Posto GD",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.562747,
+          -22.9311959
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1454190676",
+      "properties": {
+        "@id": "way/1454190676",
+        "addr:city": "Mombuca",
+        "addr:housenumber": "565",
+        "addr:street": "Rua XV de Novembro",
+        "amenity": "school",
+        "barrier": "wall",
+        "education": "school",
+        "name": "EMEF Professora Argentina Francês",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5661044,
+          -22.9272947
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1454190680",
+      "properties": {
+        "@id": "way/1454190680",
+        "addr:city": "Mombuca",
+        "addr:housenumber": "585",
+        "addr:street": "Rua XV de Novembro",
+        "amenity": "school",
+        "barrier": "wall",
+        "name": "E.E Bispo Dom Mateus",
+        "operator": "Secretaria da Educação do Estado de São Paulo",
+        "operator:type": "government",
+        "operator:wikidata": "Q10369245",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5662882,
+          -22.9269285
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1454190684",
+      "properties": {
+        "@id": "way/1454190684",
+        "addr:city": "Mombuca",
+        "addr:street": "Rua XV de Novembro",
+        "amenity": "kindergarten",
+        "barrier": "wall",
+        "education": "kindergarten",
+        "name": "CMEI Eunice Caproni de Oliveira",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5663453,
+          -22.9264414
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1462609865",
+      "properties": {
+        "@id": "way/1462609865",
+        "addr:city": "Rio das Pedras",
+        "addr:housenumber": "520",
+        "addr:street": "Avenida Doutor Ademar de Barros",
+        "amenity": "library",
+        "building": "public",
+        "name": "Biblioteca Municipal",
+        "opening_hours": "5",
+        "roof:colour": "#ff8000",
+        "roof:height": "1,5",
+        "roof:shape": "hipped",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6022733,
+          -22.8426295
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1475177356",
+      "properties": {
+        "@id": "way/1475177356",
+        "addr:city": "Capivari",
+        "addr:street": "Rua Bento Dias",
+        "addr:suburb": "305",
+        "amenity": "pharmacy",
+        "building": "yes",
+        "healthcare": "pharmacy",
+        "name": "Farmácia Unimed Capivari",
+        "phone": "+55 19 99516-5330",
+        "website": "https://www.unimed.coop.br/site/web/capivari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5021783,
+          -22.9992739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1475177357",
+      "properties": {
+        "@id": "way/1475177357",
+        "addr:city": "Capivari",
+        "addr:housenumber": "778",
+        "addr:street": "Rua Regente Feijó",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Hospital Unimed Capivari",
+        "phone": "+55 19 3492 9777",
+        "website": "https://www.unimed.coop.br/site/web/capivari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5026957,
+          -22.9952538
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1475177358",
+      "properties": {
+        "@id": "way/1475177358",
+        "amenity": "school",
+        "education": "school",
+        "name": "Escola Estadual Padre Fabiano José Moreira Camargo",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5036442,
+          -22.9952573
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1475177361",
+      "properties": {
+        "@id": "way/1475177361",
+        "addr:city": "Capivari",
+        "addr:postcode": "13.360-000",
+        "addr:street": "Rua Regente Feijó",
+        "addr:suburb": "Centro",
+        "garden:type": "public",
+        "leisure": "park",
+        "name": "Praça Rodrigues de Abreu",
+        "operator": "Prefeitura Municipal de Capivari",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5025583,
+          -22.9998543
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1495755395",
+      "properties": {
+        "@id": "way/1495755395",
+        "amenity": "place_of_worship",
+        "building": "church",
+        "denomination": "roman_catholic",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.506907,
+          -23.1351535
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1495860228",
+      "properties": {
+        "@id": "way/1495860228",
+        "addr:street": "Estrada Municipal Antônio Butinhão",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "pentecostal",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5375921,
+          -23.1107232
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1495865491",
+      "properties": {
+        "@id": "way/1495865491",
+        "addr:street": "Estrada Municipal Luiz Alcalá",
+        "amenity": "place_of_worship",
+        "building": "chapel",
+        "denomination": "roman_catholic",
+        "name": "Capela Nossa Senhora da Paz",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.540056,
+          -23.1172671
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1570539760",
+      "properties": {
+        "@id": "way/1570539760",
+        "addr:street": "Rua Custódio Carnelós",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "pentecostal",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6045642,
+          -23.0945767
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1570539761",
+      "properties": {
+        "@id": "way/1570539761",
+        "addr:street": "Rua 2",
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "denomination": "pentecostal",
+        "name": "Assembleia de Deus",
+        "religion": "christian",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6053896,
+          -23.0942224
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1581690517",
+      "properties": {
+        "@id": "way/1581690517",
+        "tourism": "guest_house",
+        "@geometry": "center"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6815864,
+          -23.1381782
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/6013039952",
+      "properties": {
+        "@id": "node/6013039952",
+        "amenity": "police"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4607124,
+          -22.9950954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8256139988",
+      "properties": {
+        "@id": "node/8256139988",
+        "addr:housenumber": "60",
+        "addr:postcode": "13390-172",
+        "addr:street": "Rua São Vicente de Paulo",
+        "amenity": "hospital",
+        "healthcare": "hospital",
+        "name": "Hospital Municipal  Rio das Pedras",
+        "phone": "+55 19 3493 2406",
+        "ref:CNES": "2766167",
+        "ref:vatin": "BR33726472000770"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.6082088,
+          -22.8469167
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707878536",
+      "properties": {
+        "@id": "node/8707878536",
+        "artwork_type": "statue",
+        "name": "Cristo",
+        "tourism": "artwork"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5055174,
+          -22.982696
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707878537",
+      "properties": {
+        "@id": "node/8707878537",
+        "amenity": "place_of_worship",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.50488,
+          -22.9824101
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707909823",
+      "properties": {
+        "@id": "node/8707909823",
+        "amenity": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5002611,
+          -22.9818835
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707909824",
+      "properties": {
+        "@id": "node/8707909824",
+        "amenity": "school"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4907174,
+          -22.9764935
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707919859",
+      "properties": {
+        "@id": "node/8707919859",
+        "amenity": "place_of_worship",
+        "name": "Congregação Cristã no Brasil",
+        "religion": "christian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4842862,
+          -22.9847665
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/8707921546",
+      "properties": {
+        "@id": "node/8707921546",
+        "amenity": "school",
+        "name": "EMEI Emília Benvenuto Ortolani"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5021433,
+          -22.9830335
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/9261864659",
+      "properties": {
+        "@id": "node/9261864659",
+        "amenity": "place_of_worship",
+        "denomination": "catholic",
+        "name": "Igreja Matriz de São João Batista",
+        "religion": "christian"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.502438,
+          -23.0011442
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10152107289",
+      "properties": {
+        "@id": "node/10152107289",
+        "amenity": "fuel"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5045297,
+          -23.0051195
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10248483034",
+      "properties": {
+        "@id": "node/10248483034",
+        "amenity": "fuel",
+        "brand": "BR",
+        "brand:wikidata": "Q4836468",
+        "name": "Posto Petrobras",
+        "operator": "Auto Posto Bela Vista"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4953974,
+          -23.0158017
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10248483035",
+      "properties": {
+        "@id": "node/10248483035",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "name": "Shell"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5117109,
+          -23.0277649
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/10248522404",
+      "properties": {
+        "@id": "node/10248522404",
+        "amenity": "fuel",
+        "brand": "BR",
+        "brand:wikidata": "Q4836468",
+        "name": "BR"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5114808,
+          -22.9917259
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/12433855774",
+      "properties": {
+        "@id": "node/12433855774",
+        "addr:housenumber": "217",
+        "addr:street": "Rua Nadalina Pellegrini Lucchi",
+        "amenity": "place_of_worship",
+        "denomination": "umbandista",
+        "name": "Tenda de Umbanda Caboclo Samambaia e Vó Joana",
+        "religion": "matriz_africana"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5270679,
+          -23.0151598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13689961937",
+      "properties": {
+        "@id": "node/13689961937",
+        "amenity": "police",
+        "name": "Delegacia do Município de Elias Fausto",
+        "operator": "Polícia Civil do Estado de São Paulo",
+        "operator:wikidata": "Q10350993",
+        "short_name": "Delegacia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3667326,
+          -23.0441122
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13689961938",
+      "properties": {
+        "@id": "node/13689961938",
+        "amenity": "police",
+        "landuse": "military",
+        "military": "police",
+        "name": "Polícia Militar",
+        "operator": "Polícia Militar do Estado de São Paulo",
+        "operator:short": "PMESP",
+        "operator:wikidata": "Q10351025"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3794036,
+          -23.0468774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13689961939",
+      "properties": {
+        "@id": "node/13689961939",
+        "amenity": "police",
+        "name": "Guarda Civil Municipal"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3712731,
+          -23.0433774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13714889343",
+      "properties": {
+        "@id": "node/13714889343",
+        "amenity": "police",
+        "name": "Delegacia do Município de Capivari",
+        "operator": "Polícia Civil do Estado de São Paulo",
+        "operator:wikidata": "Q10350993",
+        "short_name": "Delegacia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5068651,
+          -22.9975987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13714889344",
+      "properties": {
+        "@id": "node/13714889344",
+        "amenity": "police",
+        "name": "Delegacia de Defesa da Mulher",
+        "operator": "Polícia Civil do Estado de São Paulo",
+        "operator:wikidata": "Q10350993",
+        "short_name": "DDM"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.5069214,
+          -22.997598
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13714998927",
+      "properties": {
+        "@id": "node/13714998927",
+        "amenity": "police",
+        "landuse": "military",
+        "military": "police",
+        "name": "Polícia Militar - 2ª Cia. do 10º BPM/I - CPI-9",
+        "operator": "Polícia Militar do Estado de São Paulo",
+        "operator:short": "PMESP",
+        "operator:wikidata": "Q10351025"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4863965,
+          -22.9966678
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/13715004709",
+      "properties": {
+        "@id": "node/13715004709",
+        "amenity": "police",
+        "name": "Guarda Civil",
+        "operator": "Secretaria da Segurança Pública do Estado de São Paulo",
+        "operator:wikidata": "Q10295162"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.4849341,
+          -22.9965012
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14306759375",
+      "properties": {
+        "@id": "node/14306759375",
+        "amenity": "fuel",
+        "name": "Posto São José"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3657609,
+          -23.0442701
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14306761379",
+      "properties": {
+        "@id": "node/14306761379",
+        "amenity": "fuel",
+        "brand": "Shell",
+        "brand:wikidata": "Q110716465",
+        "name": "Barrera Auto Posto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3723118,
+          -23.041834
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14306778706",
+      "properties": {
+        "@id": "node/14306778706",
+        "amenity": "fuel",
+        "name": "Bathoni Auto Posto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3719425,
+          -23.0404242
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14306785197",
+      "properties": {
+        "@id": "node/14306785197",
+        "name": "Letreiro \"Eu Amo Elias Fausto\"",
+        "tourism": "attraction"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3810406,
+          -23.0464616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "node/14306785727",
+      "properties": {
+        "@id": "node/14306785727",
+        "amenity": "fuel",
+        "name": "Bathoni Auto Posto"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -47.3811787,
+          -23.046552
+        ]
+      }
+    }
+  ]
+}
