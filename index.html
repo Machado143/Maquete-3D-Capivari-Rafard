@@ -623,7 +623,9 @@
       const rv = await fetch('areas_verdes.geojson');
       if (rv.ok) {
         map.addSource('areas-verdes', { type: 'geojson', data: await rv.json() });
-        const antesSimbolo = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+        // Abaixo dos rios: insere antes da primeira camada de água já criada
+        const antesAgua = ['rios-corrego', 'rios-area', 'agua-osm'].find(id => map.getLayer(id));
+        const antesSimbolo = antesAgua || (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
         map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas-verdes',
           paint: { 'fill-color': '#cfdcc4', 'fill-opacity': 0.9 } }, antesSimbolo);
       }
