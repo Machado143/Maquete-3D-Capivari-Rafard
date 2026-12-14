@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "generator": "overpass-turbo",
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp": "2026-12-14T03:30:39Z",
+  "timestamp": "2026-12-14T13:39:51Z",
   "features": [
     {
       "type": "Feature",
@@ -45689,7 +45689,7 @@
       "id": "way/761709784",
       "properties": {
         "@id": "way/761709784",
-        "waterway": "stream"
+        "waterway": "river"
       },
       "geometry": {
         "type": "LineString",
@@ -45789,6 +45789,10 @@
           [
             -47.497594,
             -22.9950062
+          ],
+          [
+            -47.4977103,
+            -22.9953212
           ],
           [
             -47.4979588,
@@ -74424,6 +74428,107 @@
           [
             -47.4231385,
             -23.1569937
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1594195105",
+      "properties": {
+        "@id": "way/1594195105",
+        "layer": "-1",
+        "tunnel": "culvert",
+        "waterway": "drain"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.506738,
+            -22.9894262
+          ],
+          [
+            -47.506106,
+            -22.9900831
+          ],
+          [
+            -47.5054333,
+            -22.9903987
+          ],
+          [
+            -47.5036782,
+            -22.9912944
+          ],
+          [
+            -47.5031451,
+            -22.9916194
+          ],
+          [
+            -47.502009,
+            -22.9921538
+          ],
+          [
+            -47.5010216,
+            -22.9927858
+          ],
+          [
+            -47.5006235,
+            -22.9931445
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1594195106",
+      "properties": {
+        "@id": "way/1594195106",
+        "layer": "-1",
+        "tunnel": "culvert",
+        "waterway": "drain"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5002743,
+            -22.9934593
+          ],
+          [
+            -47.4989295,
+            -22.9946711
+          ],
+          [
+            -47.4985123,
+            -22.9950827
+          ],
+          [
+            -47.4977103,
+            -22.9953212
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "way/1594195107",
+      "properties": {
+        "@id": "way/1594195107",
+        "layer": "-1",
+        "tunnel": "culvert",
+        "waterway": "drain"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5006235,
+            -22.9931445
+          ],
+          [
+            -47.5002743,
+            -22.9934593
           ]
         ]
       }
