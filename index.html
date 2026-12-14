@@ -440,7 +440,7 @@
         const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
         map.addLayer({
           id: 'rios-corrego', type: 'line', source: 'rios', minzoom: 9,
-          filter: ['==', ['get', 'waterway'], 'stream'],
+          filter: ['in', ['get', 'waterway'], ['literal', ['stream', 'ditch']]],
           layout: { 'line-cap': 'round', 'line-join': 'round' },
           paint: { 'line-color': '#6fa3c9', 'line-width': larguraReal(3, 3) }
         }, rioBase ? rioBase.id : undefined);
