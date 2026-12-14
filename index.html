@@ -649,18 +649,29 @@
     } catch (err) {
       console.error('Falha ao carregar rios.geojson:', err);
     }
+    // Rios largos (polígonos). Prefere rios_area.pmtiles (leve); se não existir, usa rios_area.geojson.
     try {
-      const ra = await fetch('rios_area.geojson');
-      if (ra.ok) {
-        map.addSource('rios-area', { type: 'geojson', data: await ra.json() });
+      const temPmtilesRios = (await fetch('rios_area.pmtiles', { method: 'HEAD' })).ok;
+      let fonteRios = null;
+      if (temPmtilesRios) {
+        map.addSource('rios-area', { type: 'vector', url: 'pmtiles://rios_area.pmtiles' });
+        fonteRios = { 'source-layer': 'rios_area' };
+      } else {
+        const ra = await fetch('rios_area.geojson');
+        if (ra.ok) {
+          map.addSource('rios-area', { type: 'geojson', data: await ra.json() });
+          fonteRios = {};
+        }
+      }
+      if (fonteRios) {
         const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
         map.addLayer({
-          id: 'rios-area', type: 'fill', source: 'rios-area', minzoom: 9,
+          id: 'rios-area', type: 'fill', source: 'rios-area', ...fonteRios, minzoom: 9,
           paint: { 'fill-color': '#6fa3c9', 'fill-opacity': 0.95 }
         }, rioBase ? rioBase.id : undefined);
       }
     } catch (err) {
-      console.error('Falha ao carregar rios_area.geojson:', err);
+      console.error('Falha ao carregar rios_area:', err);
     }
 
     // Lagos, açudes e represas (OSM, natural=water): contorno real da água
