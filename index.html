@@ -632,6 +632,7 @@
       temaAtual = nome;
       const T = TEMAS[nome];
       const set = (id, tipo, prop, val) => { try { map.setPaintProperty(id, prop, val); } catch (e) {} };
+      const ocultadas = [];
       map.getStyle().layers.forEach(l => {
         if (NOSSAS.includes(l.id)) return;
         const id = l.id.toLowerCase();
@@ -639,11 +640,14 @@
         if (l.type === 'background') set(l.id, l.type, 'background-color', T.fundo);
         else if (l.type === 'fill') set(l.id, l.type, 'fill-color', agua ? T.agua : T.terra);
         else if (l.type === 'line') {
-          if (id.includes('waterway')) {
+          const ehRioBase = l['source-layer'] === 'waterway' || id.includes('waterway') ||
+            id.includes('river') || id.includes('stream') || id.includes('canal');
+          if (ehRioBase) {
             set(l.id, l.type, 'line-color', T.rio);
             set(l.id, l.type, 'line-width', LARGURA_RIO);
             // a partir do zoom 9, as linhas do mapa base somem: os rios são desenhados pela camada própria
             set(l.id, l.type, 'line-opacity', ['step', ['zoom'], 1, 9, 0]);
+            ocultadas.push(l.id);
             return;
           }
           if (id.includes('boundary') || id.includes('aeroway')) return;
@@ -655,6 +659,7 @@
           set(l.id, l.type, 'fill-extrusion-color', nome === 'claro' ? '#d9e6e8' : '#2b6f8f');
         }
       });
+      console.log('linhas de rio do mapa base (somem a partir do zoom 9):', ocultadas);
       if (map.getLayer('rios-corrego')) set('rios-corrego', 'line', 'line-color', T.rio);
       if (map.getLayer('rios-area')) set('rios-area', 'fill', 'fill-color', T.rio);
       if (map.getLayer('agua-osm')) set('agua-osm', 'fill', 'fill-color', T.rio);
