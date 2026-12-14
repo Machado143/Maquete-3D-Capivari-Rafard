@@ -1,10 +1,383 @@
 [
-  { "nome": "Capivari (centro)",                  "categoria": "cidade",      "lat": -22.9953,  "lon": -47.5069,  "zoom": 16.5 },
-  { "nome": "Prefeitura Municipal de Capívari",   "categoria": "publico",     "lat": -22.99859, "lon": -47.50436, "zoom": 18 },
-  { "nome": "Capela Santa Cruz",                  "categoria": "religioso",   "lat": -22.99529, "lon": -47.50508, "zoom": 18 },
-  { "nome": "Estação Capivari",                   "categoria": "transporte",  "lat": -23.00467, "lon": -47.50616, "zoom": 18 },
-  { "nome": "Estádio (sem nome no OSM)", "rotulo": "Estádio", "categoria": "esporte", "lat": -22.99393, "lon": -47.51438, "zoom": 17 },
-  { "nome": "Rafard (centro)",                    "categoria": "cidade",      "lat": -23.0160,  "lon": -47.5310,  "zoom": 16.5 },
-  { "nome": "Câmara Municipal de Rafard",         "categoria": "publico",     "lat": -23.01662, "lon": -47.53195, "zoom": 18 },
-  { "nome": "Antiga Estação Rafard",              "categoria": "transporte",  "lat": -23.00858, "lon": -47.5304,  "zoom": 18 }
+  {
+    "nome": "Capivari (centro)",
+    "categoria": "cidade",
+    "lat": -22.9953,
+    "lon": -47.5069,
+    "zoom": 16.5
+  },
+  {
+    "nome": "Prefeitura Municipal de Capívari",
+    "categoria": "publico",
+    "lat": -22.99859,
+    "lon": -47.50436,
+    "zoom": 18
+  },
+  {
+    "nome": "Capela Santa Cruz",
+    "categoria": "religioso",
+    "lat": -22.99529,
+    "lon": -47.50508,
+    "zoom": 18
+  },
+  {
+    "nome": "Estação Capivari",
+    "categoria": "transporte",
+    "lat": -23.00467,
+    "lon": -47.50616,
+    "zoom": 18
+  },
+  {
+    "nome": "Estádio (sem nome no OSM)",
+    "rotulo": "Estádio",
+    "categoria": "esporte",
+    "lat": -22.99393,
+    "lon": -47.51438,
+    "zoom": 17
+  },
+  {
+    "nome": "Rafard (centro)",
+    "categoria": "cidade",
+    "lat": -23.016,
+    "lon": -47.531,
+    "zoom": 16.5
+  },
+  {
+    "nome": "Câmara Municipal de Rafard",
+    "categoria": "publico",
+    "lat": -23.01662,
+    "lon": -47.53195,
+    "zoom": 18
+  },
+  {
+    "nome": "Antiga Estação Rafard",
+    "categoria": "transporte",
+    "lat": -23.00858,
+    "lon": -47.5304,
+    "zoom": 18
+  },
+  {
+    "nome": "Parque Ecológico (Murilo Ferreira Carnicelli)",
+    "categoria": "publico",
+    "lat": -23.006052,
+    "lon": -47.523246,
+    "zoom": 16,
+    "rotulo": "Parque Ecológico"
+  },
+  {
+    "nome": "Praça Central",
+    "categoria": "publico",
+    "lat": -22.999908,
+    "lon": -47.5033,
+    "zoom": 18,
+    "rotulo": "Praça Central"
+  },
+  {
+    "nome": "Igreja Matriz São João Batista",
+    "categoria": "religioso",
+    "lat": -23.001127,
+    "lon": -47.502901,
+    "zoom": 18,
+    "rotulo": "Igreja Matriz"
+  },
+  {
+    "nome": "Antigo Casarão do Barão de Almeida Lima",
+    "categoria": "publico",
+    "lat": -23.001426,
+    "lon": -47.502173,
+    "zoom": 18,
+    "rotulo": "Casarão do Barão"
+  },
+  {
+    "nome": "Letreiro de Capivari",
+    "categoria": "publico",
+    "lat": -22.999569,
+    "lon": -47.503372,
+    "zoom": 18,
+    "rotulo": "Letreiro"
+  },
+  {
+    "nome": "Praça Dona Julieta",
+    "categoria": "publico",
+    "lat": -22.992807,
+    "lon": -47.510642,
+    "zoom": 18,
+    "rotulo": "Praça Dona Julieta"
+  },
+  {
+    "nome": "Casa de Tarsila do Amaral (Fazenda São Bernardo)",
+    "categoria": "publico",
+    "lat": -23.043814,
+    "lon": -47.541712,
+    "zoom": 16,
+    "rotulo": "Casa de Tarsila"
+  },
+  {
+    "nome": "Centro Cultural Júlio Henrique Raffard",
+    "categoria": "publico",
+    "lat": -23.013027,
+    "lon": -47.531639,
+    "zoom": 17,
+    "rotulo": "Centro Cultural"
+  },
+  {
+    "nome": "Armazém Tezoto",
+    "categoria": "comercio",
+    "lat": -23.042922,
+    "lon": -47.629125,
+    "zoom": 16,
+    "rotulo": "Armazém Tezoto"
+  },
+  {
+    "nome": "Shell",
+    "categoria": "combustivel",
+    "lat": -22.96857,
+    "lon": -47.474211,
+    "zoom": 17
+  },
+  {
+    "nome": "Capela da Santa Cruz",
+    "categoria": "religioso",
+    "lat": -23.093483,
+    "lon": -47.60944,
+    "zoom": 17
+  },
+  {
+    "nome": "Escola Municipal Lázaro Aguirre Siqueira Filho",
+    "categoria": "educacao",
+    "lat": -23.093683,
+    "lon": -47.61164,
+    "zoom": 17
+  },
+  {
+    "nome": "Unidade Básica de Saúde Angelo Uliara",
+    "categoria": "saude",
+    "lat": -23.093711,
+    "lon": -47.608752,
+    "zoom": 17
+  },
+  {
+    "nome": "Igreja de São João Batista",
+    "categoria": "religioso",
+    "lat": -23.073841,
+    "lon": -47.670189,
+    "zoom": 17
+  },
+  {
+    "nome": "Hotel Gran Tour",
+    "categoria": "comercio",
+    "lat": -22.993763,
+    "lon": -47.478961,
+    "zoom": 17
+  },
+  {
+    "nome": "Palácio 10 de Julho",
+    "categoria": "publico",
+    "lat": -22.994458,
+    "lon": -47.475292,
+    "zoom": 17
+  },
+  {
+    "nome": "Praça do Cristo",
+    "categoria": "publico",
+    "lat": -22.982655,
+    "lon": -47.505531,
+    "zoom": 17
+  },
+  {
+    "nome": "Rodoviária de Capivari",
+    "categoria": "transporte",
+    "lat": -22.996157,
+    "lon": -47.503299,
+    "zoom": 17
+  },
+  {
+    "nome": "UBS Engenho Velho",
+    "categoria": "saude",
+    "lat": -22.991221,
+    "lon": -47.517597,
+    "zoom": 17
+  },
+  {
+    "nome": "EICAP Dirceu Ortolani Stein",
+    "categoria": "educacao",
+    "lat": -22.982984,
+    "lon": -47.504915,
+    "zoom": 17
+  },
+  {
+    "nome": "Shell",
+    "categoria": "combustivel",
+    "lat": -23.007015,
+    "lon": -47.522298,
+    "zoom": 17
+  },
+  {
+    "nome": "Delegacia de Polícia de Rafard",
+    "categoria": "publico",
+    "lat": -23.01573,
+    "lon": -47.529902,
+    "zoom": 17
+  },
+  {
+    "nome": "Igreja Batista Nova Aliança",
+    "categoria": "religioso",
+    "lat": -23.014617,
+    "lon": -47.529636,
+    "zoom": 17
+  },
+  {
+    "nome": "E.E. Professora Jeni Apprilante",
+    "categoria": "educacao",
+    "lat": -23.015056,
+    "lon": -47.530352,
+    "zoom": 17
+  },
+  {
+    "nome": "Escola Municipal Professora Josefina Chiari Borghesi",
+    "categoria": "educacao",
+    "lat": -23.01549,
+    "lon": -47.530852,
+    "zoom": 17
+  },
+  {
+    "nome": "Praça da Independência",
+    "categoria": "publico",
+    "lat": -23.014062,
+    "lon": -47.530963,
+    "zoom": 17
+  },
+  {
+    "nome": "Congregação Cristã no Brasil",
+    "categoria": "religioso",
+    "lat": -23.022439,
+    "lon": -47.527995,
+    "zoom": 17
+  },
+  {
+    "nome": "Farmácia Unimed Capivari",
+    "categoria": "saude",
+    "lat": -22.999274,
+    "lon": -47.502178,
+    "zoom": 17
+  },
+  {
+    "nome": "Hospital Unimed Capivari",
+    "categoria": "saude",
+    "lat": -22.995254,
+    "lon": -47.502696,
+    "zoom": 17
+  },
+  {
+    "nome": "Escola Estadual Padre Fabiano José Moreira Camargo",
+    "categoria": "educacao",
+    "lat": -22.995257,
+    "lon": -47.503644,
+    "zoom": 17
+  },
+  {
+    "nome": "Praça Rodrigues de Abreu",
+    "categoria": "publico",
+    "lat": -22.999854,
+    "lon": -47.502558,
+    "zoom": 17
+  },
+  {
+    "nome": "Congregação Cristã no Brasil",
+    "categoria": "religioso",
+    "lat": -23.110723,
+    "lon": -47.537592,
+    "zoom": 17
+  },
+  {
+    "nome": "Capela Nossa Senhora da Paz",
+    "categoria": "religioso",
+    "lat": -23.117267,
+    "lon": -47.540056,
+    "zoom": 17
+  },
+  {
+    "nome": "Congregação Cristã no Brasil",
+    "categoria": "religioso",
+    "lat": -23.094577,
+    "lon": -47.604564,
+    "zoom": 17
+  },
+  {
+    "nome": "Assembleia de Deus",
+    "categoria": "religioso",
+    "lat": -23.094222,
+    "lon": -47.60539,
+    "zoom": 17
+  },
+  {
+    "nome": "Congregação Cristã no Brasil",
+    "categoria": "religioso",
+    "lat": -22.98241,
+    "lon": -47.50488,
+    "zoom": 17
+  },
+  {
+    "nome": "Congregação Cristã no Brasil",
+    "categoria": "religioso",
+    "lat": -22.984766,
+    "lon": -47.484286,
+    "zoom": 17
+  },
+  {
+    "nome": "EMEI Emília Benvenuto Ortolani",
+    "categoria": "educacao",
+    "lat": -22.983034,
+    "lon": -47.502143,
+    "zoom": 17
+  },
+  {
+    "nome": "Posto Petrobras",
+    "categoria": "combustivel",
+    "lat": -23.015802,
+    "lon": -47.495397,
+    "zoom": 17
+  },
+  {
+    "nome": "Shell",
+    "categoria": "combustivel",
+    "lat": -23.027765,
+    "lon": -47.511711,
+    "zoom": 17
+  },
+  {
+    "nome": "BR",
+    "categoria": "combustivel",
+    "lat": -22.991726,
+    "lon": -47.511481,
+    "zoom": 17
+  },
+  {
+    "nome": "Tenda de Umbanda Caboclo Samambaia e Vó Joana",
+    "categoria": "religioso",
+    "lat": -23.01516,
+    "lon": -47.527068,
+    "zoom": 17
+  },
+  {
+    "nome": "Delegacia do Município de Capivari",
+    "categoria": "publico",
+    "lat": -22.997599,
+    "lon": -47.506865,
+    "zoom": 17
+  },
+  {
+    "nome": "Polícia Militar - 2ª Cia. do 10º BPM/I - CPI-9",
+    "categoria": "publico",
+    "lat": -22.996668,
+    "lon": -47.486396,
+    "zoom": 17
+  },
+  {
+    "nome": "Guarda Civil",
+    "categoria": "publico",
+    "lat": -22.996501,
+    "lon": -47.484934,
+    "zoom": 17
+  }
 ]
