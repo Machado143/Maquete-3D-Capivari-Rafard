@@ -56,6 +56,10 @@
   body.escuro .maplibregl-ctrl-group { background: #1b2127; }
   body.escuro .maplibregl-ctrl-group button + button { border-top-color: #2b3439; }
   body.escuro .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
+  body.escuro .maplibregl-ctrl-scale { background: rgba(20, 26, 30, .85); color: #e6e3dc; border-color: #9aa3a6; }
+  body.escuro .maplibregl-ctrl-attrib { background: rgba(20, 26, 30, .85); }
+  body.escuro .maplibregl-ctrl-attrib, body.escuro .maplibregl-ctrl-attrib a { color: #c9d1d3; }
+  body.escuro .maplibregl-ctrl-attrib-button { filter: invert(1); }
 
   .cabecalho { margin-bottom: 4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
   .painel .btn-recolher { width: auto; flex: none; padding: 4px 10px; font-size: 12.5px; }
@@ -302,10 +306,14 @@
     bearing: -20,
     maxPitch: 80,
     minZoom: 11,
-    customAttribution: ['Prédios: Google Open Buildings, Microsoft, OpenStreetMap', 'Limites: IBGE']
+    attributionControl: false
   });
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  // Atribuição antes da escala, para a escala ficar acima dela
+  map.addControl(new maplibregl.AttributionControl({
+    customAttribution: ['Prédios: Google Open Buildings, Microsoft, OpenStreetMap', 'Limites: IBGE']
+  }), 'bottom-right');
   map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
 
   // --- Painel recolhível (lembra a escolha; em tela estreita começa recolhido) ---
@@ -730,12 +738,13 @@
     // POIs do estilo base (comércio, escolas, praças etc.): mostrar a partir de zoom 15
     map.getStyle().layers.filter(l => l['source-layer'] === 'poi').forEach(l => {
       map.setLayerZoomRange(l.id, Math.min(l.minzoom ?? 0, 15), l.maxzoom ?? 24);
-      // parada de ônibus: ícone grande, sem função aqui (a Rodoviária vem de lugares.json)
+      // parada de ônibus e estacionamento: ícones grandes, sem função aqui (a Rodoviária vem de lugares.json)
       try {
-        const semOnibus = v => ['case', ['==', ['get', 'subclass'], 'bus_stop'], 0, v];
-        map.setPaintProperty(l.id, 'icon-opacity', semOnibus(1));
-        map.setPaintProperty(l.id, 'text-opacity', semOnibus(1));
-      } catch (err) { console.error('Falha ao ocultar parada de ônibus em', l.id, err); }
+        const semRuido = v => ['case',
+          ['any', ['==', ['get', 'subclass'], 'bus_stop'], ['==', ['get', 'class'], 'parking']], 0, v];
+        map.setPaintProperty(l.id, 'icon-opacity', semRuido(1));
+        map.setPaintProperty(l.id, 'text-opacity', semRuido(1));
+      } catch (err) { console.error('Falha ao ocultar ponto de ônibus e estacionamento em', l.id, err); }
     });
 
     // Nomes de rua e escudos de rodovia (BR-478): menos ruído na vista inclinada
@@ -977,7 +986,7 @@
     map.addLayer({
       id: 'predios-realce', type: 'fill-extrusion', source: 'predios-altura', 'source-layer': 'predios',
       filter: ['any', ...CATEGORIAS_PREDIO.map(condicaoCategoria)],
-      layout: { visibility: 'none' },
+      layout: { visibility: camadaPropria ? 'visible' : 'none' },
       paint: {
         'fill-extrusion-height': ['+', ['get', 'altura'], 1],
         'fill-extrusion-color': corCategorias(true),
@@ -1178,7 +1187,7 @@
       // Rótulos posicionados pelo valor, não por espaçamento igual
       const caixaEscala = document.getElementById('legenda-escala');
       caixaEscala.innerHTML = '';
-      [[3, '3 m', 'inicio'], [5, '5 m', 'meio'], [10, '10 m', 'meio'], [16, '16 m+', 'fim']].forEach(([v, txt, pos]) => {
+      [[3, '3 m', 'inicio'], [6, '6 m', 'meio'], [10, '10 m', 'meio'], [16, '16 m+', 'fim']].forEach(([v, txt, pos]) => {
         const r = document.createElement('span');
         r.textContent = txt;
         r.style.left = ((v - VMIN) / (VMAX - VMIN) * 100).toFixed(1) + '%';
