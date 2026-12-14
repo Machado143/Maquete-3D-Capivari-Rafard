@@ -105,9 +105,13 @@
   .legenda-titulo { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
   #legenda-barra { height: 8px; border-radius: 4px; }
   .legenda-escala {
-    display: flex; justify-content: space-between; margin-top: 4px;
+    position: relative; height: 16px; margin-top: 4px;
     font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums;
   }
+  .rotulo-escala { position: absolute; top: 0; white-space: nowrap; }
+  .rotulo-escala.inicio { transform: none; }
+  .rotulo-escala.meio { transform: translateX(-50%); }
+  .rotulo-escala.fim { transform: translateX(-100%); }
 
   .especiais { margin-top: 10px; display: grid; gap: 4px; font-size: 12px; color: var(--tinta-2); }
   .especial { display: flex; align-items: center; gap: 8px; }
@@ -190,7 +194,7 @@
   <section class="grupo" aria-labelledby="g-legenda">
     <h2 id="g-legenda" class="legenda-titulo">Altura dos prédios</h2>
     <div id="legenda-barra"></div>
-    <div class="legenda-escala"><span>3 m</span><span>10 m</span><span>25 m</span><span>40 m+</span></div>
+    <div id="legenda-escala" class="legenda-escala"></div>
     <div class="legenda-titulo" style="margin-top:12px">Prédios com uso identificado</div>
     <div id="legenda-especiais" class="especiais"></div>
   </section>
@@ -805,14 +809,14 @@
         texto: '#5b5b57', halo: '#ffffff', mascara: '#f7f7f5', mascaraOp: 0.75,
         sombra: '#7d7b74', luz: { intensity: 0.55, position: [1.15, 215, 50] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
-          3, '#9fd0c9', 6, '#5fb0a6', 10, '#2f8a84', 16, '#1f6b6a', 25, '#174f52', 40, '#0f3436']
+          3, '#9fd0c9', 4.5, '#5fb0a6', 5.5, '#2f8a84', 6.5, '#1f6b6a', 10, '#174f52', 16, '#0f3436']
       },
       escuro: {
         fundo: '#0e1316', terra: '#151b1f', agua: '#0a1a22', rio: '#3a7396', via: '#27313a', borda: '#0b0f12',
         texto: '#9aa7b6', halo: '#12161b', mascara: '#000000', mascaraOp: 0.65,
         sombra: '#000000', luz: { intensity: 0.3, position: [1.15, 210, 40] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
-          3, '#1f4f55', 6, '#2e7d7a', 10, '#5fb8ab', 16, '#9ddccf', 25, '#cdeee6', 40, '#f2fbf8']
+          3, '#1f4f55', 4.5, '#2e7d7a', 5.5, '#5fb8ab', 6.5, '#9ddccf', 10, '#cdeee6', 16, '#f2fbf8']
       }
     };
     // Espessura dos rios por classe (OSM/OpenMapTiles) e zoom
@@ -918,7 +922,18 @@
       if (map.getLayer('lugares-ponto')) set('lugares-ponto', 'circle', 'circle-stroke-color', nome === 'claro' ? '#ffffff' : '#12161b');
       map.setLight({ anchor: 'viewport', color: '#ffffff', intensity: T.luz.intensity, position: T.luz.position });
       const p = T.predios.slice(3), parar = [];
-      for (let i = 0; i < p.length; i += 2) parar.push(p[i + 1] + ' ' + ((p[i] - 3) / 37 * 100).toFixed(1) + '%');
+      const VMIN = 3, VMAX = p[p.length - 2];
+      for (let i = 0; i < p.length; i += 2) parar.push(p[i + 1] + ' ' + ((p[i] - VMIN) / (VMAX - VMIN) * 100).toFixed(1) + '%');
+      // Rótulos posicionados pelo valor, não por espaçamento igual
+      const caixaEscala = document.getElementById('legenda-escala');
+      caixaEscala.innerHTML = '';
+      [[3, '3 m', 'inicio'], [5, '5 m', 'meio'], [10, '10 m', 'meio'], [16, '16 m+', 'fim']].forEach(([v, txt, pos]) => {
+        const r = document.createElement('span');
+        r.textContent = txt;
+        r.style.left = ((v - VMIN) / (VMAX - VMIN) * 100).toFixed(1) + '%';
+        r.className = 'rotulo-escala ' + pos;
+        caixaEscala.appendChild(r);
+      });
       document.getElementById('legenda-barra').style.background = 'linear-gradient(to right, ' + parar.join(', ') + ')';
       const caixaEsp = document.getElementById('legenda-especiais');
       caixaEsp.innerHTML = '';
