@@ -39,6 +39,7 @@
 
   html, body { margin: 0; height: 100%; background: var(--papel); font-family: var(--sans); color: var(--tinta); }
   #map { position: absolute; inset: 0; }
+  [hidden] { display: none !important; }
 
   .painel {
     position: absolute; top: 16px; left: 16px; z-index: 1;
@@ -87,6 +88,23 @@
     padding: 8px 10px; color: var(--tinta); background: transparent;
     border: 1px solid var(--linha); border-radius: 6px;
   }
+
+  .painel input[type="search"], .painel input[type="text"] {
+    font: inherit; font-size: 13.5px; width: 100%; box-sizing: border-box;
+    padding: 8px 10px; color: var(--tinta); background: transparent;
+    border: 1px solid var(--linha); border-radius: 6px;
+  }
+  .painel input:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+  .painel input:disabled { opacity: .45; cursor: not-allowed; }
+  .rotulo-campo { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--tinta-2); }
+  .resultados { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow-y: auto; }
+  .resultados .cat { display: block; font-size: 11.5px; font-weight: 400; color: var(--tinta-2); }
+  .vazio { margin-top: 6px; font-size: 12.5px; color: var(--tinta-2); }
+  .campo { display: grid; gap: 4px; margin-bottom: 10px; }
+  .campo label { font-size: 12.5px; color: var(--tinta-2); }
+  .campo small { font-size: 11.5px; color: var(--tinta-2); }
+  .aviso { min-height: 1.2em; margin-top: 6px; font-size: 12.5px; color: #c5221f; }
+  body.escuro .aviso { color: #f28b82; }
 
   .chave {
     display: flex; align-items: center; gap: 8px;
@@ -172,7 +190,10 @@
 
   <section class="grupo" aria-labelledby="g-lugares">
     <h2 id="g-lugares">Lugares</h2>
-    <select id="sel-lugar" style="display:none"></select>
+    <label class="rotulo-campo" for="busca-lugar">Buscar por nome</label>
+    <input type="search" id="busca-lugar" placeholder="Ex.: escola, praça, igreja" autocomplete="off" disabled>
+    <ul id="lista-lugares" class="resultados" hidden></ul>
+    <div id="busca-vazia" class="vazio" hidden>Nenhum lugar com esse nome.</div>
   </section>
 
   <section class="grupo" aria-labelledby="g-editar">
@@ -181,12 +202,28 @@
       <button id="btn-editar">Editar: desligado</button>
     </div>
     <div id="editor" class="editor" style="display:none">
-      <div>Clique no mapa para marcar os cantos do prédio.</div>
-      <div class="lista">
+      <div id="ed-instrucao">Clique no mapa para marcar os cantos do prédio.</div>
+      <div id="ed-acoes" class="lista">
         <button id="ed-concluir" class="primario">Concluir prédio</button>
         <button id="ed-desfazer">Desfazer ponto</button>
         <button id="ed-baixar">Baixar GeoJSON</button>
       </div>
+      <form id="ed-form" class="ed-form" style="display:none" novalidate autocomplete="off">
+        <div class="campo">
+          <label for="ed-altura">Altura</label>
+          <input type="text" id="ed-altura" inputmode="decimal" placeholder="Ex.: 6 ou 2a">
+          <small>Metros (6) ou andares (2a = 2 andares, 3 m cada).</small>
+        </div>
+        <div class="campo">
+          <label for="ed-nome">Nome (opcional)</label>
+          <input type="text" id="ed-nome" maxlength="80">
+        </div>
+        <div class="lista">
+          <button type="submit" class="primario">Salvar prédio</button>
+          <button type="button" id="ed-voltar">Voltar</button>
+        </div>
+      </form>
+      <div id="ed-aviso" class="aviso" role="alert"></div>
       <div id="ed-status"></div>
     </div>
   </section>
@@ -502,14 +539,40 @@
     const v = parseFloat(m[1]) * (m[2] ? 3 : 1);
     return v > 0 && v <= 200 ? Math.round(v * 10) / 10 : null;
   }
-  function concluirPredio() {
-    if (rascunho.length < 3) { alert('Marque pelo menos 3 cantos.'); return; }
-    const t = prompt('Altura do prédio: metros (ex.: 6) ou andares (ex.: 2a = 2 andares). Nome é opcional, depois de ";" (ex.: 6;Escola X)', '5');
-    if (t === null) return;
-    const [altTxt, ...resto] = t.split(';');
-    const altura = lerAltura(altTxt);
-    if (altura === null) { alert('Altura inválida. Use um número, ou número seguido de "a" para andares.'); return; }
-    const nome = resto.join(';').trim();
+  // Formulário de altura e nome (substitui alert/prompt)
+  let formAberto = false;
+  function mostrarAviso(txt) {
+    document.getElementById('ed-aviso').textContent = txt || '';
+  }
+  function setFormAberto(aberto) {
+    formAberto = aberto;
+    document.getElementById('ed-instrucao').style.display = aberto ? 'none' : '';
+    document.getElementById('ed-acoes').style.display = aberto ? 'none' : '';
+    document.getElementById('ed-form').style.display = aberto ? 'block' : 'none';
+    mostrarAviso('');
+  }
+  function abrirFormPredio() {
+    if (rascunho.length < 3) { mostrarAviso('Marque pelo menos 3 cantos.'); return; }
+    setFormAberto(true);
+    const alt = document.getElementById('ed-altura');
+    alt.value = '5';
+    document.getElementById('ed-nome').value = '';
+    alt.focus();
+    alt.select();
+  }
+  function fecharFormPredio() {
+    setFormAberto(false);
+  }
+  function salvarPredio(ev) {
+    ev.preventDefault();
+    const alt = document.getElementById('ed-altura');
+    const altura = lerAltura(alt.value);
+    if (altura === null) {
+      mostrarAviso('Altura inválida. Use um número (ex.: 6) ou número seguido de "a" para andares (ex.: 2a).');
+      alt.focus();
+      return;
+    }
+    const nome = document.getElementById('ed-nome').value.trim();
     const props = { altura, fonte: 'manual' };
     if (nome) props.nome = nome;
     manuais.push({ type: 'Feature', properties: props,
@@ -518,6 +581,7 @@
     rascunho = [];
     desenharRascunho();
     atualizarManuais();
+    setFormAberto(false);
   }
   function baixarManuais() {
     const blob = new Blob([JSON.stringify({ type: 'FeatureCollection', features: manuais })],
@@ -536,6 +600,63 @@
 
   // --- Carregamento ---
   let lugaresCurados = [];
+
+  const ROTULO_CATEGORIA = {
+    publico: 'Público', mercado: 'Mercado', religioso: 'Religioso', transporte: 'Transporte',
+    combustivel: 'Combustível', comercio: 'Comércio', saude: 'Saúde', educacao: 'Educação',
+    esporte: 'Esporte', cidade: 'Cidade'
+  };
+  const semAcento = (t) => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+  // Busca por nome: filtra lugares.json enquanto digita; Enter vai ao primeiro resultado
+  function iniciarBuscaLugares(lugares) {
+    const campo = document.getElementById('busca-lugar');
+    const lista = document.getElementById('lista-lugares');
+    const vazio = document.getElementById('busca-vazia');
+    campo.disabled = false;
+
+    function irPara(l) {
+      girando = false;
+      map.flyTo({ center: [l.lon, l.lat], zoom: l.zoom || 17.5, pitch: 60, bearing: -20, duration: 1800 });
+      campo.value = '';
+      atualizar();
+      campo.blur();
+    }
+    function atualizar() {
+      const q = semAcento(campo.value);
+      lista.textContent = '';
+      vazio.hidden = true;
+      if (!q) { lista.hidden = true; return; }
+      const achados = lugares.filter(l => semAcento(l.nome).includes(q)).slice(0, 8);
+      if (!achados.length) { lista.hidden = true; vazio.hidden = false; return; }
+      achados.forEach(l => {
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = l.nome;
+        const cat = document.createElement('span');
+        cat.className = 'cat';
+        cat.textContent = ROTULO_CATEGORIA[l.categoria] || 'Outro';
+        b.appendChild(cat);
+        b.addEventListener('click', () => irPara(l));
+        li.appendChild(b);
+        lista.appendChild(li);
+      });
+      lista.hidden = false;
+      lista.scrollIntoView({ block: 'nearest' });
+    }
+    campo.addEventListener('input', atualizar);
+    campo.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const primeiro = lista.querySelector('button');
+        if (primeiro) primeiro.click();
+      } else if (e.key === 'Escape') {
+        campo.value = '';
+        atualizar();
+      }
+    });
+  }
   map.on('load', async () => {
     const status = document.getElementById('status');
 
@@ -545,16 +666,7 @@
       if (!rl.ok) throw new Error('HTTP ' + rl.status);
       const lugares = await rl.json();
       lugaresCurados = lugares;
-      const sel = document.getElementById('sel-lugar');
-      sel.add(new Option('Ir para um lugar...', ''));
-      lugares.forEach((l, i) => sel.add(new Option(l.nome, String(i))));
-      sel.style.display = 'block';
-      sel.addEventListener('change', () => {
-        if (sel.value === '') return;
-        const l = lugares[Number(sel.value)];
-        girando = false;
-        map.flyTo({ center: [l.lon, l.lat], zoom: l.zoom || 17.5, pitch: 60, bearing: -20, duration: 1800 });
-      });
+      iniciarBuscaLugares(lugares);
     } catch (err) {
       console.error('Falha ao carregar lugares.json:', err);
     }
@@ -816,12 +928,18 @@
     btnEd.addEventListener('click', () => {
       editando = !editando;
       rascunho = []; desenharRascunho();
+      setFormAberto(false);
       btnEd.textContent = 'Editar: ' + (editando ? 'ligado' : 'desligado');
       document.getElementById('editor').style.display = editando ? 'block' : 'none';
       map.getCanvas().style.cursor = editando ? 'crosshair' : '';
       if (editando) { map.doubleClickZoom.disable(); girando = false; } else map.doubleClickZoom.enable();
     });
-    document.getElementById('ed-concluir').addEventListener('click', concluirPredio);
+    document.getElementById('ed-concluir').addEventListener('click', abrirFormPredio);
+    document.getElementById('ed-form').addEventListener('submit', salvarPredio);
+    document.getElementById('ed-voltar').addEventListener('click', fecharFormPredio);
+    document.getElementById('ed-form').addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') fecharFormPredio();
+    });
     document.getElementById('ed-desfazer').addEventListener('click', () => { rascunho.pop(); desenharRascunho(); });
     document.getElementById('ed-baixar').addEventListener('click', baixarManuais);
     map.on('click', (e) => {
@@ -830,6 +948,7 @@
           'Ponto: ' + e.lngLat.lat.toFixed(6) + ', ' + e.lngLat.lng.toFixed(6);
         return;
       }
+      if (formAberto) return; // enquanto o formulário está aberto, o clique não mexe no rascunho
       rascunho.push([e.lngLat.lng, e.lngLat.lat]);
       desenharRascunho();
     });
