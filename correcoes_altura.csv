@@ -1,0 +1,8 @@
+# Correções de altura. Cada linha corrige o prédio que contém o ponto (ou o mais próximo, até 15 m).
+# Preencha "altura" (metros) OU "andares" (x 3 m). Linhas que começam com # são ignoradas.
+# Para pegar lat e lon: no Google Maps, clique com o botão direito sobre o prédio e clique nas
+# coordenadas para copiar. Cole a latitude e a longitude em colunas separadas, com ponto decimal.
+# Também dá para clicar no prédio no mapa do site: o painel mostra "Coord.: lat, lon".
+# Não use vírgula dentro do nome.
+# Exemplo: -22.99859,-47.50436,14,,Prefeitura Municipal de Capívari
+lat,lon,altura,andares,nome

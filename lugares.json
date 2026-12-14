@@ -1,0 +1,10 @@
+[
+  { "nome": "Capivari (centro)",                  "categoria": "cidade",      "lat": -22.9953,  "lon": -47.5069,  "zoom": 16.5 },
+  { "nome": "Prefeitura Municipal de Capívari",   "categoria": "publico",     "lat": -22.99859, "lon": -47.50436, "zoom": 18 },
+  { "nome": "Capela Santa Cruz",                  "categoria": "religioso",   "lat": -22.99529, "lon": -47.50508, "zoom": 18 },
+  { "nome": "Estação Capivari",                   "categoria": "transporte",  "lat": -23.00467, "lon": -47.50616, "zoom": 18 },
+  { "nome": "Estádio (sem nome no OSM)", "rotulo": "Estádio", "categoria": "esporte", "lat": -22.99393, "lon": -47.51438, "zoom": 17 },
+  { "nome": "Rafard (centro)",                    "categoria": "cidade",      "lat": -23.0160,  "lon": -47.5310,  "zoom": 16.5 },
+  { "nome": "Câmara Municipal de Rafard",         "categoria": "publico",     "lat": -23.01662, "lon": -47.53195, "zoom": 18 },
+  { "nome": "Antiga Estação Rafard",              "categoria": "transporte",  "lat": -23.00858, "lon": -47.5304,  "zoom": 18 }
+]
