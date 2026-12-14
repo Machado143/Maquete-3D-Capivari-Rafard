@@ -20,7 +20,7 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 
 - **Mapa base:** MapLibre GL JS com o estilo Liberty do OpenFreeMap, recolorido em tons neutros.
 - **Limites:** malhas municipais do IBGE (Capivari 3510401, Rafard 3542107), buscadas ao carregar a página.
-- **Prédios:** `predios_altura.geojson` (cerca de 47 mil prédios), com contornos do Google Open Buildings e do OSM.
+- **Prédios:** `predios.pmtiles` (vetorial, gerado de `predios_altura.geojson`), com contornos do Google Open Buildings, Microsoft (complemento) e OSM. O navegador carrega só os tiles da área visível. Os rótulos vêm de `predios_nomes.geojson`, só com os prédios nomeados.
 - **Altura:** prioridade para `height` do OSM, depois `building:levels` × 3 m, depois a mediana do raster Open Buildings 2.5D Temporal dentro do contorno, depois 3 m. Limitada a 40 m.
 - **Ruas:** a parte dos contornos que cai sobre a rua (largura assumida por tipo de via) é recortada ou descartada.
 - **Relevo:** Terrain Tiles da AWS (base SRTM), exagero vertical de 1,5×. Botão desligado por padrão.
@@ -68,11 +68,16 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
      --ob dados/brutos/predios_capivari.geojson dados/brutos/predios_rafard.geojson \
      --complemento dados/complemento_microsoft.geojson
    ```
-
    - `--ob`: contornos do Google. Duplicatas entre os arquivos (ex.: prédios que cruzam a linha -47,50) são removidas automaticamente.
    - `--complemento`: contornos da Microsoft (via VIDA). Só entra o que não sobrepõe mais de 30% da área de um prédio já aceito.
    - `--correcoes correcoes_altura.csv`: opcional; aplica as alturas corrigidas à mão.
    - `--max-altura` (padrão 40) e `--min-restante` (padrão 0,4).
+4. Gere os arquivos que o site usa:
+   ```
+   python gerar_nomes.py
+   tippecanoe -o predios.pmtiles -l predios -Z13 -z16 -y altura -y fonte -y nome -y tipo --drop-densest-as-needed --force predios_altura.geojson
+   ```
+   `tippecanoe` roda no Linux ou no WSL (Windows). Sem `predios.pmtiles`, o site não mostra os prédios.
 
 Os arquivos brutos ficam em `dados/brutos/`, ignorada pelo Git.
 

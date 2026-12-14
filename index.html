@@ -58,6 +58,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.0/dist/pmtiles.js"></script>
 <script>
   // Centro aproximado de Capivari-SP: [longitude, latitude]
   const CENTRO = [-47.5069, -22.9953];
@@ -88,6 +89,8 @@
     [CENTRO[0] - MARGEM_FALLBACK, CENTRO[1] - MARGEM_FALLBACK],
     [CENTRO[0] + MARGEM_FALLBACK, CENTRO[1] + MARGEM_FALLBACK]
   ];
+
+  maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
 
   const map = new maplibregl.Map({
     container: 'map',
@@ -401,15 +404,12 @@
 
     // Camada própria: prédios com altura (OSM + estimativa do raster)
     let camadaPropria = false;
-    let prediosData = null;
+    let prediosNomes = null;
     try {
-      const r = await fetch('predios_altura.geojson');
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      prediosData = await r.json();
-      map.addSource('predios-altura', { type: 'geojson', data: prediosData });
+      map.addSource('predios-altura', { type: 'vector', url: 'pmtiles://predios.pmtiles' });
       const rotuloBase = map.getStyle().layers.find(l => l.type === 'symbol');
       map.addLayer({
-        id: 'predios-altura', type: 'fill-extrusion', source: 'predios-altura',
+        id: 'predios-altura', type: 'fill-extrusion', source: 'predios-altura', 'source-layer': 'predios',
         layout: { visibility: 'none' },
         paint: {
           'fill-extrusion-height': ['get', 'altura'],
@@ -418,6 +418,12 @@
           'fill-extrusion-color': '#eeece6'
         }
       }, rotuloBase ? rotuloBase.id : undefined);
+      try {
+        const rn = await fetch('predios_nomes.geojson');
+        if (rn.ok) prediosNomes = await rn.json();
+      } catch (err) {
+        console.error('Falha ao carregar predios_nomes.geojson:', err);
+      }
       const btn = document.getElementById('btn-est');
       btn.disabled = false;
       btn.addEventListener('click', () => {
@@ -502,7 +508,7 @@
       desenharRascunho();
     });
 
-    montarLugares(lugaresCurados, prediosData);
+    montarLugares(lugaresCurados, prediosNomes);
 
     // Camadas 3D (para clicar nos prédios)
     const camadas = map.getStyle().layers
