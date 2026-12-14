@@ -532,20 +532,25 @@
     // --- Temas: base do mapa em tons neutros (maquete) ---
     const TEMAS = {
       claro: {
-        fundo: '#efeeea', terra: '#e9e8e3', agua: '#c9d6de', via: '#ffffff', borda: '#d2d1cb',
+        fundo: '#efeeea', terra: '#e9e8e3', agua: '#c9d6de', rio: '#6fa3c9', via: '#ffffff', borda: '#d2d1cb',
         texto: '#5b5b57', halo: '#ffffff', mascara: '#f7f7f5', mascaraOp: 0.75,
         sombra: '#8d8c86', luz: { intensity: 0.5, position: [1.15, 210, 45] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
           3, '#bfe3e8', 6, '#8fcfc3', 10, '#f2e394', 16, '#f4a259', 25, '#e0604f', 40, '#8e2c5a']
       },
       escuro: {
-        fundo: '#12161b', terra: '#181d24', agua: '#0b1e2b', via: '#2b3440', borda: '#0e1217',
+        fundo: '#12161b', terra: '#181d24', agua: '#0b1e2b', rio: '#3d7fb0', via: '#2b3440', borda: '#0e1217',
         texto: '#9aa7b6', halo: '#12161b', mascara: '#000000', mascaraOp: 0.65,
         sombra: '#000000', luz: { intensity: 0.3, position: [1.15, 210, 40] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
           3, '#2b6f8f', 6, '#2fb3a8', 10, '#8bd96b', 16, '#f2d44e', 25, '#f2894a', 40, '#ff4f7b']
       }
     };
+    // Espessura dos rios por classe (OSM/OpenMapTiles) e zoom
+    const LARGURA_RIO = ['match', ['get', 'class'],
+      'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
+      'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
+      ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
     const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     let temaAtual = 'claro';
     function aplicarTema(nome) {
@@ -559,6 +564,11 @@
         if (l.type === 'background') set(l.id, l.type, 'background-color', T.fundo);
         else if (l.type === 'fill') set(l.id, l.type, 'fill-color', agua ? T.agua : T.terra);
         else if (l.type === 'line') {
+          if (id.includes('waterway')) {
+            set(l.id, l.type, 'line-color', T.rio);
+            set(l.id, l.type, 'line-width', LARGURA_RIO);
+            return;
+          }
           if (id.includes('boundary') || id.includes('aeroway')) return;
           set(l.id, l.type, 'line-color', agua ? T.agua : (id.includes('casing') ? T.borda : T.via));
         } else if (l.type === 'symbol') {
