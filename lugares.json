@@ -344,5 +344,26 @@
     "lat": -22.985426,
     "lon": -47.403082,
     "zoom": 17
+  },
+  {
+    "nome": "Bresciani",
+    "categoria": "mercado",
+    "lat": -23.004912,
+    "lon": -47.503686,
+    "zoom": 17
+  },
+  {
+    "nome": "Armelim Supermercados",
+    "categoria": "mercado",
+    "lat": -23.014851,
+    "lon": -47.529154,
+    "zoom": 17
+  },
+  {
+    "nome": "Monte Serrat",
+    "categoria": "mercado",
+    "lat": -22.995627,
+    "lon": -47.506508,
+    "zoom": 17
   }
 ]
