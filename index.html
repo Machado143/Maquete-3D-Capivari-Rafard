@@ -331,19 +331,21 @@
   // Regras pelo tipo do OSM (propriedade "tipo") e por palavras no nome do prédio.
   // Não há hospital identificado nos dados atuais: "saude" pega UBS, clínica e farmácia.
   const CATEGORIAS_PREDIO = [
-    { id: 'religioso',   rotulo: 'Igreja e capela',                 claro: '#7e57c2', escuro: '#b39ddb',
-      tipos: ['church', 'chapel'], nomes: ['igreja', 'capela', 'paróquia', 'paroquia', 'santuário'] },
-    { id: 'publico',     rotulo: 'Prefeitura, câmara e delegacia',  claro: '#1a73e8', escuro: '#90caf9',
-      tipos: ['public', 'civic'], nomes: ['prefeitura', 'câmara', 'camara', 'delegacia', 'fórum', 'forum'] },
-    { id: 'saude',       rotulo: 'Saúde (UBS, clínica, farmácia)',  claro: '#d93025', escuro: '#ef9a9a',
+    { id: 'religioso', rotulo: 'Igreja, capela e congregação', claro: '#7e57c2', escuro: '#b39ddb',
+      tipos: ['church', 'chapel'], nomes: ['igreja', 'capela', 'paróquia', 'paroquia', 'santuário', 'congregação', 'templo', 'catedral'] },
+    { id: 'mercado', rotulo: 'Mercado e supermercado', claro: '#c2185b', escuro: '#f48fb1',
+      tipos: ['supermarket'], nomes: ['mercado', 'supermercado', 'atacad', 'assaí', 'assai', 'carrefour', 'hortifruti', 'sacolão'] },
+    { id: 'esporte', rotulo: 'Estádio, ginásio e quadra', claro: '#7cb342', escuro: '#c5e1a5',
+      tipos: ['stadium', 'sports_hall'], nomes: ['estádio', 'estadio', 'ginásio', 'ginasio', 'quadra', 'arena'] },
+    { id: 'publico', rotulo: 'Lugares importantes', claro: '#1a73e8', escuro: '#90caf9',
+      tipos: ['public', 'civic'], nomes: ['prefeitura', 'câmara', 'camara', 'delegacia', 'fórum', 'forum', 'praça', 'parque', 'casarão', 'centro cultural', 'museu', 'letreiro'] },
+    { id: 'saude', rotulo: 'Saúde (UBS, clínica, farmácia)', claro: '#d93025', escuro: '#ef9a9a',
       tipos: [], nomes: ['hospital', 'ubs', 'clínica', 'clinica', 'farmácia', 'farmacia'] },
-    { id: 'educacao',    rotulo: 'Escola e creche',                 claro: '#188038', escuro: '#81c784',
+    { id: 'educacao', rotulo: 'Escola e creche', claro: '#188038', escuro: '#81c784',
       tipos: ['school'], nomes: ['escola', 'colégio', 'colegio', 'creche'] },
-    { id: 'transporte',  rotulo: 'Estação',                         claro: '#00897b', escuro: '#80cbc4',
+    { id: 'transporte', rotulo: 'Estação', claro: '#00897b', escuro: '#80cbc4',
       tipos: ['train_station'], nomes: ['estação', 'estacao'] },
-    { id: 'esporte',     rotulo: 'Ginásio e estádio',               claro: '#7cb342', escuro: '#c5e1a5',
-      tipos: ['stadium', 'sports_hall'], nomes: ['ginásio', 'ginasio', 'estádio', 'estadio'] },
-    { id: 'combustivel', rotulo: 'Posto de combustível',            claro: '#e8710a', escuro: '#ffb74d',
+    { id: 'combustivel', rotulo: 'Posto de combustível', claro: '#e8710a', escuro: '#ffb74d',
       tipos: [], nomes: ['posto'] }
   ];
 
@@ -378,6 +380,7 @@
   // --- Lugares (rótulos estilo Google Maps) ---
   const COR_CATEGORIA = ['match', ['get', 'categoria'],
     'publico',      '#1a73e8',
+    'mercado',      '#c2185b',
     'religioso',    '#7e57c2',
     'transporte',   '#00897b',
     'combustivel',  '#e8710a',
