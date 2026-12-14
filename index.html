@@ -295,7 +295,7 @@
     }, antes);
     map.addLayer({
       id: 'limite-linha', type: 'line', source: 'limite-linha',
-      paint: { 'line-color': '#d6336c', 'line-width': 2 }
+      paint: { 'line-color': '#17555a', 'line-width': 2 }
     }, antes);
   }
 
@@ -792,6 +792,7 @@
         set('limite-mascara', 'fill', 'fill-opacity', T.mascaraOp);
       }
       if (map.getLayer('sombreado')) set('sombreado', 'hillshade', 'hillshade-shadow-color', T.sombra);
+      if (map.getLayer('limite-linha')) set('limite-linha', 'line', 'line-color', nome === 'claro' ? '#17555a' : '#8fd0c9');
       if (map.getLayer('lugares-rotulo')) set('lugares-rotulo', 'symbol', 'text-halo-color', nome === 'claro' ? '#ffffff' : '#12161b');
       if (map.getLayer('lugares-ponto')) set('lugares-ponto', 'circle', 'circle-stroke-color', nome === 'claro' ? '#ffffff' : '#12161b');
       map.setLight({ anchor: 'viewport', color: '#ffffff', intensity: T.luz.intensity, position: T.luz.position });
