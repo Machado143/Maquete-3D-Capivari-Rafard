@@ -678,19 +678,30 @@
       console.error('Falha ao carregar agua_osm.geojson:', err);
     }
 
-    // Áreas verdes (OSM: parques, bosques, campos). Arquivo opcional, gerado pela consulta Overpass do README.
+    // Áreas verdes (OSM: parques, bosques, campos). Prefere areas_verdes.pmtiles (leve);
+    // se ele não existir, cai para areas_verdes.geojson. Ambos são opcionais.
     try {
-      const rv = await fetch('areas_verdes.geojson');
-      if (rv.ok) {
-        map.addSource('areas-verdes', { type: 'geojson', data: await rv.json() });
+      const temPmtiles = (await fetch('areas_verdes.pmtiles', { method: 'HEAD' })).ok;
+      let fonteVerde = null;
+      if (temPmtiles) {
+        map.addSource('areas-verdes', { type: 'vector', url: 'pmtiles://areas_verdes.pmtiles' });
+        fonteVerde = { 'source-layer': 'areas_verdes' };
+      } else {
+        const rv = await fetch('areas_verdes.geojson');
+        if (rv.ok) {
+          map.addSource('areas-verdes', { type: 'geojson', data: await rv.json() });
+          fonteVerde = {};
+        }
+      }
+      if (fonteVerde) {
         // Abaixo dos rios: insere antes da primeira camada de água já criada
         const antesAgua = ['rios-corrego', 'rios-area', 'agua-osm'].find(id => map.getLayer(id));
         const antesSimbolo = antesAgua || (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
-        map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas-verdes',
+        map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas-verdes', ...fonteVerde,
           paint: { 'fill-color': '#cfdcc4', 'fill-opacity': 0.9 } }, antesSimbolo);
       }
     } catch (err) {
-      console.warn('areas_verdes.geojson não carregado:', err);
+      console.warn('Áreas verdes não carregadas:', err);
     }
 
     // Camada própria: prédios com altura (OSM + estimativa do raster)
