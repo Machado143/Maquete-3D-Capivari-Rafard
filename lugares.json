@@ -136,34 +136,6 @@
     "zoom": 17
   },
   {
-    "nome": "Capela da Santa Cruz",
-    "categoria": "religioso",
-    "lat": -23.093483,
-    "lon": -47.60944,
-    "zoom": 17
-  },
-  {
-    "nome": "Escola Municipal Lázaro Aguirre Siqueira Filho",
-    "categoria": "educacao",
-    "lat": -23.093683,
-    "lon": -47.61164,
-    "zoom": 17
-  },
-  {
-    "nome": "Unidade Básica de Saúde Angelo Uliara",
-    "categoria": "saude",
-    "lat": -23.093711,
-    "lon": -47.608752,
-    "zoom": 17
-  },
-  {
-    "nome": "Igreja de São João Batista",
-    "categoria": "religioso",
-    "lat": -23.073841,
-    "lon": -47.670189,
-    "zoom": 17
-  },
-  {
     "nome": "Hotel Gran Tour",
     "categoria": "comercio",
     "lat": -22.993763,
@@ -285,20 +257,6 @@
   {
     "nome": "Congregação Cristã no Brasil",
     "categoria": "religioso",
-    "lat": -23.110723,
-    "lon": -47.537592,
-    "zoom": 17
-  },
-  {
-    "nome": "Capela Nossa Senhora da Paz",
-    "categoria": "religioso",
-    "lat": -23.117267,
-    "lon": -47.540056,
-    "zoom": 17
-  },
-  {
-    "nome": "Congregação Cristã no Brasil",
-    "categoria": "religioso",
     "lat": -23.094577,
     "lon": -47.604564,
     "zoom": 17
@@ -378,6 +336,13 @@
     "categoria": "publico",
     "lat": -22.996501,
     "lon": -47.484934,
+    "zoom": 17
+  },
+  {
+    "nome": "Quilombo de Capivari",
+    "categoria": "publico",
+    "lat": -22.985426,
+    "lon": -47.403082,
     "zoom": 17
   }
 ]
