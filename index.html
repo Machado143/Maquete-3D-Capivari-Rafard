@@ -109,6 +109,9 @@
     font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums;
   }
 
+  .especiais { margin-top: 10px; display: grid; gap: 4px; font-size: 12px; color: var(--tinta-2); }
+  .especial { display: flex; align-items: center; gap: 8px; }
+  .swatch { width: 10px; height: 10px; border-radius: 2px; flex: none; }
   .notas { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 11.5px; color: var(--tinta-2); }
   #status, #info, #coord { margin-top: 6px; font-size: 12.5px; color: var(--tinta); min-height: 1.2em; }
   #status { color: var(--tinta-2); }
@@ -188,6 +191,8 @@
     <h2 id="g-legenda" class="legenda-titulo">Altura dos prédios</h2>
     <div id="legenda-barra"></div>
     <div class="legenda-escala"><span>3 m</span><span>10 m</span><span>25 m</span><span>40 m+</span></div>
+    <div class="legenda-titulo" style="margin-top:12px">Prédios com uso identificado</div>
+    <div id="legenda-especiais" class="especiais"></div>
   </section>
 
   <div class="notas">
@@ -316,6 +321,39 @@
       id: 'limite-linha', type: 'line', source: 'limite-linha',
       paint: { 'line-color': '#17555a', 'line-width': 2 }
     }, antes);
+  }
+
+  // --- Prédios com uso identificado: cor própria, sobre a escala de altura ---
+  // Regras pelo tipo do OSM (propriedade "tipo") e por palavras no nome do prédio.
+  // Não há hospital identificado nos dados atuais: "saude" pega UBS, clínica e farmácia.
+  const CATEGORIAS_PREDIO = [
+    { id: 'religioso',   rotulo: 'Igreja e capela',                 claro: '#7e57c2', escuro: '#b39ddb',
+      tipos: ['church', 'chapel'], nomes: ['igreja', 'capela', 'paróquia', 'paroquia', 'santuário'] },
+    { id: 'publico',     rotulo: 'Prefeitura, câmara e delegacia',  claro: '#1a73e8', escuro: '#90caf9',
+      tipos: ['public', 'civic'], nomes: ['prefeitura', 'câmara', 'camara', 'delegacia', 'fórum', 'forum'] },
+    { id: 'saude',       rotulo: 'Saúde (UBS, clínica, farmácia)',  claro: '#d93025', escuro: '#ef9a9a',
+      tipos: [], nomes: ['hospital', 'ubs', 'clínica', 'clinica', 'farmácia', 'farmacia'] },
+    { id: 'educacao',    rotulo: 'Escola e creche',                 claro: '#188038', escuro: '#81c784',
+      tipos: ['school'], nomes: ['escola', 'colégio', 'colegio', 'creche'] },
+    { id: 'transporte',  rotulo: 'Estação',                         claro: '#00897b', escuro: '#80cbc4',
+      tipos: ['train_station'], nomes: ['estação', 'estacao'] },
+    { id: 'esporte',     rotulo: 'Ginásio e estádio',               claro: '#7cb342', escuro: '#c5e1a5',
+      tipos: ['stadium', 'sports_hall'], nomes: ['ginásio', 'ginasio', 'estádio', 'estadio'] },
+    { id: 'combustivel', rotulo: 'Posto de combustível',            claro: '#e8710a', escuro: '#ffb74d',
+      tipos: [], nomes: ['posto'] }
+  ];
+
+  // Expressão de cor: categoria primeiro; prédios sem categoria usam a escala de altura (T.predios)
+  function corPredios(T, ehClaro) {
+    const casos = [];
+    CATEGORIAS_PREDIO.forEach(c => {
+      const condicoes = [];
+      if (c.tipos.length) condicoes.push(['in', ['get', 'tipo'], ['literal', c.tipos]]);
+      c.nomes.forEach(palavra => condicoes.push(
+        ['>=', ['index-of', palavra, ['downcase', ['to-string', ['coalesce', ['get', 'nome'], '']]]], 0]));
+      casos.push(condicoes.length > 1 ? ['any', ...condicoes] : condicoes[0], ehClaro ? c.claro : c.escuro);
+    });
+    return ['case', ...casos, T.predios];
   }
 
   // --- Lugares (rótulos estilo Google Maps) ---
@@ -819,8 +857,8 @@
       if (map.getLayer('rios-corrego')) set('rios-corrego', 'line', 'line-color', T.rio);
       if (map.getLayer('rios-area')) set('rios-area', 'fill', 'fill-color', T.rio);
       if (map.getLayer('agua-osm')) set('agua-osm', 'fill', 'fill-color', T.rio);
-      if (map.getLayer('predios-altura')) set('predios-altura', 'fill-extrusion', 'fill-extrusion-color', T.predios);
-      if (map.getLayer('manuais')) set('manuais', 'fill-extrusion', 'fill-extrusion-color', T.predios);
+      if (map.getLayer('predios-altura')) set('predios-altura', 'fill-extrusion', 'fill-extrusion-color', corPredios(T, nome === 'claro'));
+      if (map.getLayer('manuais')) set('manuais', 'fill-extrusion', 'fill-extrusion-color', corPredios(T, nome === 'claro'));
       if (map.getLayer('limite-mascara')) {
         set('limite-mascara', 'fill', 'fill-color', T.mascara);
         set('limite-mascara', 'fill', 'fill-opacity', T.mascaraOp);
@@ -834,6 +872,19 @@
       const p = T.predios.slice(3), parar = [];
       for (let i = 0; i < p.length; i += 2) parar.push(p[i + 1] + ' ' + ((p[i] - 3) / 37 * 100).toFixed(1) + '%');
       document.getElementById('legenda-barra').style.background = 'linear-gradient(to right, ' + parar.join(', ') + ')';
+      const caixaEsp = document.getElementById('legenda-especiais');
+      caixaEsp.innerHTML = '';
+      CATEGORIAS_PREDIO.forEach(c => {
+        const linha = document.createElement('div');
+        linha.className = 'especial';
+        const cor = document.createElement('span');
+        cor.className = 'swatch';
+        cor.style.background = nome === 'claro' ? c.claro : c.escuro;
+        const texto = document.createElement('span');
+        texto.textContent = c.rotulo;
+        linha.append(cor, texto);
+        caixaEsp.appendChild(linha);
+      });
       document.getElementById('btn-tema').textContent = 'Tema: ' + nome;
       document.body.classList.toggle('escuro', nome === 'escuro');
     }
