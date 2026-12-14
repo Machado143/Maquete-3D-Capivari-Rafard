@@ -53,8 +53,19 @@
     font-size: 14px; line-height: 1.45;
   }
   body.escuro .painel { box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+  body.escuro .maplibregl-ctrl-group { background: #1b2127; }
+  body.escuro .maplibregl-ctrl-group button + button { border-top-color: #2b3439; }
+  body.escuro .maplibregl-ctrl-group button .maplibregl-ctrl-icon { filter: invert(1); }
 
-  .cabecalho { margin-bottom: 4px; }
+  .cabecalho { margin-bottom: 4px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .painel .btn-recolher { width: auto; flex: none; padding: 4px 10px; font-size: 12.5px; }
+  .painel.recolhido { width: 230px; max-height: none; overflow: visible; padding: 12px 14px; }
+  .painel.recolhido .cabecalho { margin-bottom: 0; align-items: center; }
+  .painel.recolhido .sub,
+  .painel.recolhido .grupo:not(.grupo-legenda),
+  .painel.recolhido .notas,
+  .painel.recolhido .legenda-uso,
+  .painel.recolhido #legenda-especiais { display: none; }
   .cabecalho h1 {
     margin: 0; font-family: var(--serif); font-weight: 600;
     font-size: 22px; letter-spacing: -.01em; line-height: 1.15;
@@ -153,8 +164,11 @@
 <div id="map"></div>
 <div class="painel" role="region" aria-label="Controles do mapa">
   <header class="cabecalho">
-    <h1>Maquete 3D</h1>
-    <p class="sub">Capivari e Rafard (SP)</p>
+    <div>
+      <h1>Maquete 3D</h1>
+      <p class="sub">Capivari e Rafard (SP)</p>
+    </div>
+    <button type="button" id="btn-recolher" class="btn-recolher" aria-expanded="true" aria-label="Recolher painel de controles">Recolher</button>
   </header>
 
   <section class="grupo" aria-labelledby="g-camera">
@@ -228,11 +242,11 @@
     </div>
   </section>
 
-  <section class="grupo" aria-labelledby="g-legenda">
+  <section class="grupo grupo-legenda" aria-labelledby="g-legenda">
     <h2 id="g-legenda" class="legenda-titulo">Altura dos prédios</h2>
     <div id="legenda-barra"></div>
     <div id="legenda-escala" class="legenda-escala"></div>
-    <div class="legenda-titulo" style="margin-top:12px">Prédios com uso identificado</div>
+    <div class="legenda-titulo legenda-uso" style="margin-top:12px">Prédios com uso identificado</div>
     <div id="legenda-especiais" class="especiais"></div>
   </section>
 
@@ -287,11 +301,37 @@
     pitch: 60,
     bearing: -20,
     maxPitch: 80,
-    minZoom: 11
+    minZoom: 11,
+    customAttribution: ['Prédios: Google Open Buildings, Microsoft, OpenStreetMap', 'Limites: IBGE']
   });
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
-  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+
+  // --- Painel recolhível (lembra a escolha; em tela estreita começa recolhido) ---
+  (() => {
+    const painel = document.querySelector('.painel');
+    const btn = document.getElementById('btn-recolher');
+    const CHAVE = 'maquete-painel-recolhido';
+    function aplicar(recolhido) {
+      painel.classList.toggle('recolhido', recolhido);
+      btn.textContent = recolhido ? 'Abrir' : 'Recolher';
+      btn.setAttribute('aria-expanded', String(!recolhido));
+      btn.setAttribute('aria-label', recolhido ? 'Abrir painel de controles' : 'Recolher painel de controles');
+    }
+    let inicial = window.matchMedia('(max-width: 600px)').matches;
+    try {
+      const salvo = localStorage.getItem(CHAVE);
+      if (salvo !== null) inicial = salvo === '1';
+    } catch (err) { console.warn('Preferência do painel não lida:', err); }
+    aplicar(inicial);
+    btn.addEventListener('click', () => {
+      const recolher = !painel.classList.contains('recolhido');
+      aplicar(recolher);
+      try { localStorage.setItem(CHAVE, recolher ? '1' : '0'); }
+      catch (err) { console.warn('Preferência do painel não salva:', err); }
+    });
+  })();
 
   let limiteBounds = FALLBACK_BOUNDS;
 
@@ -427,6 +467,15 @@
     'esporte',      '#7cb342',
     '#5f6368'];
 
+  // Cor dos lugares por tema. Escuro: reaproveita as cores `escuro` de CATEGORIAS_PREDIO.
+  function corLugares(ehClaro) {
+    if (ehClaro) return COR_CATEGORIA;
+    const pares = [];
+    CATEGORIAS_PREDIO.forEach(c => pares.push(c.id, c.escuro));
+    pares.push('comercio', '#ffb74d');
+    return ['match', ['get', 'categoria'], ...pares, '#bdc1c6'];
+  }
+
   function distM(a, b) { // aproximação plana, suficiente para distâncias curtas
     const kx = 111320 * Math.cos(a[1] * Math.PI / 180), ky = 110574;
     return Math.hypot((a[0] - b[0]) * kx, (a[1] - b[1]) * ky);
@@ -485,7 +534,9 @@
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 14, 3, 18, 6],
         'circle-color': COR_CATEGORIA,
-        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5
+        'circle-stroke-color': '#ffffff', 'circle-stroke-width': 1.5,
+        'circle-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'prioridade'], 0], 1, 0], 16, 1],
+        'circle-stroke-opacity': ['step', ['zoom'], ['case', ['==', ['get', 'prioridade'], 0], 1, 0], 16, 1]
       }
     }, primeiroSimbolo ? primeiroSimbolo.id : undefined);
     // Rótulos no topo: têm prioridade de colisão sobre os rótulos do estilo base
@@ -495,8 +546,13 @@
         'text-field': ['get', 'nome'],
         'text-font': ['Noto Sans Bold'],
         'text-size': ['interpolate', ['linear'], ['zoom'], 14, 11, 18, 14],
-        'text-anchor': 'left', 'text-offset': [0.9, 0], 'text-max-width': 9,
-        'text-optional': true, 'symbol-sort-key': ['get', 'prioridade']
+        'text-anchor': 'left', 'text-offset': [0.9, 0], 'text-max-width': 12,
+        'text-padding': 4,
+        'text-optional': true,
+        // menor = colocado primeiro: curado antes de prédio; dentro disso, saúde e público antes
+        'symbol-sort-key': ['+', ['*', ['get', 'prioridade'], 10],
+          ['match', ['get', 'categoria'], 'saude', 0, 'publico', 1, 'religioso', 2, 'educacao', 3,
+            'transporte', 4, 'mercado', 5, 'combustivel', 6, 'esporte', 7, 'comercio', 8, 9]]
       },
       paint: { 'text-color': COR_CATEGORIA, 'text-halo-color': '#ffffff', 'text-halo-width': 1.8 }
     });
@@ -674,7 +730,26 @@
     // POIs do estilo base (comércio, escolas, praças etc.): mostrar a partir de zoom 15
     map.getStyle().layers.filter(l => l['source-layer'] === 'poi').forEach(l => {
       map.setLayerZoomRange(l.id, Math.min(l.minzoom ?? 0, 15), l.maxzoom ?? 24);
+      // parada de ônibus: ícone grande, sem função aqui (a Rodoviária vem de lugares.json)
+      try {
+        const semOnibus = v => ['case', ['==', ['get', 'subclass'], 'bus_stop'], 0, v];
+        map.setPaintProperty(l.id, 'icon-opacity', semOnibus(1));
+        map.setPaintProperty(l.id, 'text-opacity', semOnibus(1));
+      } catch (err) { console.error('Falha ao ocultar parada de ônibus em', l.id, err); }
     });
+
+    // Nomes de rua e escudos de rodovia (BR-478): menos ruído na vista inclinada
+    map.getStyle().layers
+      .filter(l => l.type === 'symbol' && l['source-layer'] === 'transportation_name')
+      .forEach(l => {
+        try {
+          if (/shield/i.test(l.id) || (l.layout || {})['icon-image']) {
+            map.setLayoutProperty(l.id, 'symbol-spacing', 600);
+          } else {
+            map.setLayerZoomRange(l.id, Math.max(l.minzoom ?? 0, 16), l.maxzoom ?? 24);
+          }
+        } catch (err) { console.error('Falha ao ajustar rótulo de via', l.id, err); }
+      });
 
     // Relevo (Terrarium, AWS Terrain Tiles) + sombreado + luz
     const EXAGERO = 1.5; // Capivari é pouco acidentada; 1 = escala real
@@ -981,7 +1056,8 @@
         texto: '#5b5b57', halo: '#ffffff', mascara: '#f7f7f5', mascaraOp: 0.75,
         sombra: '#7d7b74', luz: { intensity: 0.55, position: [1.15, 215, 50] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
-          3, '#9fd0c9', 4.5, '#5fb0a6', 5.5, '#2f8a84', 6.5, '#1f6b6a', 10, '#174f52', 16, '#0f3436']
+          3, '#40968f', 3.75, '#2b837e', 4.5, '#227270', 5, '#1e6766', 5.5, '#1b5c5d', 6, '#185254', 6.5, '#15484a',
+          8, '#134345', 10, '#123d3f', 13, '#10383b', 16, '#0f3436']
       },
       escuro: {
         fundo: '#0e1316', terra: '#151b1f', agua: '#0a1a22', rio: '#3a7396', via: '#27313a', borda: '#0b0f12',
@@ -1092,7 +1168,9 @@
       if (map.getLayer('areas-verdes')) set('areas-verdes', 'fill', 'fill-color', nome === 'claro' ? '#cfdcc4' : '#1d3a2d');
       if (map.getLayer('limite-linha')) set('limite-linha', 'line', 'line-color', nome === 'claro' ? '#17555a' : '#8fd0c9');
       if (map.getLayer('lugares-rotulo')) set('lugares-rotulo', 'symbol', 'text-halo-color', nome === 'claro' ? '#ffffff' : '#12161b');
+      if (map.getLayer('lugares-rotulo')) set('lugares-rotulo', 'symbol', 'text-color', corLugares(nome === 'claro'));
       if (map.getLayer('lugares-ponto')) set('lugares-ponto', 'circle', 'circle-stroke-color', nome === 'claro' ? '#ffffff' : '#12161b');
+      if (map.getLayer('lugares-ponto')) set('lugares-ponto', 'circle', 'circle-color', corLugares(nome === 'claro'));
       map.setLight({ anchor: 'viewport', color: '#ffffff', intensity: T.luz.intensity, position: T.luz.position });
       const p = T.predios.slice(3), parar = [];
       const VMIN = 3, VMAX = p[p.length - 2];
