@@ -402,6 +402,28 @@
       status.textContent = 'Limites do IBGE indisponíveis. Usando retângulo aproximado.';
     }
 
+    // Rios (OSM): camada própria por cima do mapa base; ausente = o mapa segue sem ela
+    try {
+      const rr = await fetch('rios.geojson');
+      if (rr.ok) {
+        const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
+        map.addSource('rios', { type: 'geojson', data: await rr.json() });
+        map.addLayer({
+          id: 'rios', type: 'line', source: 'rios', minzoom: 9,
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: {
+            'line-color': '#6fa3c9',
+            'line-width': ['match', ['get', 'waterway'],
+              'river', ['interpolate', ['linear'], ['zoom'], 9, 1.5, 14, 5, 17, 10],
+              'canal', ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 3.5, 17, 7],
+              ['interpolate', ['linear'], ['zoom'], 11, 1.5, 14, 3, 17, 6]]
+          }
+        }, rioBase ? rioBase.id : undefined);
+      }
+    } catch (err) {
+      console.error('Falha ao carregar rios.geojson:', err);
+    }
+
     // Camada própria: prédios com altura (OSM + estimativa do raster)
     let camadaPropria = false;
     let prediosNomes = null;
@@ -551,7 +573,7 @@
       'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
       'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
       ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
-    const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
+    const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'rios', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     let temaAtual = 'claro';
     function aplicarTema(nome) {
       temaAtual = nome;
@@ -578,6 +600,7 @@
           set(l.id, l.type, 'fill-extrusion-color', nome === 'claro' ? '#d9e6e8' : '#2b6f8f');
         }
       });
+      if (map.getLayer('rios')) set('rios', 'line', 'line-color', T.rio);
       if (map.getLayer('predios-altura')) set('predios-altura', 'fill-extrusion', 'fill-extrusion-color', T.predios);
       if (map.getLayer('manuais')) set('manuais', 'fill-extrusion', 'fill-extrusion-color', T.predios);
       if (map.getLayer('limite-mascara')) {
