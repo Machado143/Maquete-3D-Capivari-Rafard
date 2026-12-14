@@ -347,6 +347,21 @@
       tipos: [], nomes: ['posto'] }
   ];
 
+  // Condição de filtro de uma categoria (tipo do OSM ou palavra no nome)
+  function condicaoCategoria(c) {
+    const condicoes = [];
+    if (c.tipos.length) condicoes.push(['in', ['get', 'tipo'], ['literal', c.tipos]]);
+    c.nomes.forEach(palavra => condicoes.push(
+      ['>=', ['index-of', palavra, ['downcase', ['to-string', ['coalesce', ['get', 'nome'], '']]]], 0]));
+    return condicoes.length > 1 ? ['any', ...condicoes] : condicoes[0];
+  }
+  // Cor por categoria, sem fallback de altura (usada só nos prédios em realce)
+  function corCategorias(ehClaro) {
+    const casos = [];
+    CATEGORIAS_PREDIO.forEach(c => casos.push(condicaoCategoria(c), ehClaro ? c.claro : c.escuro));
+    return ['case', ...casos, '#000000'];
+  }
+
   // Expressão de cor: categoria primeiro; prédios sem categoria usam a escala de altura (T.predios)
   function corPredios(T, ehClaro) {
     const casos = [];
@@ -702,7 +717,8 @@
       btn.addEventListener('click', () => {
         camadaPropria = !camadaPropria;
         map.setLayoutProperty('predios-altura', 'visibility', camadaPropria ? 'visible' : 'none');
-        map.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'predios-altura')
+        map.setLayoutProperty('predios-realce', 'visibility', camadaPropria ? 'visible' : 'none');
+        map.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'predios-altura' && l.id !== 'predios-realce')
           .forEach(l => map.setLayoutProperty(l.id, 'visibility', camadaPropria ? 'none' : 'visible'));
         btn.textContent = 'Prédios estimados: ' + (camadaPropria ? 'ligado' : 'desligado');
       });
@@ -745,6 +761,18 @@
       if (rm.ok) manuais = (await rm.json()).features || [];
     } catch (err) { console.warn('predios_manuais.geojson não carregado:', err); }
     const antesRot = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+    // Realce: prédios com uso identificado, 1 m mais altos que o volume, para se destacarem da massa
+    map.addLayer({
+      id: 'predios-realce', type: 'fill-extrusion', source: 'predios-altura', 'source-layer': 'predios',
+      filter: ['any', ...CATEGORIAS_PREDIO.map(condicaoCategoria)],
+      layout: { visibility: 'none' },
+      paint: {
+        'fill-extrusion-height': ['+', ['get', 'altura'], 1],
+        'fill-extrusion-color': corCategorias(true),
+        'fill-extrusion-opacity': 1
+      }
+    });
+
     map.addSource('manuais', { type: 'geojson', data: { type: 'FeatureCollection', features: manuais } });
     map.addLayer({
       id: 'manuais', type: 'fill-extrusion', source: 'manuais',
@@ -824,7 +852,7 @@
       'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
       'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
       ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
-    const NOSSAS = ['areas-verdes', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
+    const NOSSAS = ['predios-realce', 'areas-verdes', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     // --- Ruas: hierarquia por classe (OpenMapTiles: motorway, trunk, primary, ...) ---
     // Larguras em px nos zooms 11, 14, 16 e 18
     const ZOOMS_VIA = [11, 14, 16, 18];
@@ -911,6 +939,7 @@
       if (map.getLayer('agua-osm')) set('agua-osm', 'fill', 'fill-color', T.rio);
       if (map.getLayer('predios-altura')) set('predios-altura', 'fill-extrusion', 'fill-extrusion-color', corPredios(T, nome === 'claro'));
       if (map.getLayer('manuais')) set('manuais', 'fill-extrusion', 'fill-extrusion-color', corPredios(T, nome === 'claro'));
+      if (map.getLayer('predios-realce')) set('predios-realce', 'fill-extrusion', 'fill-extrusion-color', corCategorias(nome === 'claro'));
       if (map.getLayer('limite-mascara')) {
         set('limite-mascara', 'fill', 'fill-color', T.mascara);
         set('limite-mascara', 'fill', 'fill-opacity', T.mascaraOp);
