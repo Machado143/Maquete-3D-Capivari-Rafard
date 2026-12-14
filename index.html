@@ -402,8 +402,8 @@
       status.textContent = 'Limites do IBGE indisponíveis. Usando retângulo aproximado.';
     }
 
-    // Rios (OSM): camada própria por cima do mapa base; ausente = o mapa segue sem ela
-    // Larguras em metros aproximadas, convertidas em pixels por zoom (MapLibre usa tiles de 512 px)
+    // Rios: córregos como linha (largura mínima de 2 px); rios e canais como área com largura real em metros
+    // MapLibre usa tiles de 512 px: px por metro = 2^z / (78271.5 * cos(lat))
     const RESOLUCAO_Z0 = 78271.5 * Math.cos(-23.0 * Math.PI / 180);
     function larguraReal(metros, minimo) {
       const stops = [];
@@ -412,7 +412,7 @@
       });
       return ['interpolate', ['linear'], ['zoom'], ...stops];
     }
-    // Suaviza o traçado (Chaikin): arredonda as curvas sem mudar os pontos extremos
+    // Suaviza o traçado dos córregos (Chaikin), sem mudar os pontos extremos
     function suavizar(coords, rodadas) {
       let c = coords;
       for (let r = 0; r < rodadas; r++) {
@@ -427,17 +427,6 @@
       }
       return c;
     }
-    const ehRio = ['in', 'Rio ', ['coalesce', ['get', 'name'], '']];
-    const CLASSES_RIOS = [
-      { id: 'rios-rio', metros: 20, minimo: 2,
-        filtro: ['all', ['==', ['get', 'waterway'], 'river'], ehRio] },
-      { id: 'rios-ribeirao', metros: 6, minimo: 2,
-        filtro: ['all', ['==', ['get', 'waterway'], 'river'], ['!', ehRio]] },
-      { id: 'rios-canal', metros: 8, minimo: 2,
-        filtro: ['==', ['get', 'waterway'], 'canal'] },
-      { id: 'rios-corrego', metros: 2, minimo: 2,
-        filtro: ['==', ['get', 'waterway'], 'stream'] }
-    ];
     try {
       const rr = await fetch('rios.geojson');
       if (rr.ok) {
@@ -449,16 +438,43 @@
         });
         map.addSource('rios', { type: 'geojson', data: dados });
         const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
-        CLASSES_RIOS.forEach(c => {
-          map.addLayer({
-            id: c.id, type: 'line', source: 'rios', minzoom: 9, filter: c.filtro,
-            layout: { 'line-cap': 'round', 'line-join': 'round' },
-            paint: { 'line-color': '#6fa3c9', 'line-width': larguraReal(c.metros, c.minimo) }
-          }, rioBase ? rioBase.id : undefined);
-        });
+        map.addLayer({
+          id: 'rios-corrego', type: 'line', source: 'rios', minzoom: 9,
+          filter: ['==', ['get', 'waterway'], 'stream'],
+          layout: { 'line-cap': 'round', 'line-join': 'round' },
+          paint: { 'line-color': '#6fa3c9', 'line-width': larguraReal(2, 2) }
+        }, rioBase ? rioBase.id : undefined);
       }
     } catch (err) {
       console.error('Falha ao carregar rios.geojson:', err);
+    }
+    try {
+      const ra = await fetch('rios_area.geojson');
+      if (ra.ok) {
+        map.addSource('rios-area', { type: 'geojson', data: await ra.json() });
+        const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
+        map.addLayer({
+          id: 'rios-area', type: 'fill', source: 'rios-area', minzoom: 9,
+          paint: { 'fill-color': '#6fa3c9', 'fill-opacity': 0.95 }
+        }, rioBase ? rioBase.id : undefined);
+      }
+    } catch (err) {
+      console.error('Falha ao carregar rios_area.geojson:', err);
+    }
+
+    // Lagos, açudes e represas (OSM, natural=water): contorno real da água
+    try {
+      const ro = await fetch('agua_osm.geojson');
+      if (ro.ok) {
+        map.addSource('agua-osm', { type: 'geojson', data: await ro.json() });
+        const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
+        map.addLayer({
+          id: 'agua-osm', type: 'fill', source: 'agua-osm', minzoom: 9,
+          paint: { 'fill-color': '#6fa3c9', 'fill-opacity': 0.95 }
+        }, rioBase ? rioBase.id : undefined);
+      }
+    } catch (err) {
+      console.error('Falha ao carregar agua_osm.geojson:', err);
     }
 
     // Camada própria: prédios com altura (OSM + estimativa do raster)
@@ -610,7 +626,7 @@
       'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
       'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
       ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
-    const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'rios-rio', 'rios-ribeirao', 'rios-canal', 'rios-corrego', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
+    const NOSSAS = ['limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     let temaAtual = 'claro';
     function aplicarTema(nome) {
       temaAtual = nome;
@@ -637,9 +653,9 @@
           set(l.id, l.type, 'fill-extrusion-color', nome === 'claro' ? '#d9e6e8' : '#2b6f8f');
         }
       });
-      ['rios-rio', 'rios-ribeirao', 'rios-canal', 'rios-corrego'].forEach(id => {
-        if (map.getLayer(id)) set(id, 'line', 'line-color', T.rio);
-      });
+      if (map.getLayer('rios-corrego')) set('rios-corrego', 'line', 'line-color', T.rio);
+      if (map.getLayer('rios-area')) set('rios-area', 'fill', 'fill-color', T.rio);
+      if (map.getLayer('agua-osm')) set('agua-osm', 'fill', 'fill-color', T.rio);
       if (map.getLayer('predios-altura')) set('predios-altura', 'fill-extrusion', 'fill-extrusion-color', T.predios);
       if (map.getLayer('manuais')) set('manuais', 'fill-extrusion', 'fill-extrusion-color', T.predios);
       if (map.getLayer('limite-mascara')) {
