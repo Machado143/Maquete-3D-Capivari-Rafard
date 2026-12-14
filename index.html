@@ -4,57 +4,179 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maquete 3D Capivari-Rafard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
-  html, body { margin: 0; height: 100%; font-family: system-ui, sans-serif; }
+  /* Paleta: papel de prancha de arquitetura e tinta. Um acento (verde-azulado) só para foco e ações principais. */
+  :root {
+    --papel: #f2f1ed;
+    --sup: rgba(250, 250, 247, .95);
+    --tinta: #1d2326;
+    --tinta-2: #5b6468;
+    --linha: #d6d5ce;
+    --acento: #17555a;
+    --acento-texto: #f7f7f4;
+    --hover: rgba(23, 85, 90, .07);
+    --foco: #17555a;
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color-scheme: light;
+  }
+  body.escuro {
+    --papel: #0f1417;
+    --sup: rgba(20, 26, 30, .95);
+    --tinta: #e6e3dc;
+    --tinta-2: #9aa3a6;
+    --linha: #2b3439;
+    --acento: #8fd0c9;
+    --acento-texto: #0f1417;
+    --hover: rgba(143, 208, 201, .08);
+    --foco: #8fd0c9;
+    color-scheme: dark;
+  }
+
+  html, body { margin: 0; height: 100%; background: var(--papel); font-family: var(--sans); color: var(--tinta); }
   #map { position: absolute; inset: 0; }
+
   .painel {
-    position: absolute; top: 12px; left: 12px; z-index: 1;
-    background: rgba(255,255,255,.92); border-radius: 6px;
-    padding: 10px 12px; font-size: 14px; max-width: 260px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.3);
+    position: absolute; top: 16px; left: 16px; z-index: 1;
+    width: min(300px, calc(100% - 32px));
+    max-height: calc(100% - 32px); overflow-y: auto;
+    box-sizing: border-box; padding: 18px;
+    background: var(--sup);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--linha); border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .10);
+    font-size: 14px; line-height: 1.45;
   }
-  .painel h1 { font-size: 16px; margin: 0 0 6px; }
+  body.escuro .painel { box-shadow: 0 10px 30px rgba(0, 0, 0, .45); }
+
+  .cabecalho { margin-bottom: 4px; }
+  .cabecalho h1 {
+    margin: 0; font-family: var(--serif); font-weight: 600;
+    font-size: 22px; letter-spacing: -.01em; line-height: 1.15;
+  }
+  .sub { margin: 4px 0 0; font-size: 12.5px; color: var(--tinta-2); }
+
+  .grupo { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--linha); }
+  .grupo h2 {
+    margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2);
+  }
+
+  .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .lista { display: grid; gap: 6px; }
+
   .painel button {
-    font: inherit; padding: 6px 10px; margin: 2px 4px 0 0;
-    border: 1px solid #888; background: #fff; border-radius: 4px; cursor: pointer;
+    font: inherit; font-size: 13.5px; font-weight: 500;
+    width: 100%; box-sizing: border-box; padding: 8px 10px;
+    text-align: left; color: var(--tinta);
+    background: transparent; border: 1px solid var(--linha); border-radius: 6px;
+    cursor: pointer; transition: background-color .15s, border-color .15s;
   }
-  .painel button:focus-visible { outline: 2px solid #1a56db; outline-offset: 2px; }
-  body.escuro .painel { background: rgba(24,29,36,.92); color: #d8e0ea; }
-  body.escuro .painel select { background: #232a33; color: #d8e0ea; border-color: #55606e; }
-  body.escuro .painel button { background: #232a33; color: #d8e0ea; border-color: #55606e; }
-  body.escuro #info, body.escuro #status { color: #b6c2d0; }
-  #info, #status { margin-top: 6px; font-size: 12px; color: #333; min-height: 1.2em; }
+  .painel button:hover:not(:disabled) { background: var(--hover); border-color: var(--tinta-2); }
+  .painel button:disabled { opacity: .45; cursor: not-allowed; }
+  .painel button.primario { background: var(--acento); color: var(--acento-texto); border-color: var(--acento); text-align: center; }
+  .painel button.primario:hover:not(:disabled) { filter: brightness(1.08); background: var(--acento); }
+  .painel button:focus-visible,
+  .painel select:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+
+  .painel select {
+    font: inherit; font-size: 13.5px; width: 100%; box-sizing: border-box;
+    padding: 8px 10px; color: var(--tinta); background: transparent;
+    border: 1px solid var(--linha); border-radius: 6px;
+  }
+
+  .editor {
+    margin-top: 8px; padding: 10px; font-size: 12.5px; color: var(--tinta-2);
+    border: 1px dashed var(--linha); border-radius: 6px;
+  }
+  .editor .lista { margin-top: 8px; }
+  #ed-status { margin-top: 6px; }
+
+  .legenda-titulo { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); }
+  #legenda-barra { height: 8px; border-radius: 4px; }
+  .legenda-escala {
+    display: flex; justify-content: space-between; margin-top: 4px;
+    font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums;
+  }
+
+  .notas { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--linha); font-size: 11.5px; color: var(--tinta-2); }
+  #status, #info, #coord { margin-top: 6px; font-size: 12.5px; color: var(--tinta); min-height: 1.2em; }
+  #status { color: var(--tinta-2); }
+  #info { font-variant-numeric: tabular-nums; }
+  #coord { color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+
+  @media (max-width: 600px) {
+    .painel { top: 12px; left: 12px; width: calc(100% - 24px); max-height: 46vh; padding: 14px; }
+    .cabecalho h1 { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .painel button { transition: none; }
+  }
 </style>
 </head>
 <body>
 <div id="map"></div>
-<div class="painel">
-  <h1>Maquete 3D Capivari-Rafard</h1>
-  <button id="btn-girar">Girar câmera</button>
-  <button id="btn-topo">Vista de cima</button>
-  <button id="btn-3d">Vista inclinada</button>
-  <button id="btn-cidade">Área toda</button>
-  <button id="btn-tema">Tema: claro</button>
-  <button id="btn-relevo">Relevo: desligado</button>
-  <button id="btn-est" disabled>Prédios estimados: desligado</button>
-  <button id="btn-editar">Editar: desligado</button>
-  <div id="editor" style="display:none;margin-top:6px;font-size:12px">
-    <div>Clique no mapa para marcar os cantos do prédio.</div>
-    <button id="ed-concluir">Concluir prédio</button>
-    <button id="ed-desfazer">Desfazer ponto</button>
-    <button id="ed-baixar">Baixar GeoJSON</button>
-    <div id="ed-status" style="margin-top:4px"></div>
+<div class="painel" role="region" aria-label="Controles do mapa">
+  <header class="cabecalho">
+    <h1>Maquete 3D</h1>
+    <p class="sub">Capivari e Rafard (SP)</p>
+  </header>
+
+  <section class="grupo" aria-labelledby="g-camera">
+    <h2 id="g-camera">Câmera</h2>
+    <div class="grade">
+      <button id="btn-girar">Girar câmera</button>
+      <button id="btn-topo">Vista de cima</button>
+      <button id="btn-3d">Vista inclinada</button>
+      <button id="btn-cidade">Área toda</button>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="g-camadas">
+    <h2 id="g-camadas">Camadas</h2>
+    <div class="lista">
+      <button id="btn-tema">Tema: claro</button>
+      <button id="btn-relevo">Relevo: desligado</button>
+      <button id="btn-est" disabled>Prédios estimados: desligado</button>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="g-lugares">
+    <h2 id="g-lugares">Lugares</h2>
+    <select id="sel-lugar" style="display:none"></select>
+  </section>
+
+  <section class="grupo" aria-labelledby="g-editar">
+    <h2 id="g-editar">Prédios faltantes</h2>
+    <div class="lista">
+      <button id="btn-editar">Editar: desligado</button>
+    </div>
+    <div id="editor" class="editor" style="display:none">
+      <div>Clique no mapa para marcar os cantos do prédio.</div>
+      <div class="lista">
+        <button id="ed-concluir" class="primario">Concluir prédio</button>
+        <button id="ed-desfazer">Desfazer ponto</button>
+        <button id="ed-baixar">Baixar GeoJSON</button>
+      </div>
+      <div id="ed-status"></div>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="g-legenda">
+    <h2 id="g-legenda" class="legenda-titulo">Altura dos prédios</h2>
+    <div id="legenda-barra"></div>
+    <div class="legenda-escala"><span>3 m</span><span>10 m</span><span>25 m</span><span>40 m+</span></div>
+  </section>
+
+  <div class="notas">
+    Relevo: Terrain Tiles (AWS, base SRTM). Alturas estimadas: Google Open Buildings 2.5D Temporal (CC BY 4.0) e OpenStreetMap (ODbL). Estimativas, não medições.
+    <div id="status">Carregando limites dos municípios...</div>
+    <div id="info">Clique em um prédio para ver os dados dele.</div>
+    <div id="coord"></div>
   </div>
-  <select id="sel-lugar" style="display:none;margin-top:6px;width:100%;font:inherit;padding:4px"></select>
-  <div style="margin-top:8px;font-size:11px">Altura dos prédios
-    <div id="legenda-barra" style="height:10px;border-radius:3px;margin:3px 0 2px"></div>
-    <div style="display:flex;justify-content:space-between"><span>3 m</span><span>10 m</span><span>25 m</span><span>40 m+</span></div>
-  </div>
-  <div style="font-size:11px;color:#555;margin-top:4px">Relevo: Terrain Tiles (AWS, base SRTM). Alturas estimadas: Google Open Buildings 2.5D Temporal (CC BY 4.0) e OpenStreetMap (ODbL). Estimativas, não medições.</div>
-  <div id="status">Carregando limites dos municípios...</div>
-  <div id="info">Clique em um prédio para ver os dados dele.</div>
-  <div id="coord" style="font-size:12px;min-height:1.2em"></div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
