@@ -642,6 +642,8 @@
           if (id.includes('waterway')) {
             set(l.id, l.type, 'line-color', T.rio);
             set(l.id, l.type, 'line-width', LARGURA_RIO);
+            // a partir do zoom 9, as linhas do mapa base somem: os rios são desenhados pela camada própria
+            set(l.id, l.type, 'line-opacity', ['step', ['zoom'], 1, 9, 0]);
             return;
           }
           if (id.includes('boundary') || id.includes('aeroway')) return;
