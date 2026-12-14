@@ -81,6 +81,21 @@
     margin: 0 0 8px; font-size: 12.5px; font-weight: 600; color: var(--tinta-2);
   }
 
+  .grupo.fechado h2 { margin-bottom: 0; }
+  .painel .grupo-toggle {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; padding: 2px 0; border: 0; border-radius: 4px; background: transparent;
+    font: inherit; font-size: 12.5px; font-weight: 600; color: var(--tinta-2); cursor: pointer;
+  }
+  .painel .grupo-toggle:hover:not(:disabled) { background: transparent; border-color: transparent; color: var(--tinta); }
+  .grupo-toggle .seta {
+    width: 7px; height: 7px; margin-right: 4px; flex: none;
+    border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg); transition: transform .15s;
+  }
+  .grupo-toggle[aria-expanded="false"] .seta { transform: rotate(-45deg); }
+  .grupo.fechado .grupo-corpo { display: none; }
+
   .grade { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   .lista { display: grid; gap: 6px; }
 
@@ -161,6 +176,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .painel button { transition: none; }
+    .grupo-toggle .seta { transition: none; }
   }
 </style>
 </head>
@@ -338,6 +354,53 @@
       aplicar(recolher);
       try { localStorage.setItem(CHAVE, recolher ? '1' : '0'); }
       catch (err) { console.warn('Preferência do painel não salva:', err); }
+    });
+  })();
+
+  // --- Grupos do painel recolhíveis (a legenda de altura fica sempre aberta) ---
+  (() => {
+    const CHAVE = 'maquete-grupos-abertos';
+    // true = aberto por padrão
+    const PADRAO = { 'g-camera': true, 'g-camadas': true, 'g-mostrar': false, 'g-lugares': true, 'g-editar': false };
+    const estado = Object.assign({}, PADRAO);
+    try { Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE) || '{}')); }
+    catch (err) { console.warn('Preferência dos grupos não lida:', err); }
+
+    Object.keys(PADRAO).forEach(idTitulo => {
+      const titulo = document.getElementById(idTitulo);
+      if (!titulo) return;
+      const grupo = titulo.closest('.grupo');
+      const corpo = document.createElement('div');
+      corpo.className = 'grupo-corpo';
+      corpo.id = 'corpo-' + idTitulo.slice(2);
+      while (titulo.nextSibling) corpo.appendChild(titulo.nextSibling); // listeners e IDs seguem junto
+      grupo.appendChild(corpo);
+
+      const botao = document.createElement('button');
+      botao.type = 'button';
+      botao.className = 'grupo-toggle';
+      botao.setAttribute('aria-controls', corpo.id);
+      const texto = document.createElement('span');
+      texto.textContent = titulo.textContent;
+      const seta = document.createElement('span');
+      seta.className = 'seta';
+      seta.setAttribute('aria-hidden', 'true');
+      botao.append(texto, seta);
+      titulo.textContent = '';
+      titulo.appendChild(botao);
+
+      function aplicar(aberto) {
+        grupo.classList.toggle('fechado', !aberto);
+        botao.setAttribute('aria-expanded', String(aberto));
+      }
+      aplicar(estado[idTitulo] !== false);
+      botao.addEventListener('click', () => {
+        const aberto = grupo.classList.contains('fechado');
+        aplicar(aberto);
+        estado[idTitulo] = aberto;
+        try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
+        catch (err) { console.warn('Preferência dos grupos não salva:', err); }
+      });
     });
   })();
 
