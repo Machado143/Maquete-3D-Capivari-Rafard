@@ -2,7 +2,7 @@
   "type": "FeatureCollection",
   "generator": "overpass-turbo",
   "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL.",
-  "timestamp": "2026-12-14T13:39:51Z",
+  "timestamp": "2026-12-14T13:48:04Z",
   "features": [
     {
       "type": "Feature",
@@ -45252,7 +45252,7 @@
       "id": "way/761709777",
       "properties": {
         "@id": "way/761709777",
-        "waterway": "stream"
+        "waterway": "river"
       },
       "geometry": {
         "type": "LineString",
@@ -45652,7 +45652,7 @@
       "id": "way/761709783",
       "properties": {
         "@id": "way/761709783",
-        "waterway": "stream"
+        "waterway": "river"
       },
       "geometry": {
         "type": "LineString",
@@ -45867,7 +45867,7 @@
       "id": "way/761709786",
       "properties": {
         "@id": "way/761709786",
-        "waterway": "stream"
+        "waterway": "river"
       },
       "geometry": {
         "type": "LineString",
@@ -72710,7 +72710,7 @@
       "id": "way/1408706765",
       "properties": {
         "@id": "way/1408706765",
-        "waterway": "stream"
+        "waterway": "river"
       },
       "geometry": {
         "type": "LineString",
