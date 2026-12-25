@@ -1,0 +1,3178 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.4968383,
+              -22.9991141
+            ],
+            [
+              -47.4973396,
+              -22.9992441
+            ],
+            [
+              -47.4977574,
+              -22.9993403
+            ],
+            [
+              -47.4984528,
+              -22.999385
+            ],
+            [
+              -47.4986373,
+              -22.999425
+            ],
+            [
+              -47.5000463,
+              -22.9993996
+            ],
+            [
+              -47.5009629,
+              -22.9993929
+            ],
+            [
+              -47.5020399,
+              -22.999385
+            ],
+            [
+              -47.5030492,
+              -22.9993776
+            ],
+            [
+              -47.5041817,
+              -22.9993693
+            ],
+            [
+              -47.5051873,
+              -22.9993666
+            ],
+            [
+              -47.5061637,
+              -22.9993639
+            ],
+            [
+              -47.507328,
+              -22.9993607
+            ],
+            [
+              -47.5083037,
+              -22.9993579
+            ],
+            [
+              -47.5090703,
+              -22.9993557
+            ],
+            [
+              -47.5099897,
+              -22.999353
+            ],
+            [
+              -47.5111071,
+              -22.9993649
+            ],
+            [
+              -47.5116001,
+              -22.9993701
+            ]
+          ],
+          [
+            [
+              -47.4986373,
+              -22.999425
+            ],
+            [
+              -47.4984475,
+              -22.9994378
+            ],
+            [
+              -47.4977486,
+              -22.999413
+            ],
+            [
+              -47.4973182,
+              -22.9993164
+            ],
+            [
+              -47.4968095,
+              -22.9991838
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Bento Dias",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 1,
+            "local": "Rua Bento Dias (Ponte do Posto Petronas)",
+            "bairro": "",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5065934,
+            -22.9893238
+          ],
+          [
+            -47.5064306,
+            -22.9895182
+          ],
+          [
+            -47.5062853,
+            -22.9897235
+          ],
+          [
+            -47.5060869,
+            -22.989893
+          ],
+          [
+            -47.5054035,
+            -22.9902754
+          ],
+          [
+            -47.50519,
+            -22.9903824
+          ],
+          [
+            -47.5050442,
+            -22.9904556
+          ],
+          [
+            -47.5047206,
+            -22.99062
+          ],
+          [
+            -47.5044686,
+            -22.9907481
+          ],
+          [
+            -47.5042619,
+            -22.9908877
+          ],
+          [
+            -47.5042301,
+            -22.9909036
+          ],
+          [
+            -47.5035555,
+            -22.9912421
+          ],
+          [
+            -47.503061,
+            -22.9914901
+          ],
+          [
+            -47.5025373,
+            -22.9917086
+          ],
+          [
+            -47.5020708,
+            -22.9918969
+          ],
+          [
+            -47.5016432,
+            -22.9921305
+          ],
+          [
+            -47.5010847,
+            -22.9924582
+          ],
+          [
+            -47.5007533,
+            -22.9927162
+          ],
+          [
+            -47.500385,
+            -22.9929874
+          ],
+          [
+            -47.4988097,
+            -22.9944997
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Avenida Belmiro Guitti ---- Chiquinho Quadros",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 2,
+            "local": "Trecho da Av. Belmiro Guitti",
+            "bairro": "Pipeiro",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5069844,
+            -23.0077281
+          ],
+          [
+            -47.5070804,
+            -23.0077251
+          ],
+          [
+            -47.5072479,
+            -23.0076842
+          ],
+          [
+            -47.5082156,
+            -23.0073182
+          ],
+          [
+            -47.5094423,
+            -23.0068594
+          ],
+          [
+            -47.5095543,
+            -23.0068617
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Miguel Assad",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 4,
+            "local": "Rua Miguel Assad",
+            "bairro": "Nova Aparecida",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5187304,
+            -23.0115088
+          ],
+          [
+            -47.5189199,
+            -23.0118206
+          ],
+          [
+            -47.5196944,
+            -23.0129672
+          ],
+          [
+            -47.519744,
+            -23.0131586
+          ],
+          [
+            -47.519744,
+            -23.0133588
+          ],
+          [
+            -47.5196753,
+            -23.0135291
+          ],
+          [
+            -47.5194551,
+            -23.0137234
+          ],
+          [
+            -47.5189267,
+            -23.0140096
+          ],
+          [
+            -47.5183999,
+            -23.0143153
+          ],
+          [
+            -47.5181091,
+            -23.0144457
+          ],
+          [
+            -47.5179965,
+            -23.0144721
+          ],
+          [
+            -47.5178115,
+            -23.0144299
+          ],
+          [
+            -47.5175711,
+            -23.0141753
+          ],
+          [
+            -47.5171628,
+            -23.0135221
+          ],
+          [
+            -47.517077,
+            -23.013271
+          ],
+          [
+            -47.5169091,
+            -23.0124721
+          ],
+          [
+            -47.5168023,
+            -23.0122684
+          ],
+          [
+            -47.5167222,
+            -23.0121385
+          ],
+          [
+            -47.5167204,
+            -23.0120687
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua João Moretti",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 5,
+            "local": "Rua João Moretti",
+            "bairro": "Moreto",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5072326,
+            -22.9957215
+          ],
+          [
+            -47.506996,
+            -22.9957134
+          ],
+          [
+            -47.5061833,
+            -22.9957038
+          ],
+          [
+            -47.5051958,
+            -22.9956803
+          ],
+          [
+            -47.505007,
+            -22.9956805
+          ],
+          [
+            -47.5042131,
+            -22.9956816
+          ],
+          [
+            -47.503049,
+            -22.995683
+          ],
+          [
+            -47.5020614,
+            -22.9956843
+          ],
+          [
+            -47.5009734,
+            -22.9956857
+          ],
+          [
+            -47.4999734,
+            -22.9956895
+          ],
+          [
+            -47.4999304,
+            -22.995687
+          ],
+          [
+            -47.4990383,
+            -22.9956881
+          ],
+          [
+            -47.4979333,
+            -22.9956895
+          ],
+          [
+            -47.4978351,
+            -22.9956897
+          ],
+          [
+            -47.4975202,
+            -22.9956964
+          ],
+          [
+            -47.4967808,
+            -22.9956852
+          ],
+          [
+            -47.4955999,
+            -22.9956765
+          ],
+          [
+            -47.4954751,
+            -22.9957066
+          ],
+          [
+            -47.4953769,
+            -22.9957763
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Padre Haroldo",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 6,
+            "local": "Rua Padre Haroldo",
+            "bairro": "Juventus",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5090469,
+            -22.9942851
+          ],
+          [
+            -47.5082854,
+            -22.9945785
+          ],
+          [
+            -47.5076075,
+            -22.9947568
+          ],
+          [
+            -47.5072506,
+            -22.9947586
+          ],
+          [
+            -47.5061596,
+            -22.9947612
+          ],
+          [
+            -47.5052184,
+            -22.9947634
+          ],
+          [
+            -47.5042168,
+            -22.9947658
+          ],
+          [
+            -47.503047,
+            -22.9947686
+          ],
+          [
+            -47.5020667,
+            -22.994771
+          ],
+          [
+            -47.5009775,
+            -22.9947736
+          ],
+          [
+            -47.4999804,
+            -22.9947622
+          ],
+          [
+            -47.4992573,
+            -22.994754
+          ],
+          [
+            -47.4989853,
+            -22.9947509
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Coronel Delfino",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 7,
+            "local": "Trecho da Rua Coronel Delfino",
+            "bairro": "Rossi",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.509667,
+            -23.0010587
+          ],
+          [
+            -47.5095416,
+            -23.0011214
+          ],
+          [
+            -47.5094447,
+            -23.0011374
+          ],
+          [
+            -47.5092943,
+            -23.0011334
+          ],
+          [
+            -47.5090822,
+            -23.0011001
+          ],
+          [
+            -47.5083026,
+            -23.0011151
+          ],
+          [
+            -47.5073556,
+            -23.0011332
+          ],
+          [
+            -47.5064463,
+            -23.0011709
+          ],
+          [
+            -47.506163,
+            -23.0011771
+          ],
+          [
+            -47.5051856,
+            -23.0011991
+          ],
+          [
+            -47.5041809,
+            -23.0012217
+          ],
+          [
+            -47.503058,
+            -23.0012319
+          ],
+          [
+            -47.5022569,
+            -23.0012392
+          ],
+          [
+            -47.5020534,
+            -23.001241
+          ],
+          [
+            -47.5010268,
+            -23.0012502
+          ],
+          [
+            -47.5000544,
+            -23.001259
+          ],
+          [
+            -47.4989806,
+            -23.0012687
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Tiradentes",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 12,
+            "local": "Trecho da Rua Tiradentes",
+            "bairro": "Centro",
+            "extensao": "trecho_nao_delimitado"
+          },
+          {
+            "item": 19,
+            "local": "Rua Tiradentes, altura do Cortume",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          },
+          {
+            "item": 62,
+            "local": "Rua Tiradentes, altura do São Chiquito",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.4945792,
+              -22.9911113
+            ],
+            [
+              -47.4945472,
+              -22.9910296
+            ],
+            [
+              -47.4944651,
+              -22.9908621
+            ],
+            [
+              -47.4932802,
+              -22.9892697
+            ],
+            [
+              -47.4931556,
+              -22.9890919
+            ],
+            [
+              -47.4929574,
+              -22.9887596
+            ],
+            [
+              -47.4928526,
+              -22.9884283
+            ],
+            [
+              -47.4925014,
+              -22.9876009
+            ],
+            [
+              -47.4923029,
+              -22.9873178
+            ],
+            [
+              -47.4917881,
+              -22.9867595
+            ],
+            [
+              -47.4915849,
+              -22.986515
+            ],
+            [
+              -47.4913493,
+              -22.9861666
+            ],
+            [
+              -47.4910655,
+              -22.9856509
+            ],
+            [
+              -47.4909883,
+              -22.9855106
+            ],
+            [
+              -47.4908623,
+              -22.985293
+            ],
+            [
+              -47.490485,
+              -22.9842768
+            ],
+            [
+              -47.4902232,
+              -22.9835539
+            ],
+            [
+              -47.4900989,
+              -22.9831804
+            ],
+            [
+              -47.4900487,
+              -22.9828771
+            ],
+            [
+              -47.4899949,
+              -22.9814232
+            ],
+            [
+              -47.4899658,
+              -22.9812444
+            ],
+            [
+              -47.4898633,
+              -22.9808488
+            ],
+            [
+              -47.4898524,
+              -22.9806861
+            ],
+            [
+              -47.4899113,
+              -22.9802082
+            ],
+            [
+              -47.4899134,
+              -22.9799692
+            ],
+            [
+              -47.4899035,
+              -22.9799141
+            ],
+            [
+              -47.4897907,
+              -22.9795187
+            ],
+            [
+              -47.4897477,
+              -22.9793988
+            ],
+            [
+              -47.4894335,
+              -22.9789008
+            ],
+            [
+              -47.4891282,
+              -22.9783385
+            ],
+            [
+              -47.4888337,
+              -22.97774
+            ],
+            [
+              -47.4884737,
+              -22.9771777
+            ],
+            [
+              -47.4878424,
+              -22.9763139
+            ],
+            [
+              -47.4873433,
+              -22.9757873
+            ],
+            [
+              -47.4868012,
+              -22.9754467
+            ],
+            [
+              -47.4865301,
+              -22.9752899
+            ],
+            [
+              -47.4861048,
+              -22.9748862
+            ],
+            [
+              -47.4856576,
+              -22.9744022
+            ],
+            [
+              -47.485398,
+              -22.9739443
+            ],
+            [
+              -47.4852246,
+              -22.9736266
+            ],
+            [
+              -47.4851864,
+              -22.9735567
+            ],
+            [
+              -47.4850097,
+              -22.9733177
+            ],
+            [
+              -47.4847371,
+              -22.9730686
+            ],
+            [
+              -47.4842107,
+              -22.9726989
+            ],
+            [
+              -47.4838121,
+              -22.972428
+            ],
+            [
+              -47.483511,
+              -22.9720578
+            ],
+            [
+              -47.483341,
+              -22.9718395
+            ],
+            [
+              -47.4832341,
+              -22.9717491
+            ],
+            [
+              -47.4830421,
+              -22.9716909
+            ],
+            [
+              -47.4826037,
+              -22.9717311
+            ],
+            [
+              -47.4814541,
+              -22.9719761
+            ],
+            [
+              -47.481164,
+              -22.9720102
+            ],
+            [
+              -47.4809957,
+              -22.9719947
+            ],
+            [
+              -47.4807059,
+              -22.971968
+            ],
+            [
+              -47.48001,
+              -22.9718616
+            ],
+            [
+              -47.4797722,
+              -22.9718777
+            ],
+            [
+              -47.4791898,
+              -22.971962
+            ],
+            [
+              -47.4790546,
+              -22.9720323
+            ],
+            [
+              -47.4788779,
+              -22.9721709
+            ],
+            [
+              -47.4787688,
+              -22.9722492
+            ],
+            [
+              -47.4786336,
+              -22.9723175
+            ],
+            [
+              -47.4779028,
+              -22.9725003
+            ],
+            [
+              -47.4773335,
+              -22.9726208
+            ],
+            [
+              -47.4765313,
+              -22.9726307
+            ],
+            [
+              -47.4763089,
+              -22.9726232
+            ],
+            [
+              -47.4760218,
+              -22.9726134
+            ],
+            [
+              -47.4755036,
+              -22.9725849
+            ],
+            [
+              -47.474728,
+              -22.9725284
+            ],
+            [
+              -47.4744478,
+              -22.9724826
+            ],
+            [
+              -47.4732412,
+              -22.9721689
+            ],
+            [
+              -47.4730669,
+              -22.9721406
+            ],
+            [
+              -47.4728709,
+              -22.9721161
+            ],
+            [
+              -47.4724054,
+              -22.972102
+            ]
+          ],
+          [
+            [
+              -47.4944651,
+              -22.9908621
+            ],
+            [
+              -47.4945677,
+              -22.9909286
+            ],
+            [
+              -47.4946511,
+              -22.990995
+            ],
+            [
+              -47.4947478,
+              -22.9910853
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Avenida Josefina Giovana Rossi",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 13,
+            "local": "Av. Josefina Giovana Rossi, altura da ponte",
+            "bairro": "São João",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5046028,
+            -23.0048659
+          ],
+          [
+            -47.504439,
+            -23.0044646
+          ],
+          [
+            -47.504386,
+            -23.0039244
+          ],
+          [
+            -47.5043631,
+            -23.0034791
+          ],
+          [
+            -47.504326,
+            -23.0031338
+          ],
+          [
+            -47.5041805,
+            -23.0021547
+          ],
+          [
+            -47.5041809,
+            -23.0012217
+          ],
+          [
+            -47.5041813,
+            -23.0002999
+          ],
+          [
+            -47.5041817,
+            -22.9993693
+          ],
+          [
+            -47.5041931,
+            -22.9984383
+          ],
+          [
+            -47.5041931,
+            -22.9975158
+          ],
+          [
+            -47.5042031,
+            -22.996594
+          ],
+          [
+            -47.5042131,
+            -22.9956816
+          ],
+          [
+            -47.5042168,
+            -22.9947658
+          ],
+          [
+            -47.5042205,
+            -22.9938609
+          ],
+          [
+            -47.5042241,
+            -22.9929499
+          ],
+          [
+            -47.5042276,
+            -22.9921034
+          ],
+          [
+            -47.5042168,
+            -22.9915058
+          ],
+          [
+            -47.5042108,
+            -22.9911751
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua XV de Novembro",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 14,
+            "local": "Rua XV de Novembro, altura da ponte",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.50519,
+            -22.9903824
+          ],
+          [
+            -47.5052352,
+            -22.990452
+          ],
+          [
+            -47.5052829,
+            -22.9905505
+          ],
+          [
+            -47.5052893,
+            -22.9906218
+          ],
+          [
+            -47.5052884,
+            -22.9909652
+          ],
+          [
+            -47.505287,
+            -22.991502
+          ],
+          [
+            -47.5052755,
+            -22.9920859
+          ],
+          [
+            -47.5052589,
+            -22.9929338
+          ],
+          [
+            -47.5052408,
+            -22.9938515
+          ],
+          [
+            -47.5052184,
+            -22.9947634
+          ],
+          [
+            -47.5052017,
+            -22.995442
+          ],
+          [
+            -47.5051958,
+            -22.9956803
+          ],
+          [
+            -47.5051933,
+            -22.9965912
+          ],
+          [
+            -47.5051908,
+            -22.9975074
+          ],
+          [
+            -47.505189,
+            -22.9984375
+          ],
+          [
+            -47.5051873,
+            -22.9993666
+          ],
+          [
+            -47.5051856,
+            -23.0002924
+          ],
+          [
+            -47.5051856,
+            -23.0011991
+          ],
+          [
+            -47.5051856,
+            -23.0021248
+          ],
+          [
+            -47.5051886,
+            -23.0035081
+          ],
+          [
+            -47.5051779,
+            -23.0039599
+          ],
+          [
+            -47.505171,
+            -23.0045059
+          ],
+          [
+            -47.5051694,
+            -23.0048681
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Padre Fabiano",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 15,
+            "local": "Rua Padre Fabiano, altura da ponte",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.5225915,
+              -23.0146941
+            ],
+            [
+              -47.5212877,
+              -23.0150237
+            ],
+            [
+              -47.5210871,
+              -23.0150911
+            ],
+            [
+              -47.5202886,
+              -23.0153863
+            ],
+            [
+              -47.5189427,
+              -23.0159508
+            ],
+            [
+              -47.5184794,
+              -23.0160663
+            ],
+            [
+              -47.5169512,
+              -23.0163656
+            ],
+            [
+              -47.5163916,
+              -23.016422
+            ],
+            [
+              -47.5156138,
+              -23.0163781
+            ],
+            [
+              -47.514791,
+              -23.0162954
+            ],
+            [
+              -47.5145889,
+              -23.0162437
+            ],
+            [
+              -47.5137633,
+              -23.0159826
+            ],
+            [
+              -47.5130215,
+              -23.0157583
+            ],
+            [
+              -47.5126092,
+              -23.0156337
+            ],
+            [
+              -47.5117432,
+              -23.0152911
+            ],
+            [
+              -47.5105509,
+              -23.0147343
+            ],
+            [
+              -47.5100956,
+              -23.0146033
+            ],
+            [
+              -47.5098896,
+              -23.0145703
+            ],
+            [
+              -47.5096637,
+              -23.01459
+            ]
+          ],
+          [
+            [
+              -47.5095245,
+              -23.0145608
+            ],
+            [
+              -47.5093223,
+              -23.0144346
+            ],
+            [
+              -47.5085278,
+              -23.0139365
+            ],
+            [
+              -47.5082947,
+              -23.0137556
+            ],
+            [
+              -47.5080307,
+              -23.0134584
+            ],
+            [
+              -47.5078693,
+              -23.013239
+            ],
+            [
+              -47.5072248,
+              -23.0121248
+            ],
+            [
+              -47.5071442,
+              -23.0119859
+            ],
+            [
+              -47.5070455,
+              -23.0118384
+            ],
+            [
+              -47.5069516,
+              -23.0116917
+            ],
+            [
+              -47.5068649,
+              -23.0115551
+            ],
+            [
+              -47.50682,
+              -23.0114966
+            ],
+            [
+              -47.5065088,
+              -23.0111116
+            ],
+            [
+              -47.5062448,
+              -23.0107808
+            ],
+            [
+              -47.5061325,
+              -23.010574
+            ],
+            [
+              -47.5060427,
+              -23.0103
+            ],
+            [
+              -47.5060005,
+              -23.01007
+            ],
+            [
+              -47.5058938,
+              -23.0092093
+            ],
+            [
+              -47.5058714,
+              -23.00839
+            ],
+            [
+              -47.5058614,
+              -23.0082804
+            ],
+            [
+              -47.5057928,
+              -23.0075319
+            ],
+            [
+              -47.5056074,
+              -23.0064929
+            ],
+            [
+              -47.5055344,
+              -23.0062189
+            ],
+            [
+              -47.5054333,
+              -23.0059708
+            ],
+            [
+              -47.5053463,
+              -23.0058183
+            ],
+            [
+              -47.5051977,
+              -23.0056301
+            ],
+            [
+              -47.5049014,
+              -23.005245
+            ],
+            [
+              -47.5047023,
+              -23.0049863
+            ],
+            [
+              -47.5046028,
+              -23.0048659
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Avenida Brigadeiro Faria Lima",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 16,
+            "local": "Avenida Brigadeiro Faria Lima, altura do Lavapés",
+            "bairro": "Vila Fátima",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5164156,
+            -23.0091809
+          ],
+          [
+            -47.5146882,
+            -23.0073417
+          ],
+          [
+            -47.5146066,
+            -23.0072501
+          ],
+          [
+            -47.5131783,
+            -23.0056597
+          ],
+          [
+            -47.5129601,
+            -23.0054207
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Antônio Bocchio",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 17,
+            "local": "Rua Antônio Bocchio",
+            "bairro": "Jardim Elisa",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.5096677,
+              -23.0013338
+            ],
+            [
+              -47.5095525,
+              -23.0012863
+            ],
+            [
+              -47.5094454,
+              -23.001273
+            ],
+            [
+              -47.5093297,
+              -23.0012823
+            ],
+            [
+              -47.5090837,
+              -23.0013396
+            ],
+            [
+              -47.508304,
+              -23.0015353
+            ],
+            [
+              -47.5080711,
+              -23.0015686
+            ],
+            [
+              -47.5077384,
+              -23.0015739
+            ],
+            [
+              -47.5073521,
+              -23.0015633
+            ],
+            [
+              -47.5070975,
+              -23.0015287
+            ],
+            [
+              -47.5067127,
+              -23.0014022
+            ],
+            [
+              -47.5064304,
+              -23.0012891
+            ],
+            [
+              -47.5064234,
+              -23.0012863
+            ],
+            [
+              -47.506163,
+              -23.0011771
+            ]
+          ],
+          [
+            [
+              -47.5064234,
+              -23.0012863
+            ],
+            [
+              -47.5064072,
+              -23.0012388
+            ],
+            [
+              -47.5064144,
+              -23.0012069
+            ],
+            [
+              -47.5064463,
+              -23.0011709
+            ]
+          ],
+          [
+            [
+              -47.5064304,
+              -23.0012891
+            ],
+            [
+              -47.5063247,
+              -23.0012908
+            ],
+            [
+              -47.5062466,
+              -23.0013187
+            ],
+            [
+              -47.506196,
+              -23.001364
+            ],
+            [
+              -47.5061569,
+              -23.0014319
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Avenida José Annicchino",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 18,
+            "local": "Avenida José Annicchino, altura do Cortume",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5011434,
+            -22.9984688
+          ],
+          [
+            -47.5009388,
+            -22.9986929
+          ],
+          [
+            -47.5009629,
+            -22.9993929
+          ],
+          [
+            -47.5009949,
+            -23.0003247
+          ],
+          [
+            -47.5010268,
+            -23.0012502
+          ],
+          [
+            -47.5010492,
+            -23.0022049
+          ],
+          [
+            -47.5010677,
+            -23.0029942
+          ],
+          [
+            -47.5010882,
+            -23.003079
+          ],
+          [
+            -47.5012007,
+            -23.0031863
+          ],
+          [
+            -47.5012375,
+            -23.0032579
+          ],
+          [
+            -47.5012414,
+            -23.0033573
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua André de Melo",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 20,
+            "local": "Rua André de Mello, altura da ponte do Santoro",
+            "bairro": "Centro",
+            "extensao": "ponto_de_referencia"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4973391,
+            -22.9962573
+          ],
+          [
+            -47.4966266,
+            -22.9962602
+          ],
+          [
+            -47.4960741,
+            -22.9962624
+          ],
+          [
+            -47.4959422,
+            -22.9962237
+          ],
+          [
+            -47.4956842,
+            -22.9960481
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Joaquim Rodrigues dos Reis",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 21,
+            "local": "Rua Joaquim Rodrigues dos Reis",
+            "bairro": "Flamboyant",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4964956,
+            -22.9976503
+          ],
+          [
+            -47.4973391,
+            -22.9962573
+          ],
+          [
+            -47.4974569,
+            -22.9960378
+          ],
+          [
+            -47.4975202,
+            -22.9956964
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Francisco Bernardino de Campos",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 22,
+            "local": "Rua Francisco Bernardino de Campos",
+            "bairro": "Vila do Carmo",
+            "extensao": "nao_informada"
+          },
+          {
+            "item": 67,
+            "local": "Rua Francisco Bernardino de Campos",
+            "bairro": "Flamboyant",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.386753,
+            -22.9886338
+          ],
+          [
+            -47.3867886,
+            -22.9892311
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Carlos Pinto Antunes",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 30,
+            "local": "Rua Carlos Pinto Antunes",
+            "bairro": "Santa Rita de Cássia (Trevo)",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4964617,
+            -23.001555
+          ],
+          [
+            -47.4967869,
+            -23.0007716
+          ],
+          [
+            -47.497068,
+            -23.0000945
+          ],
+          [
+            -47.4972075,
+            -22.9997585
+          ],
+          [
+            -47.4973182,
+            -22.9993164
+          ],
+          [
+            -47.4973396,
+            -22.9992441
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua São Paulo",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 36,
+            "local": "Rua São Paulo",
+            "bairro": "Vila Cardoso",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4918513,
+            -22.9935834
+          ],
+          [
+            -47.4918123,
+            -22.9934348
+          ],
+          [
+            -47.4918056,
+            -22.9930365
+          ],
+          [
+            -47.4917446,
+            -22.9917638
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Antônio Lamas",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 38,
+            "local": "Rua Antônio Lamas",
+            "bairro": "Ribeirão",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4945611,
+            -23.0030674
+          ],
+          [
+            -47.4950952,
+            -23.0032283
+          ],
+          [
+            -47.4956401,
+            -23.0033924
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Paraíba",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 40,
+            "local": "Rua Paraíba",
+            "bairro": "Vila Cardoso",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.5129601,
+              -23.0054207
+            ],
+            [
+              -47.512676,
+              -23.0051197
+            ],
+            [
+              -47.5125684,
+              -23.0049939
+            ],
+            [
+              -47.5123476,
+              -23.0047521
+            ],
+            [
+              -47.5122265,
+              -23.0043019
+            ],
+            [
+              -47.511953,
+              -23.0035794
+            ],
+            [
+              -47.5118422,
+              -23.0035344
+            ],
+            [
+              -47.5115951,
+              -23.003248
+            ],
+            [
+              -47.5113928,
+              -23.002959
+            ],
+            [
+              -47.511276,
+              -23.0027873
+            ],
+            [
+              -47.5112251,
+              -23.0027176
+            ],
+            [
+              -47.5111021,
+              -23.0025887
+            ],
+            [
+              -47.5108998,
+              -23.0024196
+            ],
+            [
+              -47.510735,
+              -23.0022851
+            ],
+            [
+              -47.5105767,
+              -23.0021962
+            ],
+            [
+              -47.5102254,
+              -23.0020357
+            ],
+            [
+              -47.5099437,
+              -23.0019271
+            ],
+            [
+              -47.5097275,
+              -23.0018498
+            ],
+            [
+              -47.5097309,
+              -23.0017952
+            ],
+            [
+              -47.5097363,
+              -23.0016959
+            ],
+            [
+              -47.5097477,
+              -23.001594
+            ],
+            [
+              -47.5097846,
+              -23.0014582
+            ],
+            [
+              -47.5098047,
+              -23.0013895
+            ]
+          ],
+          [
+            [
+              -47.5125684,
+              -23.0049939
+            ],
+            [
+              -47.5124775,
+              -23.0050104
+            ],
+            [
+              -47.5124084,
+              -23.0050388
+            ],
+            [
+              -47.5123407,
+              -23.0050832
+            ],
+            [
+              -47.5123267,
+              -23.0064596
+            ],
+            [
+              -47.5122912,
+              -23.0066272
+            ],
+            [
+              -47.5113929,
+              -23.0088829
+            ]
+          ],
+          [
+            [
+              -47.5123407,
+              -23.0050832
+            ],
+            [
+              -47.5123476,
+              -23.0047521
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Ismael Bueno de Oliveira",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 41,
+            "local": "Trecho da Rua Ismael Bueno de Oliveira",
+            "bairro": "Jardim Elisa",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5004545,
+            -22.993296
+          ],
+          [
+            -47.5000115,
+            -22.9937617
+          ],
+          [
+            -47.499995,
+            -22.9937998
+          ],
+          [
+            -47.4999831,
+            -22.9939283
+          ],
+          [
+            -47.4999804,
+            -22.9947622
+          ],
+          [
+            -47.4999781,
+            -22.9954869
+          ],
+          [
+            -47.4999734,
+            -22.9956895
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Oswaldo Cruz",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 43,
+            "local": "Rua Oswaldo Cruz",
+            "bairro": "Centro",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5101504,
+            -23.0044493
+          ],
+          [
+            -47.5099666,
+            -23.0052673
+          ],
+          [
+            -47.5097844,
+            -23.0060785
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua José Maschietto",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 44,
+            "local": "Rua José Maschietto",
+            "bairro": "Estação",
+            "extensao": "nao_informada"
+          },
+          {
+            "item": 64,
+            "local": "Rua José Maschietto",
+            "bairro": "Estação",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5095543,
+            -23.0068617
+          ],
+          [
+            -47.5096438,
+            -23.0069464
+          ],
+          [
+            -47.5096737,
+            -23.0070563
+          ],
+          [
+            -47.5096607,
+            -23.0073786
+          ],
+          [
+            -47.5095955,
+            -23.0080229
+          ],
+          [
+            -47.5095617,
+            -23.0083571
+          ],
+          [
+            -47.5095628,
+            -23.0086699
+          ],
+          [
+            -47.5095742,
+            -23.0090808
+          ],
+          [
+            -47.509609,
+            -23.0093671
+          ],
+          [
+            -47.5096811,
+            -23.0096671
+          ],
+          [
+            -47.5097807,
+            -23.0099282
+          ],
+          [
+            -47.5104052,
+            -23.0108671
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Nove de Julho",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 45,
+            "local": "Rua Nove de Julho",
+            "bairro": "Nova Aparecida",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5108667,
+            -23.0086628
+          ],
+          [
+            -47.5108542,
+            -23.0085842
+          ],
+          [
+            -47.5117194,
+            -23.006432
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Emilio Alves Ferreira",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 46,
+            "local": "Rua Emílio Alves Ferreira",
+            "bairro": "Jardim Elisa",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5125738,
+            -23.0092877
+          ],
+          [
+            -47.5119878,
+            -23.0090868
+          ],
+          [
+            -47.5113929,
+            -23.0088829
+          ],
+          [
+            -47.5109355,
+            -23.0087261
+          ],
+          [
+            -47.5108667,
+            -23.0086628
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Gumercindo Costa",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 47,
+            "local": "Rua Gumercindo Costa",
+            "bairro": "Jardim Elisa",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5217137,
+            -23.0106793
+          ],
+          [
+            -47.5208145,
+            -23.0116874
+          ],
+          [
+            -47.5204886,
+            -23.0120512
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Herminio José Panserini",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 52,
+            "local": "Hermínio José Panserini",
+            "bairro": "Padovani",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5205874,
+            -23.0128406
+          ],
+          [
+            -47.5207708,
+            -23.0126453
+          ],
+          [
+            -47.5212944,
+            -23.0120913
+          ],
+          [
+            -47.5220866,
+            -23.0112662
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Guerino Padovani",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 53,
+            "local": "Guerino Padovani",
+            "bairro": "Padovani",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5225907,
+            -23.0116771
+          ],
+          [
+            -47.5210149,
+            -23.0134085
+          ],
+          [
+            -47.5204224,
+            -23.0145657
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Victor Lembo",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 54,
+            "local": "Rua Victor Lembo",
+            "bairro": "Padovani",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5020631,
+            -23.0044579
+          ],
+          [
+            -47.5020602,
+            -23.0021887
+          ],
+          [
+            -47.5020534,
+            -23.001241
+          ],
+          [
+            -47.5020513,
+            -23.000954
+          ],
+          [
+            -47.5020467,
+            -23.0003165
+          ],
+          [
+            -47.5020399,
+            -22.999385
+          ],
+          [
+            -47.5020453,
+            -22.9984598
+          ],
+          [
+            -47.5020507,
+            -22.9975279
+          ],
+          [
+            -47.5020561,
+            -22.9966002
+          ],
+          [
+            -47.5020614,
+            -22.9956843
+          ],
+          [
+            -47.5020667,
+            -22.994771
+          ],
+          [
+            -47.5020718,
+            -22.9938806
+          ],
+          [
+            -47.5020784,
+            -22.9929831
+          ],
+          [
+            -47.5020837,
+            -22.9922733
+          ],
+          [
+            -47.5020846,
+            -22.9921393
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Fernando de Barros",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 56,
+            "local": "Trecho da Rua Fernando de Barros",
+            "bairro": "Centro",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4991779,
+            -22.9982371
+          ],
+          [
+            -47.4978574,
+            -22.9979615
+          ],
+          [
+            -47.4972185,
+            -22.9978349
+          ],
+          [
+            -47.4964956,
+            -22.9976503
+          ],
+          [
+            -47.4960152,
+            -22.9975276
+          ],
+          [
+            -47.4952947,
+            -22.9971589
+          ],
+          [
+            -47.494713,
+            -22.9968612
+          ],
+          [
+            -47.4940881,
+            -22.9965413
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Benedito de Paula Leite Sampaio",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 57,
+            "local": "Trecho da Rua Benedito de Paula Leite Sampaio",
+            "bairro": "Vila Clemente",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5072851,
+            -23.0050488
+          ],
+          [
+            -47.5071668,
+            -23.0056647
+          ],
+          [
+            -47.5070295,
+            -23.0063797
+          ],
+          [
+            -47.5070147,
+            -23.0064573
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Francisco Lembo",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 59,
+            "local": "Trecho da Rua Francisco Lembo",
+            "bairro": "Nova Aparecida",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.5053463,
+              -23.0058183
+            ],
+            [
+              -47.5057063,
+              -23.0057408
+            ],
+            [
+              -47.5059104,
+              -23.0057594
+            ],
+            [
+              -47.5060875,
+              -23.0058461
+            ],
+            [
+              -47.5063184,
+              -23.0060648
+            ],
+            [
+              -47.5065538,
+              -23.0063661
+            ],
+            [
+              -47.5070111,
+              -23.0067912
+            ],
+            [
+              -47.5071255,
+              -23.0069748
+            ],
+            [
+              -47.5071501,
+              -23.0071317
+            ],
+            [
+              -47.5071456,
+              -23.0073071
+            ],
+            [
+              -47.5070488,
+              -23.0076281
+            ],
+            [
+              -47.5070804,
+              -23.0077251
+            ],
+            [
+              -47.507018,
+              -23.0078691
+            ],
+            [
+              -47.5069009,
+              -23.0081089
+            ],
+            [
+              -47.5068525,
+              -23.0082116
+            ],
+            [
+              -47.506827,
+              -23.0082741
+            ]
+          ],
+          [
+            [
+              -47.506739,
+              -23.0081397
+            ],
+            [
+              -47.5068094,
+              -23.0080733
+            ],
+            [
+              -47.5069194,
+              -23.0078549
+            ],
+            [
+              -47.5069844,
+              -23.0077281
+            ],
+            [
+              -47.5070488,
+              -23.0076281
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua 31 de Março",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 61,
+            "local": "Rua 31 de Março",
+            "bairro": "Nova Aparecida",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "MultiLineString",
+        "coordinates": [
+          [
+            [
+              -47.4938975,
+              -22.9956348
+            ],
+            [
+              -47.4941432,
+              -22.9946226
+            ]
+          ],
+          [
+            [
+              -47.4935402,
+              -22.9955428
+            ],
+            [
+              -47.4933339,
+              -22.9965452
+            ],
+            [
+              -47.4939365,
+              -22.9967729
+            ]
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Guarani",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 63,
+            "local": "Trecho da Rua Guarani",
+            "bairro": "Vila Balan",
+            "extensao": "trecho_nao_delimitado"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5083717,
+            -23.0040979
+          ],
+          [
+            -47.5092732,
+            -23.004276
+          ],
+          [
+            -47.5101504,
+            -23.0044493
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Stélio Machado Loureiro",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 65,
+            "local": "Rua Stelio M. Loureiro",
+            "bairro": "Estação",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4964525,
+            -22.9915528
+          ],
+          [
+            -47.4969383,
+            -22.9919894
+          ],
+          [
+            -47.4974278,
+            -22.9924178
+          ],
+          [
+            -47.498316,
+            -22.9932123
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Abílio Sérgio Annicchino",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 66,
+            "local": "Rua Abílio Sérgio Annicchino",
+            "bairro": "Rossi",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.5090837,
+            -23.0013396
+          ],
+          [
+            -47.5090822,
+            -23.0011001
+          ],
+          [
+            -47.5090768,
+            -23.0002435
+          ],
+          [
+            -47.5090703,
+            -22.9993557
+          ],
+          [
+            -47.5091371,
+            -22.9984347
+          ],
+          [
+            -47.5092074,
+            -22.997465
+          ],
+          [
+            -47.5092735,
+            -22.9965561
+          ],
+          [
+            -47.509296,
+            -22.9963677
+          ],
+          [
+            -47.5093822,
+            -22.9961692
+          ],
+          [
+            -47.5096974,
+            -22.9957258
+          ],
+          [
+            -47.5100923,
+            -22.9951875
+          ],
+          [
+            -47.5101453,
+            -22.9951122
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Santa Maria",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 68,
+            "local": "Rua Santa Maria",
+            "bairro": "Cortume",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.508304,
+            -23.0015353
+          ],
+          [
+            -47.5083026,
+            -23.0011151
+          ],
+          [
+            -47.5083031,
+            -23.0002532
+          ],
+          [
+            -47.5083037,
+            -22.9993579
+          ],
+          [
+            -47.5083042,
+            -22.9984352
+          ],
+          [
+            -47.5083048,
+            -22.9974748
+          ],
+          [
+            -47.5083253,
+            -22.9965623
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Doutor João Adolfo Stein",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 69,
+            "local": "Rua Dr. João Adolfo Stein",
+            "bairro": "Cortume",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4961891,
+            -22.9969286
+          ],
+          [
+            -47.496262,
+            -22.9968796
+          ],
+          [
+            -47.4966266,
+            -22.9962602
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua José Carlos Melikardi",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 74,
+            "local": "Rua José Carlos Melikardi",
+            "bairro": "Vila do Carmo",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4967869,
+            -23.0007716
+          ],
+          [
+            -47.4961885,
+            -23.0005585
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Rio de Janeiro",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 76,
+            "local": "Rua Rio de Janeiro",
+            "bairro": "Vila Cardoso",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4967834,
+            -22.9992307
+          ],
+          [
+            -47.4967256,
+            -22.9993362
+          ],
+          [
+            -47.4961885,
+            -23.0005585
+          ],
+          [
+            -47.4958634,
+            -23.0013383
+          ],
+          [
+            -47.4955231,
+            -23.0021546
+          ],
+          [
+            -47.495297,
+            -23.0027005
+          ],
+          [
+            -47.4950952,
+            -23.0032283
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Rua Paraná",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 77,
+            "local": "Rua Paraná",
+            "bairro": "Vila Cardoso",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.510372,
+            -23.0053465
+          ],
+          [
+            -47.5099666,
+            -23.0052673
+          ],
+          [
+            -47.5090892,
+            -23.005096
+          ],
+          [
+            -47.5082063,
+            -23.004919
+          ],
+          [
+            -47.5068972,
+            -23.0046833
+          ],
+          [
+            -47.5066863,
+            -23.0046453
+          ],
+          [
+            -47.5057679,
+            -23.0045416
+          ],
+          [
+            -47.505171,
+            -23.0045059
+          ],
+          [
+            -47.504439,
+            -23.0044646
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Avenida Cândido Mota",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 78,
+            "local": "Av. Cândido Motta",
+            "bairro": "Estação",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            -47.4893714,
+            -22.9974969
+          ],
+          [
+            -47.4892234,
+            -22.9975561
+          ],
+          [
+            -47.4891211,
+            -22.9975798
+          ],
+          [
+            -47.4890165,
+            -22.997584
+          ],
+          [
+            -47.4889105,
+            -22.9975752
+          ],
+          [
+            -47.4879544,
+            -22.9973843
+          ],
+          [
+            -47.4877706,
+            -22.9973485
+          ],
+          [
+            -47.4868918,
+            -22.9971856
+          ],
+          [
+            -47.4866379,
+            -22.9971263
+          ],
+          [
+            -47.4864285,
+            -22.997079
+          ],
+          [
+            -47.4862838,
+            -22.9970319
+          ],
+          [
+            -47.486178,
+            -22.9969828
+          ],
+          [
+            -47.4860776,
+            -22.9969203
+          ]
+        ]
+      },
+      "properties": {
+        "nome_osm": "Alameda Faustina Francchi Annicchino",
+        "data": "2026-12-08",
+        "status": "pendente",
+        "fonte": "Band (lista atribuída à Defesa Civil/Prefeitura)",
+        "url": "https://www.band.com.br/nacional/sp/capivari-registra-84-pontos-de-alagamento-e-221-pessoas-desalojadas",
+        "ocorrencias": [
+          {
+            "item": 83,
+            "local": "Alameda Faustina Francchi Annicchino",
+            "bairro": "Vila Clemente",
+            "extensao": "nao_informada"
+          }
+        ]
+      }
+    }
+  ]
+}

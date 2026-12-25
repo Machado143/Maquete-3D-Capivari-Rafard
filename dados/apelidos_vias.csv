@@ -1,0 +1,7 @@
+item;nome_osm;justificativa
+2;Avenida Belmiro Guitti ---- Chiquinho Quadros;Nome no OSM inclui sufixo apos '----' correspondente ao mesmo trecho da Av. Belmiro Guitti
+20;Rua André de Melo;Grafia com um 'l' no OSM ('Melo' vs 'Mello' no CSV)
+52;Rua Herminio José Panserini;Prefixo 'Rua' ausente no CSV e 'Herminio' sem acento no OSM
+53;Rua Guerino Padovani;Prefixo 'Rua' ausente no CSV
+65;Rua Stélio Machado Loureiro;Nome do meio abreviado como 'M.' no CSV ('Machado' no OSM)
+78;Avenida Cândido Mota;Grafia com um 't' no OSM ('Mota' vs 'Motta' no CSV)
