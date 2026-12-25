@@ -1002,8 +1002,8 @@
       btn.addEventListener('click', () => {
         camadaPropria = !camadaPropria;
         map.setLayoutProperty('predios-altura', 'visibility', camadaPropria ? 'visible' : 'none');
-        map.setLayoutProperty('predios-realce', 'visibility', camadaPropria ? 'visible' : 'none');
-        map.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'predios-altura' && l.id !== 'predios-realce')
+        if (map.getLayer('predios-realce')) map.setLayoutProperty('predios-realce', 'visibility', camadaPropria ? 'visible' : 'none');
+        map.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'predios-altura' && l.id !== 'predios-realce' && l.id !== 'manuais')
           .forEach(l => map.setLayoutProperty(l.id, 'visibility', camadaPropria ? 'none' : 'visible'));
         btn.textContent = 'Prédios estimados: ' + (camadaPropria ? 'ligado' : 'desligado');
       });
@@ -1140,11 +1140,6 @@
           3, '#3d8c87', 4.5, '#5aa9a1', 5.5, '#7fc2b8', 6.5, '#a6d9cf', 10, '#cdeee6', 16, '#f2fbf8']
       }
     };
-    // Espessura dos rios por classe (OSM/OpenMapTiles) e zoom
-    const LARGURA_RIO = ['match', ['get', 'class'],
-      'river', ['interpolate', ['linear'], ['zoom'], 10, 1.5, 14, 4, 17, 8],
-      'canal', ['interpolate', ['linear'], ['zoom'], 12, 1, 14, 2.5, 17, 5],
-      ['interpolate', ['linear'], ['zoom'], 12, 0.6, 14, 1.5, 17, 3]];
     const NOSSAS = ['predios-realce', 'areas-verdes', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     // --- Ruas: hierarquia por classe (OpenMapTiles: motorway, trunk, primary, ...) ---
     // Larguras em px nos zooms 11, 14, 16 e 18
@@ -1200,7 +1195,6 @@
             id.includes('river') || id.includes('stream') || id.includes('canal');
           if (ehRioBase) {
             set(l.id, l.type, 'line-color', T.rio);
-            set(l.id, l.type, 'line-width', LARGURA_RIO);
             // a partir do zoom 9, as linhas do mapa base somem: os rios são desenhados pela camada própria
             set(l.id, l.type, 'line-opacity', ['step', ['zoom'], 1, 9, 0]);
             ocultadas.push(l.id);
