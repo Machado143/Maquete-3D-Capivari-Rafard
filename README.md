@@ -10,6 +10,8 @@ As alturas são **estimativas**, não medições. Veja [Limitações](#limitaç�
 
 O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018. Ainda **NÃO** mostra as áreas atingidas na enchente de dezembro de 2026.
 
+`inundacoes.geojson` existe vazio para cadastro futuro das ocorrências observadas e ainda não é lido pelo mapa.
+
 ## Próximos passos
 
 - Coletar dados sobre as áreas atingidas na enchente de dezembro de 2026 com a Defesa Civil e moradores.
@@ -50,6 +52,61 @@ Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lu
 ## Áreas de risco
 
 O grupo "Áreas de risco" reúne os setores de risco alto de inundação do SGB/CPRM de 2018. A lista usa o campo `local` de `risco_sgb.geojson`; clicar em um item leva até o setor e abre o popup. O botão **Ver todas** enquadra os 10 setores, e a caixa **Risco de inundação (SGB 2018)** liga ou desliga a camada. No celular, escolher um setor na lista recolhe o painel.
+
+## Inundações observadas (`inundacoes.geojson`)
+
+`inundacoes.geojson` armazena as áreas efetivamente atingidas por enchentes em Capivari e Rafard, organizadas como ocorrências datadas. O arquivo começa com uma `FeatureCollection` vazia (`features: []`) e ainda não é carregado pelo mapa: nesta etapa existem apenas a estrutura de dados e o validador.
+
+Não invente ocorrências, coordenadas ou áreas inundadas. As ocorrências devem vir de fontes identificáveis e ser registradas sem dados pessoais.
+
+### Risco histórico x inundação observada
+
+- `risco_sgb.geojson` contém os setores de risco alto de inundação do SGB/CPRM de **2018**. É risco histórico, não a mancha de um evento específico. Não copie setores de `risco_sgb.geojson` para `inundacoes.geojson` como se fossem áreas observadas.
+- `inundacoes.geojson` deve conter apenas áreas atingidas observadas em um evento, com data, fonte e status. Uma ocorrência `pendente` é um relato ainda não verificado e **não deve aparecer nem ser tratada como área confirmada**. Somente ocorrências com status `verificado`, após revisão, podem ser consideradas confirmadas.
+
+### Propriedades
+
+Cada item de `features` é uma `Feature` GeoJSON com geometria `Polygon` ou `MultiPolygon`. As coordenadas usam `[longitude, latitude]`, os anéis devem ser fechados (primeira e última posição iguais) e a geometria não pode estar vazia.
+
+| Propriedade | Obrigatória | Regra |
+|---|---|---|
+| `id` | sim | Texto não vazio, único no arquivo |
+| `data_evento` | sim | Data do evento, ISO `YYYY-MM-DD` |
+| `data_registro` | sim | Data do registro, ISO `YYYY-MM-DD` |
+| `fonte_tipo` | sim | `oficial`, `vistoria`, `comunidade` ou `imagem` |
+| `fonte` | sim | Origem da informação, texto não vazio, sem dados pessoais |
+| `status` | sim | `pendente` ou `verificado` |
+| `descricao` | não | Texto quando presente |
+| `precisao_m` | não | Número finito maior que zero, em metros |
+
+O validador também rejeita JSON inválido, coordenadas não numéricas ou fora dos limites geográficos, anéis abertos ou com menos de 4 posições e geometrias vazias ou malformadas. Campos extras não são validados.
+
+### Como validar
+
+Na raiz do projeto:
+
+```
+python scripts/validar_inundacoes.py
+python scripts/validar_inundacoes.py caminho/para/arquivo.geojson
+```
+
+Sem argumento, o validador usa `inundacoes.geojson` na raiz. O programa só usa a biblioteca padrão do Python. Ele sai com código `0` quando o arquivo é válido e com código `1` quando encontra erros, mostrando a ocorrência e o problema encontrado.
+
+Testes automatizados:
+
+```
+python -m unittest discover -s tests -v
+```
+
+### Como cadastrar uma ocorrência
+
+1. Obtenha a geometria da área atingida com uma fonte identificável (órgão oficial, vistoria, registro comunitário ou imagem), sem dados pessoais.
+2. Adicione uma `Feature` à lista `features` de `inundacoes.geojson`, com geometria `Polygon` ou `MultiPolygon` e anéis fechados. Não há exemplo com coordenadas reais neste repositório porque ainda não há ocorrência cadastrada.
+3. Preencha todas as propriedades obrigatórias da tabela. Use `"status": "pendente"` enquanto a informação não tiver sido revisada. Preencha `descricao` e `precisao_m` apenas se existirem.
+4. Rode o validador e corrija os erros apontados.
+5. Só depois de revisar e obter autorização, uma ocorrência `pendente` pode passar para `verificado`. O mapa ainda não exibe `inundacoes.geojson`; a publicação das áreas no mapa é uma etapa futura.
+
+O validador confere a estrutura, os tipos, as datas, os limites e a duplicidade. Ele não comprova que a área foi realmente inundada, não detecta todos os problemas de topologia (como autointerseção) e não substitui revisão humana nem autorização.
 
 ## Busca de lugares
 
@@ -190,6 +247,9 @@ tippecanoe -o rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplificat
 | `agua_osm.geojson` | Água do OpenStreetMap | Overpass |
 | `lugares.json` | Lugares curados (busca e mapa) | Edição manual |
 | `risco_sgb.geojson` | Setores de risco de inundação (SGB/CPRM, 2018) | SGB/CPRM, setorização de risco |
+| `inundacoes.geojson` | Ainda não usado pelo mapa; ocorrências observadas (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
+| `scripts/validar_inundacoes.py` | Valida `inundacoes.geojson` | Este repositório |
+| `tests/test_validar_inundacoes.py` | Testes do validador | Este repositório |
 | `altura_capivari_rafard.tif` | Não usado pelo site; entrada de `processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
 | `processar_alturas.py` | Gera `predios_altura.geojson` | Este repositório |
 | `diagnostico.py` | Resumo de `export.geojson` | Este repositório |
@@ -207,6 +267,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - O relevo tem exagero vertical de 1,5×, para visualização. Não é escala vertical real.
 - O relevo depende de tiles externos e pode falhar.
 - Os setores de risco de inundação são dados de 2018 do SGB/CPRM e não representam a enchente de dezembro de 2026. O mapa é informativo e não é sistema de alerta; em emergência, ligue 199.
+- `inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados; ainda não há ocorrências observadas revisadas nem exibição dessas áreas no mapa.
 
 ## Atribuição
 
