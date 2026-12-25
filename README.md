@@ -8,9 +8,9 @@ As alturas são **estimativas**, não medições. Veja [Limitações](#limitaç�
 
 ## Estado atual
 
-O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018. Ainda **NÃO** mostra as áreas atingidas na enchente de dezembro de 2026.
+O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018 e exibe as ocorrências observadas cadastradas em `inundacoes.geojson`, separadas entre áreas verificadas e relatos pendentes não confirmados.
 
-`inundacoes.geojson` existe vazio para cadastro futuro das ocorrências observadas e ainda não é lido pelo mapa.
+O arquivo `inundacoes.geojson` começa vazio: ainda não há ocorrências observadas revisadas cadastradas. Com o arquivo vazio, o mapa mostra apenas o risco histórico do SGB e a seção de inundações observadas informa que não há ocorrências cadastradas.
 
 ## Próximos passos
 
@@ -37,6 +37,7 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 | Grupo | Controle | Função |
 |---|---|---|
 | Áreas de risco | Ver todas, lista de setores, Risco de inundação (SGB 2018) | Enquadra os 10 setores, leva até um setor e liga/desliga a camada |
+| Inundações observadas | Áreas verificadas, Relatos pendentes (não confirmados), listas de ocorrências | Liga/desliga cada camada, leva até a ocorrência e abre o popup |
 | Câmera | Girar, Vista de cima, Vista inclinada, Área toda | Muda o ângulo e o enquadramento |
 | Camadas | Tema | Alterna claro e escuro |
 | Camadas | Relevo | Liga o relevo (desligado por padrão) |
@@ -45,9 +46,9 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 | Lugares | Buscar por nome | Localiza um lugar cadastrado (ver abaixo) |
 | Prédios faltantes | Editar | Desenha prédios que não aparecem no mapa (ver abaixo; só aparece com `?editar=1`) |
 
-Os grupos Câmera e Camadas começam fechados na primeira visita; o painel lembra a escolha. O grupo Áreas de risco começa aberto.
+Os grupos Câmera e Camadas começam fechados na primeira visita; o painel lembra a escolha. Os grupos Áreas de risco e Inundações observadas começam abertos.
 
-Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha. Clicar em um setor de risco, no mapa ou na lista, abre um popup com local, edificações e pessoas (estimativa de 2018) e atualiza a linha de informação.
+Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha. Clicar em um setor de risco, no mapa ou na lista, abre um popup com local, edificações e pessoas (estimativa de 2018) e atualiza a linha de informação. Clicar em uma ocorrência de inundação, no mapa ou na lista, abre o popup da ocorrência e atualiza a mesma linha.
 
 ## Áreas de risco
 
@@ -55,9 +56,22 @@ O grupo "Áreas de risco" reúne os setores de risco alto de inundação do SGB/
 
 ## Inundações observadas (`inundacoes.geojson`)
 
-`inundacoes.geojson` armazena as áreas efetivamente atingidas por enchentes em Capivari e Rafard, organizadas como ocorrências datadas. O arquivo começa com uma `FeatureCollection` vazia (`features: []`) e ainda não é carregado pelo mapa: nesta etapa existem apenas a estrutura de dados e o validador.
+`inundacoes.geojson` armazena as áreas efetivamente atingidas por enchentes em Capivari e Rafard, organizadas como ocorrências datadas. O arquivo começa com uma `FeatureCollection` vazia (`features: []`) e é carregado pelo mapa.
 
 Não invente ocorrências, coordenadas ou áreas inundadas. As ocorrências devem vir de fontes identificáveis e ser registradas sem dados pessoais.
+
+### Exibição no mapa
+
+A seção **Inundações observadas** tem duas camadas independentes. Áreas verificadas começam ligadas e relatos pendentes começam desligados:
+
+- **Áreas verificadas:** preenchimento azul (`#2563eb`) com contorno azul-escuro (`#1e40af`). Mostra somente ocorrências com `status` igual a `verificado`.
+- **Relatos pendentes (não confirmados):** preenchimento laranja (`#f97316`) com opacidade de 20% e contorno laranja tracejado (`#ea580c`). Mostra ocorrências com `status` igual a `pendente`; são relatos não confirmados.
+
+Cada categoria tem contador, lista própria e mensagem de lista vazia. Clicar em uma ocorrência no mapa ou na lista enquadra a área, abre um popup com identificador, datas, tipo de fonte, fonte, situação e dados opcionais, e atualiza a linha de informação. Clicar em uma ocorrência da lista liga sua camada se estiver desligada antes de enquadrar a área. No celular, escolher uma ocorrência na lista recolhe o painel. Quando áreas verificadas e relatos pendentes se sobrepõem com ambas as camadas visíveis, o clique prioriza a ocorrência verificada. O popup pendente exibe o aviso de que o relato ainda não foi verificado e não representa uma área confirmada.
+
+O popup de inundação e o popup de risco não ficam abertos ao mesmo tempo. Ao clicar fora das áreas de inundação, o popup é fechado; desligar a camada correspondente também fecha o popup daquela categoria. As camadas de inundação ficam acima do risco do SGB e abaixo dos prédios 3D.
+
+Se o arquivo estiver vazio, a seção mostra `Nenhuma ocorrência de inundação cadastrada.` Erros de carregamento ou de estrutura do arquivo aparecem em mensagem própria. Ocorrências com status desconhecido ou estrutura inválida são ignoradas com aviso no console e nunca entram na camada de verificadas.
 
 ### Risco histórico x inundação observada
 
@@ -104,7 +118,7 @@ python -m unittest discover -s tests -v
 2. Adicione uma `Feature` à lista `features` de `inundacoes.geojson`, com geometria `Polygon` ou `MultiPolygon` e anéis fechados. Não há exemplo com coordenadas reais neste repositório porque ainda não há ocorrência cadastrada.
 3. Preencha todas as propriedades obrigatórias da tabela. Use `"status": "pendente"` enquanto a informação não tiver sido revisada. Preencha `descricao` e `precisao_m` apenas se existirem.
 4. Rode o validador e corrija os erros apontados.
-5. Só depois de revisar e obter autorização, uma ocorrência `pendente` pode passar para `verificado`. O mapa ainda não exibe `inundacoes.geojson`; a publicação das áreas no mapa é uma etapa futura.
+5. Só depois de revisar e obter autorização, uma ocorrência `pendente` pode passar para `verificado`. O mapa lê `inundacoes.geojson` ao carregar: ocorrências `pendente` aparecem como relatos não confirmados e somente `verificado` aparece como área verificada.
 
 O validador confere a estrutura, os tipos, as datas, os limites e a duplicidade. Ele não comprova que a área foi realmente inundada, não detecta todos os problemas de topologia (como autointerseção) e não substitui revisão humana nem autorização.
 
@@ -247,7 +261,7 @@ tippecanoe -o rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplificat
 | `agua_osm.geojson` | Água do OpenStreetMap | Overpass |
 | `lugares.json` | Lugares curados (busca e mapa) | Edição manual |
 | `risco_sgb.geojson` | Setores de risco de inundação (SGB/CPRM, 2018) | SGB/CPRM, setorização de risco |
-| `inundacoes.geojson` | Ainda não usado pelo mapa; ocorrências observadas (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
+| `inundacoes.geojson` | Ocorrências observadas: áreas verificadas e relatos pendentes (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
 | `scripts/validar_inundacoes.py` | Valida `inundacoes.geojson` | Este repositório |
 | `tests/test_validar_inundacoes.py` | Testes do validador | Este repositório |
 | `altura_capivari_rafard.tif` | Não usado pelo site; entrada de `processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
@@ -267,7 +281,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - O relevo tem exagero vertical de 1,5×, para visualização. Não é escala vertical real.
 - O relevo depende de tiles externos e pode falhar.
 - Os setores de risco de inundação são dados de 2018 do SGB/CPRM e não representam a enchente de dezembro de 2026. O mapa é informativo e não é sistema de alerta; em emergência, ligue 199.
-- `inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados; ainda não há ocorrências observadas revisadas nem exibição dessas áreas no mapa.
+- `inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados. Ainda não há ocorrências observadas revisadas cadastradas. O mapa só exibe o que estiver no arquivo; relatos `pendente` não são áreas confirmadas e o mapa continua informativo, não sendo sistema de alerta.
 
 ## Atribuição
 

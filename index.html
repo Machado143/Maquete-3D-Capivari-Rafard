@@ -133,6 +133,15 @@
   .legenda-risco { margin-top: 8px; font-size: 12px; color: var(--tinta-2); }
   .popup-risco-conteudo { color: #1d2326; font-family: var(--sans); font-size: 13px; line-height: 1.4; }
   .popup-risco-conteudo strong { display: block; margin-bottom: 4px; }
+  .lista-inundacoes { max-height: 180px; }
+  .legenda-inundacoes { margin-top: 8px; display: grid; gap: 4px; font-size: 12px; color: var(--tinta-2); }
+  .swatch-inund-verificado { background: #2563eb; border: 1px solid #1e40af; box-sizing: border-box; }
+  .swatch-inund-pendente { background: rgba(249, 115, 22, .2); border: 1px dashed #ea580c; box-sizing: border-box; }
+  .chave .contagem { margin-left: auto; flex: none; font-size: 11.5px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+  .popup-inundacao-conteudo { color: #1d2326; font-family: var(--sans); font-size: 13px; line-height: 1.4; }
+  .popup-inundacao-conteudo strong { display: block; margin-bottom: 4px; }
+  .popup-inundacao-aviso { margin-top: 8px; padding-top: 6px; border-top: 1px solid #dedcd4; font-size: 12px; color: #5b6468; }
+  .popup-inundacao-aviso.pendente { color: #9a3412; font-weight: 600; }
   .vazio { margin-top: 6px; font-size: 12.5px; color: var(--tinta-2); }
   .campo { display: grid; gap: 4px; margin-bottom: 10px; }
   .campo label { font-size: 12.5px; color: var(--tinta-2); }
@@ -207,6 +216,30 @@
     <div class="especial legenda-risco">
       <span class="swatch" style="background:#c92a2a"></span>
       <span>Risco alto de inundação (SGB, 2018)</span>
+    </div>
+  </section>
+
+  <section class="grupo" aria-labelledby="g-inundacoes">
+    <h2 id="g-inundacoes">Inundações observadas</h2>
+    <div id="inundacoes-vazio" class="vazio" hidden>Nenhuma ocorrência de inundação cadastrada.</div>
+    <div id="inundacoes-erro" class="aviso" role="alert"></div>
+    <div class="lista">
+      <label class="chave"><input type="checkbox" id="chk-inund-verificadas" checked> <span>Áreas verificadas</span><span id="conta-inund-verificadas" class="contagem" aria-hidden="true">—</span></label>
+      <p id="inund-verificadas-vazio" class="vazio" hidden>Nenhuma ocorrência verificada.</p>
+      <ul id="lista-inund-verificadas" class="resultados lista-inundacoes" aria-label="Ocorrências de inundação verificadas" hidden></ul>
+      <label class="chave"><input type="checkbox" id="chk-inund-pendentes"> <span>Relatos pendentes (não confirmados)</span><span id="conta-inund-pendentes" class="contagem" aria-hidden="true">—</span></label>
+      <p id="inund-pendentes-vazio" class="vazio" hidden>Nenhum relato pendente.</p>
+      <ul id="lista-inund-pendentes" class="resultados lista-inundacoes" aria-label="Relatos pendentes de inundação" hidden></ul>
+    </div>
+    <div class="legenda-inundacoes">
+      <div class="especial">
+        <span class="swatch swatch-inund-verificado" aria-hidden="true"></span>
+        <span>Inundação observada verificada</span>
+      </div>
+      <div class="especial">
+        <span class="swatch swatch-inund-pendente" aria-hidden="true"></span>
+        <span>Relato pendente (não confirmado)</span>
+      </div>
     </div>
   </section>
 
@@ -309,6 +342,16 @@
     chk.dispatchEvent(new Event('change', { bubbles: true }));
   }
 
+  function ligarInundacao(status) {
+    const id = status === 'verificado' ? 'chk-inund-verificadas'
+      : status === 'pendente' ? 'chk-inund-pendentes' : null;
+    if (!id) return;
+    const chk = document.getElementById(id);
+    if (!chk || chk.checked) return;
+    chk.checked = true;
+    chk.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   // Centro aproximado de Capivari-SP: [longitude, latitude]
   const CENTRO = [-47.5069, -22.9953];
 
@@ -390,7 +433,7 @@
   (() => {
     const CHAVE = 'maquete-grupos-abertos';
     // true = aberto por padrão
-    const PADRAO = { 'g-risco': true, 'g-camera': false, 'g-camadas': false, 'g-mostrar': false, 'g-lugares': true, 'g-editar': modoEditar };
+    const PADRAO = { 'g-risco': true, 'g-inundacoes': true, 'g-camera': false, 'g-camadas': false, 'g-mostrar': false, 'g-lugares': true, 'g-editar': modoEditar };
     document.getElementById('g-editar').closest('.grupo').hidden = !modoEditar;
     const estado = Object.assign({}, PADRAO);
     try { Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE) || '{}')); }
@@ -1012,6 +1055,8 @@
 
     // Setores de risco de inundação (SGB/CPRM, 2018), abaixo dos prédios 3D
     let popupRisco = null;
+    let popupInundacao = null;
+    let popupInundacaoStatus = null;
     function aneisRisco(geom) {
       if (!geom) return [];
       if (geom.type === 'Polygon') return geom.coordinates;
@@ -1066,6 +1111,10 @@
     }
     function abrirPopupRisco(props, lngLat) {
       if (!popupRisco) return;
+      if (popupInundacao) {
+        popupInundacao.remove();
+        popupInundacaoStatus = null;
+      }
       const div = document.createElement('div');
       div.className = 'popup-risco-conteudo';
       const titulo = document.createElement('strong');
@@ -1146,6 +1195,10 @@
           if (!bounds) return;
           girando = false;
           if (popupRisco) popupRisco.remove();
+          if (popupInundacao) {
+            popupInundacao.remove();
+            popupInundacaoStatus = null;
+          }
           map.fitBounds(bounds, {
             padding: paddingRisco(), maxZoom: 17,
             pitch: 0, bearing: 0, duration: 1200
@@ -1321,6 +1374,304 @@
       if (!map.queryRenderedFeatures(e.point, { layers: ['risco-fill'] }).length) popupRisco.remove();
     });
 
+    // Inundações observadas (inundacoes.geojson), acima do risco e abaixo dos prédios 3D
+    const IDS_INUNDACOES = [
+      'inundacoes-verificadas-fill', 'inundacoes-verificadas-line',
+      'inundacoes-pendentes-fill', 'inundacoes-pendentes-line'
+    ];
+    const LISTAS_INUNDACOES = {
+      verificado: {
+        lista: 'lista-inund-verificadas', vazio: 'inund-verificadas-vazio',
+        conta: 'conta-inund-verificadas', checkbox: 'chk-inund-verificadas'
+      },
+      pendente: {
+        lista: 'lista-inund-pendentes', vazio: 'inund-pendentes-vazio',
+        conta: 'conta-inund-pendentes', checkbox: 'chk-inund-pendentes'
+      }
+    };
+    function posicaoInundacaoValida(posicao) {
+      return Array.isArray(posicao) && posicao.length >= 2 &&
+        posicao.every(v => typeof v === 'number' && Number.isFinite(v)) &&
+        posicao[0] >= -180 && posicao[0] <= 180 &&
+        posicao[1] >= -90 && posicao[1] <= 90;
+    }
+    function anelInundacaoValido(anel) {
+      if (!Array.isArray(anel) || anel.length < 4) return false;
+      if (!anel.every(posicaoInundacaoValida)) return false;
+      const primeira = anel[0], ultima = anel[anel.length - 1];
+      return primeira[0] === ultima[0] && primeira[1] === ultima[1];
+    }
+    function poligonoInundacaoValido(poligono) {
+      return Array.isArray(poligono) && poligono.length > 0 && poligono.every(anelInundacaoValido);
+    }
+    function geometriaInundacaoValida(geometria) {
+      if (!geometria || typeof geometria !== 'object') return false;
+      const coords = geometria.coordinates;
+      if (geometria.type === 'Polygon') return poligonoInundacaoValido(coords);
+      if (geometria.type === 'MultiPolygon') {
+        return Array.isArray(coords) && coords.length > 0 && coords.every(poligonoInundacaoValido);
+      }
+      return false;
+    }
+    function motivoInundacaoInvalida(feature) {
+      if (!feature || typeof feature !== 'object' || feature.type !== 'Feature') return 'não é uma Feature';
+      const p = feature.properties;
+      if (!p || typeof p !== 'object' || Array.isArray(p)) return 'properties inválidas';
+      if (p.status !== 'verificado' && p.status !== 'pendente') {
+        return 'status desconhecido: ' + String(p.status);
+      }
+      if (!geometriaInundacaoValida(feature.geometry)) return 'geometria inválida';
+      return null;
+    }
+    function esconderCategoriasInundacoes() {
+      Object.values(LISTAS_INUNDACOES).forEach(cfg => {
+        const lista = document.getElementById(cfg.lista);
+        const vazioCat = document.getElementById(cfg.vazio);
+        lista.textContent = '';
+        lista.hidden = true;
+        vazioCat.hidden = true;
+      });
+    }
+    function mostrarErroInundacoes(mensagem) {
+      document.getElementById('inundacoes-erro').textContent = mensagem;
+      document.getElementById('inundacoes-vazio').hidden = true;
+      esconderCategoriasInundacoes();
+      Object.values(LISTAS_INUNDACOES).forEach(cfg => {
+        document.getElementById(cfg.conta).textContent = '—';
+      });
+    }
+    function mostrarVazioGlobalInundacoes() {
+      esconderCategoriasInundacoes();
+      Object.values(LISTAS_INUNDACOES).forEach(cfg => {
+        document.getElementById(cfg.conta).textContent = '0';
+      });
+      document.getElementById('inundacoes-vazio').hidden = false;
+    }
+    function nomeFonteTipo(tipo) {
+      return ({ oficial: 'Oficial', vistoria: 'Vistoria', comunidade: 'Comunidade', imagem: 'Imagem' })[tipo] ||
+        tipo || 'não informado';
+    }
+    function textoInfoInundacao(p) {
+      const situacao = p.status === 'verificado' ? 'verificada' : 'pendente (não confirmada)';
+      return 'Inundação observada (' + situacao + '): ' + (p.id || 'sem identificador') +
+        ' | Evento: ' + (p.data_evento || 'não informado') +
+        ' | Fonte: ' + (p.fonte || 'não informada');
+    }
+    function abrirPopupInundacao(props, lngLat) {
+      if (!popupInundacao) return;
+      if (popupRisco) popupRisco.remove();
+      const p = props || {};
+      const div = document.createElement('div');
+      div.className = 'popup-inundacao-conteudo';
+      const titulo = document.createElement('strong');
+      titulo.textContent = p.id || 'Ocorrência de inundação';
+      div.appendChild(titulo);
+      const linhas = [
+        ['Situação: ', p.status === 'verificado' ? 'Verificada' : 'Pendente (não confirmado)'],
+        ['Data do evento: ', p.data_evento || 'não informada'],
+        ['Data do registro: ', p.data_registro || 'não informada'],
+        ['Tipo de fonte: ', nomeFonteTipo(p.fonte_tipo)],
+        ['Fonte: ', p.fonte || 'não informada']
+      ];
+      if (p.precisao_m !== undefined && p.precisao_m !== null && p.precisao_m !== '') {
+        linhas.push(['Precisão: ', String(p.precisao_m) + ' m']);
+      }
+      if (p.descricao !== undefined && p.descricao !== null && String(p.descricao).trim() !== '') {
+        linhas.push(['Descrição: ', String(p.descricao)]);
+      }
+      linhas.forEach(([rotulo, valor]) => {
+        const linha = document.createElement('div');
+        linha.textContent = rotulo + valor;
+        div.appendChild(linha);
+      });
+      const aviso = document.createElement('div');
+      aviso.className = 'popup-inundacao-aviso' + (p.status === 'pendente' ? ' pendente' : '');
+      aviso.textContent = p.status === 'verificado'
+        ? 'Informação verificada pela equipe do projeto.'
+        : 'Este relato ainda não foi verificado e não representa uma área confirmada de inundação.';
+      div.appendChild(aviso);
+      popupInundacaoStatus = p.status === 'verificado' ? 'verificado' : 'pendente';
+      popupInundacao.setLngLat(lngLat).setDOMContent(div).addTo(map);
+    }
+    function irParaInundacao(feature) {
+      const props = feature.properties || {};
+      ligarInundacao(props.status);
+      girando = false;
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        const painel = document.querySelector('.painel');
+        if (!painel.classList.contains('recolhido')) document.getElementById('btn-recolher').click();
+      }
+      const bounds = boundsRisco(feature);
+      if (bounds) {
+        map.fitBounds(bounds, {
+          padding: paddingRisco(), maxZoom: 17.5,
+          pitch: 35, bearing: -20, duration: 1200
+        });
+      }
+      const centro = centroideRisco(feature);
+      if (centro) abrirPopupInundacao(props, centro);
+      document.getElementById('info').textContent = textoInfoInundacao(props);
+    }
+    function montarListaInundacao(features, status) {
+      const cfg = LISTAS_INUNDACOES[status];
+      const lista = document.getElementById(cfg.lista);
+      const vazioCat = document.getElementById(cfg.vazio);
+      const conta = document.getElementById(cfg.conta);
+      lista.textContent = '';
+      conta.textContent = String(features.length);
+      if (!features.length) {
+        lista.hidden = true;
+        vazioCat.hidden = false;
+        return;
+      }
+      features.forEach(feature => {
+        const props = feature.properties || {};
+        const li = document.createElement('li');
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.textContent = props.id || 'Ocorrência de inundação';
+        const detalhe = document.createElement('span');
+        detalhe.className = 'cat';
+        const partes = [];
+        if (props.data_evento) partes.push('Evento: ' + props.data_evento);
+        if (props.fonte) partes.push(props.fonte);
+        detalhe.textContent = partes.join(' · ');
+        if (detalhe.textContent) botao.appendChild(detalhe);
+        botao.addEventListener('click', () => irParaInundacao(feature));
+        li.appendChild(botao);
+        lista.appendChild(li);
+      });
+      vazioCat.hidden = true;
+      lista.hidden = false;
+    }
+    function atualizarListasInundacoes(features) {
+      const verificadas = features.filter(f => f.properties.status === 'verificado');
+      const pendentes = features.filter(f => f.properties.status === 'pendente');
+      montarListaInundacao(verificadas, 'verificado');
+      montarListaInundacao(pendentes, 'pendente');
+    }
+    async function carregarInundacoes() {
+      let resposta;
+      try {
+        resposta = await fetch('inundacoes.geojson');
+      } catch (err) {
+        console.error('Falha ao carregar inundacoes.geojson:', err);
+        mostrarErroInundacoes('Não foi possível carregar inundacoes.geojson.');
+        return;
+      }
+      if (!resposta.ok) {
+        console.error('Falha ao carregar inundacoes.geojson: HTTP ' + resposta.status);
+        mostrarErroInundacoes('Não foi possível carregar inundacoes.geojson (HTTP ' + resposta.status + ').');
+        return;
+      }
+      let dados;
+      try {
+        dados = await resposta.json();
+      } catch (err) {
+        console.error('JSON inválido em inundacoes.geojson:', err);
+        mostrarErroInundacoes('inundacoes.geojson contém JSON inválido.');
+        return;
+      }
+      if (!dados || typeof dados !== 'object' || Array.isArray(dados) ||
+          dados.type !== 'FeatureCollection' || !Array.isArray(dados.features)) {
+        console.error('Estrutura inválida em inundacoes.geojson: esperada FeatureCollection com features.');
+        mostrarErroInundacoes('inundacoes.geojson não contém uma FeatureCollection válida.');
+        return;
+      }
+
+      const features = [];
+      dados.features.forEach((feature, indice) => {
+        const motivo = motivoInundacaoInvalida(feature);
+        if (motivo) {
+          console.warn('Inundação ignorada (feature ' + (indice + 1) + '): ' + motivo + '.', feature);
+          return;
+        }
+        features.push(feature);
+      });
+      document.getElementById('inundacoes-erro').textContent = '';
+      if (dados.features.length === 0) {
+        mostrarVazioGlobalInundacoes();
+      } else if (features.length === 0) {
+        esconderCategoriasInundacoes();
+        Object.values(LISTAS_INUNDACOES).forEach(cfg => {
+          document.getElementById(cfg.conta).textContent = '0';
+        });
+        document.getElementById('inundacoes-erro').textContent =
+          'Nenhuma ocorrência de inundação válida encontrada em inundacoes.geojson.';
+      } else {
+        document.getElementById('inundacoes-vazio').hidden = true;
+        atualizarListasInundacoes(features);
+      }
+
+      map.addSource('inundacoes', { type: 'geojson', data: { type: 'FeatureCollection', features } });
+      const antesInundacoes = map.getLayer('predios-altura') ? 'predios-altura'
+        : (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+      const mostrarVerificadas = document.getElementById('chk-inund-verificadas').checked;
+      const mostrarPendentes = document.getElementById('chk-inund-pendentes').checked;
+      map.addLayer({
+        id: 'inundacoes-verificadas-fill', type: 'fill', source: 'inundacoes',
+        filter: ['==', ['get', 'status'], 'verificado'],
+        layout: { visibility: mostrarVerificadas ? 'visible' : 'none' },
+        paint: { 'fill-color': '#2563eb', 'fill-opacity': 0.28 }
+      }, antesInundacoes);
+      map.addLayer({
+        id: 'inundacoes-pendentes-fill', type: 'fill', source: 'inundacoes',
+        filter: ['==', ['get', 'status'], 'pendente'],
+        layout: { visibility: mostrarPendentes ? 'visible' : 'none' },
+        paint: { 'fill-color': '#f97316', 'fill-opacity': 0.2 }
+      }, antesInundacoes);
+      map.addLayer({
+        id: 'inundacoes-verificadas-line', type: 'line', source: 'inundacoes',
+        filter: ['==', ['get', 'status'], 'verificado'],
+        layout: { visibility: mostrarVerificadas ? 'visible' : 'none' },
+        paint: { 'line-color': '#1e40af', 'line-width': 2 }
+      }, antesInundacoes);
+      map.addLayer({
+        id: 'inundacoes-pendentes-line', type: 'line', source: 'inundacoes',
+        filter: ['==', ['get', 'status'], 'pendente'],
+        layout: { visibility: mostrarPendentes ? 'visible' : 'none' },
+        paint: { 'line-color': '#ea580c', 'line-width': 2, 'line-dasharray': [2, 2] }
+      }, antesInundacoes);
+
+      if (!popupInundacao) {
+        popupInundacao = new maplibregl.Popup({ offset: 16, maxWidth: '340px', closeOnClick: false });
+        popupInundacao.on('close', () => { popupInundacaoStatus = null; });
+      }
+      Object.entries(LISTAS_INUNDACOES).forEach(([status, cfg]) => {
+        document.getElementById(cfg.checkbox).addEventListener('change', (e) => {
+          if (!e.target.checked && popupInundacao && popupInundacaoStatus === status) popupInundacao.remove();
+        });
+      });
+      function aoClicarInundacao(e) {
+        if (editando) return;
+        const camadasClique = map.getStyle().layers
+          .filter(l => l.type === 'fill-extrusion' || l.id === 'lugares-ponto' || l.id === 'lugares-rotulo')
+          .map(l => l.id);
+        const sobreOutro = map.queryRenderedFeatures(e.point, { layers: camadasClique }).length > 0;
+        const ocorrenciasNoClique = map.queryRenderedFeatures(e.point, {
+          layers: ['inundacoes-verificadas-fill', 'inundacoes-pendentes-fill']
+        });
+        const feature = ocorrenciasNoClique.find(f => f.properties.status === 'verificado') ||
+          ocorrenciasNoClique.find(f => f.properties.status === 'pendente') ||
+          e.features[0];
+        const p = feature.properties;
+        if (!sobreOutro) document.getElementById('info').textContent = textoInfoInundacao(p);
+        abrirPopupInundacao(p, e.lngLat);
+      }
+      ['inundacoes-verificadas-fill', 'inundacoes-pendentes-fill'].forEach(id => {
+        map.on('click', id, aoClicarInundacao);
+        map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
+      });
+      map.on('click', (e) => {
+        if (editando || !popupInundacao) return;
+        const camadas = IDS_INUNDACOES.filter(id => map.getLayer(id));
+        if (!camadas.length) return;
+        if (!map.queryRenderedFeatures(e.point, { layers: camadas }).length) popupInundacao.remove();
+      });
+    }
+    await carregarInundacoes();
+
     // --- Temas: base do mapa em tons neutros (maquete) ---
     const TEMAS = {
       claro: {
@@ -1339,7 +1690,7 @@
           3, '#3d8c87', 4.5, '#5aa9a1', 5.5, '#7fc2b8', 6.5, '#a6d9cf', 10, '#cdeee6', 16, '#f2fbf8']
       }
     };
-    const NOSSAS = ['predios-realce', 'areas-verdes', 'risco-fill', 'risco-line', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
+    const NOSSAS = ['predios-realce', 'areas-verdes', 'risco-fill', 'risco-line', 'inundacoes-verificadas-fill', 'inundacoes-verificadas-line', 'inundacoes-pendentes-fill', 'inundacoes-pendentes-line', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     // --- Ruas: hierarquia por classe (OpenMapTiles: motorway, trunk, primary, ...) ---
     // Larguras em px nos zooms 11, 14, 16 e 18
     const ZOOMS_VIA = [11, 14, 16, 18];
@@ -1484,6 +1835,8 @@
                            .map(l => l.id),
     'chk-verde':   () => ['areas-verdes'],
     'chk-risco':   () => ['risco-fill', 'risco-line'],
+    'chk-inund-verificadas': () => ['inundacoes-verificadas-fill', 'inundacoes-verificadas-line'],
+    'chk-inund-pendentes':   () => ['inundacoes-pendentes-fill', 'inundacoes-pendentes-line'],
     'chk-sombra':  () => ['sombreado']
   };
   Object.entries(GRUPOS_CAMADAS).forEach(([idCaixa, obterIds]) => {
