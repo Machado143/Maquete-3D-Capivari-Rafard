@@ -11,8 +11,10 @@ Publicado em GitHub Pages: `https://machado143.github.io/Maquete-3D-Capivari-Raf
 Localmente, na pasta do projeto:
 
 ```
-python -m http.server 8000
+npx http-server -p 8000 -c-1
 ```
+
+O comando exige Node.js. Não use `python -m http.server`: ele não responde a requisições HTTP Range, necessárias para os PMTiles (prédios, áreas verdes e rios).
 
 Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funciona, porque a página carrega os dados por `fetch`. O link guarda a posição da câmera na URL: abrir um link compartilhado mostra o mapa no mesmo ponto, zoom e ângulo.
 
