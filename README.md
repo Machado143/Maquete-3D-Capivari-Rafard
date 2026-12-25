@@ -1,8 +1,20 @@
-# Maquete 3D Capivari-Rafard
+# Enchentes em Capivari
 
-Mapa 3D no navegador dos municípios de Capivari e Rafard (SP). Os prédios são extrudados pela altura estimada, com relevo opcional, rios e áreas verdes, e dois temas (claro e escuro).
+Projeto integrador com a sociedade do IFSP Capivari para representar e mostrar as áreas de Capivari afetadas por enchentes. O público principal são moradores, muitos acessando pelo celular.
+
+A maquete 3D de Capivari e Rafard (SP) usa MapLibre GL JS 4.7.1 e mostra os prédios extrudados pela altura estimada, com relevo opcional, rios, áreas verdes e dois temas (claro e escuro).
 
 As alturas são **estimativas**, não medições. Veja [Limitações](#limitações).
+
+## Estado atual
+
+O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018. Ainda **NÃO** mostra as áreas atingidas na enchente de dezembro de 2026.
+
+## Próximos passos
+
+- Coletar dados sobre as áreas atingidas na enchente de dezembro de 2026 com a Defesa Civil e moradores.
+- Publicar as áreas atingidas somente com autorização.
+- Não publicar nomes nem números de casa.
 
 ## Ver o mapa
 
@@ -22,15 +34,22 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 
 | Grupo | Controle | Função |
 |---|---|---|
+| Áreas de risco | Ver todas, lista de setores, Risco de inundação (SGB 2018) | Enquadra os 10 setores, leva até um setor e liga/desliga a camada |
 | Câmera | Girar, Vista de cima, Vista inclinada, Área toda | Muda o ângulo e o enquadramento |
 | Camadas | Tema | Alterna claro e escuro |
 | Camadas | Relevo | Liga o relevo (desligado por padrão) |
 | Camadas | Prédios estimados | Liga e desliga os prédios |
-| Mostrar no mapa | Rios e água, Limites municipais, Lugares, Nomes do mapa base, Áreas verdes, Risco de inundação (SGB 2018), Sombreado do relevo | Mostra ou oculta cada camada |
+| Mostrar no mapa | Rios e água, Limites municipais, Lugares, Nomes do mapa base, Áreas verdes, Sombreado do relevo | Mostra ou oculta cada camada |
 | Lugares | Buscar por nome | Localiza um lugar cadastrado (ver abaixo) |
-| Prédios faltantes | Editar | Desenha prédios que não aparecem no mapa (ver abaixo) |
+| Prédios faltantes | Editar | Desenha prédios que não aparecem no mapa (ver abaixo; só aparece com `?editar=1`) |
 
-Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha. Clicar em um setor de risco de inundação mostra local, edificações e pessoas (estimativa de 2018).
+Os grupos Câmera e Camadas começam fechados na primeira visita; o painel lembra a escolha. O grupo Áreas de risco começa aberto.
+
+Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha. Clicar em um setor de risco, no mapa ou na lista, abre um popup com local, edificações e pessoas (estimativa de 2018) e atualiza a linha de informação.
+
+## Áreas de risco
+
+O grupo "Áreas de risco" reúne os setores de risco alto de inundação do SGB/CPRM de 2018. A lista usa o campo `local` de `risco_sgb.geojson`; clicar em um item leva até o setor e abre o popup. O botão **Ver todas** enquadra os 10 setores, e a caixa **Risco de inundação (SGB 2018)** liga ou desliga a camada. No celular, escolher um setor na lista recolhe o painel.
 
 ## Busca de lugares
 
@@ -41,6 +60,8 @@ Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lu
 - A busca usa `lugares.json` e os prédios com nome de `predios_nomes.geojson`; os itens de `lugares.json` aparecem primeiro.
 
 ## Editor de prédios faltantes
+
+O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `http://localhost:8000/?editar=1`. Sem esse parâmetro, o grupo não é exibido. O carregamento de `predios_manuais.geojson` continua igual.
 
 1. Clique em **Editar**. Os cliques no mapa passam a marcar cantos do prédio.
 2. Marque pelo menos 3 cantos. Use **Desfazer ponto** para remover o último.

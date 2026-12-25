@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maquete 3D Capivari-Rafard</title>
+<title>Enchentes em Capivari — Maquete 3D de Capivari e Rafard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -129,6 +129,10 @@
   .rotulo-campo { display: block; margin-bottom: 6px; font-size: 12.5px; color: var(--tinta-2); }
   .resultados { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow-y: auto; }
   .resultados .cat { display: block; font-size: 11.5px; font-weight: 400; color: var(--tinta-2); }
+  .lista-risco { max-height: 220px; }
+  .legenda-risco { margin-top: 8px; font-size: 12px; color: var(--tinta-2); }
+  .popup-risco-conteudo { color: #1d2326; font-family: var(--sans); font-size: 13px; line-height: 1.4; }
+  .popup-risco-conteudo strong { display: block; margin-bottom: 4px; }
   .vazio { margin-top: 6px; font-size: 12.5px; color: var(--tinta-2); }
   .campo { display: grid; gap: 4px; margin-bottom: 10px; }
   .campo label { font-size: 12.5px; color: var(--tinta-2); }
@@ -185,13 +189,26 @@
 <div class="painel" role="region" aria-label="Controles do mapa">
   <header class="cabecalho">
     <div>
-      <h1>Maquete 3D</h1>
-      <p class="sub">Capivari e Rafard (SP)</p>
+      <h1>Enchentes em Capivari</h1>
+      <p class="sub">Maquete 3D de Capivari e Rafard</p>
     </div>
     <button type="button" id="btn-recolher" class="btn-recolher" aria-expanded="true" aria-label="Recolher painel de controles">Recolher</button>
   </header>
 
   <div class="vazio">Mapa informativo. Não é sistema de alerta. Em emergência, ligue 199.</div>
+
+  <section class="grupo" aria-labelledby="g-risco">
+    <h2 id="g-risco">Áreas de risco</h2>
+    <div class="lista">
+      <label class="chave"><input type="checkbox" id="chk-risco" checked> Risco de inundação (SGB 2018)</label>
+      <button type="button" id="btn-risco-todas">Ver todas</button>
+    </div>
+    <ul id="lista-risco" class="resultados lista-risco" aria-label="Setores de risco de inundação" hidden></ul>
+    <div class="especial legenda-risco">
+      <span class="swatch" style="background:#c92a2a"></span>
+      <span>Risco alto de inundação (SGB, 2018)</span>
+    </div>
+  </section>
 
   <section class="grupo" aria-labelledby="g-camera">
     <h2 id="g-camera">Câmera</h2>
@@ -220,7 +237,6 @@
       <label class="chave"><input type="checkbox" id="chk-lugares" checked> Lugares</label>
       <label class="chave"><input type="checkbox" id="chk-base" checked> Nomes do mapa base</label>
       <label class="chave"><input type="checkbox" id="chk-verde" checked> Áreas verdes</label>
-      <label class="chave"><input type="checkbox" id="chk-risco" checked> Risco de inundação (SGB 2018)</label>
       <label class="chave"><input type="checkbox" id="chk-sombra" checked> Sombreado do relevo</label>
     </div>
   </section>
@@ -233,7 +249,7 @@
     <div id="busca-vazia" class="vazio" hidden>Nenhum lugar com esse nome.</div>
   </section>
 
-  <section class="grupo" aria-labelledby="g-editar">
+  <section class="grupo" aria-labelledby="g-editar" hidden>
     <h2 id="g-editar">Prédios faltantes</h2>
     <div class="lista">
       <button id="btn-editar">Editar: desligado</button>
@@ -284,6 +300,8 @@
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.0/dist/pmtiles.js"></script>
 <script>
+  const modoEditar = new URLSearchParams(location.search).get('editar') === '1';
+
   // Centro aproximado de Capivari-SP: [longitude, latitude]
   const CENTRO = [-47.5069, -22.9953];
 
@@ -365,7 +383,8 @@
   (() => {
     const CHAVE = 'maquete-grupos-abertos';
     // true = aberto por padrão
-    const PADRAO = { 'g-camera': true, 'g-camadas': true, 'g-mostrar': false, 'g-lugares': true, 'g-editar': false };
+    const PADRAO = { 'g-risco': true, 'g-camera': false, 'g-camadas': false, 'g-mostrar': false, 'g-lugares': true, 'g-editar': modoEditar };
+    document.getElementById('g-editar').closest('.grupo').hidden = !modoEditar;
     const estado = Object.assign({}, PADRAO);
     try { Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE) || '{}')); }
     catch (err) { console.warn('Preferência dos grupos não lida:', err); }
@@ -985,10 +1004,118 @@
     }
 
     // Setores de risco de inundação (SGB/CPRM, 2018), abaixo dos prédios 3D
+    let popupRisco = null;
+    function aneisRisco(geom) {
+      if (!geom) return [];
+      if (geom.type === 'Polygon') return geom.coordinates;
+      if (geom.type === 'MultiPolygon') return geom.coordinates.flat();
+      return [];
+    }
+    function boundsRisco(feature) {
+      let oeste = Infinity, sul = Infinity, leste = -Infinity, norte = -Infinity;
+      aneisRisco(feature.geometry).forEach(anel => anel.forEach(([x, y]) => {
+        if (x < oeste) oeste = x;
+        if (x > leste) leste = x;
+        if (y < sul) sul = y;
+        if (y > norte) norte = y;
+      }));
+      return isFinite(oeste) ? [[oeste, sul], [leste, norte]] : null;
+    }
+    function boundsVariosRisco(features) {
+      let resultado = null;
+      features.forEach(feature => {
+        const b = boundsRisco(feature);
+        if (!b) return;
+        if (!resultado) resultado = [[b[0][0], b[0][1]], [b[1][0], b[1][1]]];
+        else {
+          resultado[0][0] = Math.min(resultado[0][0], b[0][0]);
+          resultado[0][1] = Math.min(resultado[0][1], b[0][1]);
+          resultado[1][0] = Math.max(resultado[1][0], b[1][0]);
+          resultado[1][1] = Math.max(resultado[1][1], b[1][1]);
+        }
+      });
+      return resultado;
+    }
+    function centroideRisco(feature) {
+      const aneis = aneisRisco(feature.geometry);
+      if (!aneis.length || !aneis[0].length) return null;
+      const anel = aneis[0];
+      let dobroArea = 0, cx = 0, cy = 0;
+      for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+        const [x0, y0] = anel[j], [x1, y1] = anel[i];
+        const cross = x0 * y1 - x1 * y0;
+        dobroArea += cross;
+        cx += (x0 + x1) * cross;
+        cy += (y0 + y1) * cross;
+      }
+      if (Math.abs(dobroArea) > 1e-14) return [cx / (3 * dobroArea), cy / (3 * dobroArea)];
+      let sx = 0, sy = 0;
+      anel.forEach(([x, y]) => { sx += x; sy += y; });
+      return [sx / anel.length, sy / anel.length];
+    }
+    function textoInfoRisco(p) {
+      return 'Risco de inundação (estimativa de 2018): ' + p.local +
+        ' | Edificações: ' + p.edificacoes + ' | Pessoas: ' + p.pessoas;
+    }
+    function abrirPopupRisco(props, lngLat) {
+      if (!popupRisco) return;
+      const div = document.createElement('div');
+      div.className = 'popup-risco-conteudo';
+      const titulo = document.createElement('strong');
+      titulo.textContent = props.local || 'Setor de risco';
+      div.appendChild(titulo);
+      const edificacoes = document.createElement('div');
+      edificacoes.textContent = 'Edificações: ' + props.edificacoes + ' (estimativa de 2018)';
+      div.appendChild(edificacoes);
+      const pessoas = document.createElement('div');
+      pessoas.textContent = 'Pessoas: ' + props.pessoas + ' (estimativa de 2018)';
+      div.appendChild(pessoas);
+      popupRisco.setLngLat(lngLat).setDOMContent(div).addTo(map);
+    }
+    function paddingRisco() {
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        return { top: 110, bottom: 50, left: 24, right: 24 };
+      }
+      return { top: 48, bottom: 48, left: 340, right: 48 };
+    }
+    function irParaSetor(feature) {
+      girando = false;
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        const painel = document.querySelector('.painel');
+        if (!painel.classList.contains('recolhido')) document.getElementById('btn-recolher').click();
+      }
+      const bounds = boundsRisco(feature);
+      if (bounds) {
+        map.fitBounds(bounds, {
+          padding: paddingRisco(), maxZoom: 17.5,
+          pitch: 35, bearing: -20, duration: 1200
+        });
+      }
+      const props = feature.properties || {};
+      const centro = centroideRisco(feature);
+      if (centro) abrirPopupRisco(props, centro);
+      document.getElementById('info').textContent = textoInfoRisco(props);
+    }
+    function montarListaRisco(features) {
+      const lista = document.getElementById('lista-risco');
+      lista.textContent = '';
+      features.forEach(feature => {
+        const props = feature.properties || {};
+        const li = document.createElement('li');
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.textContent = props.local || props.setor || 'Setor de risco';
+        botao.addEventListener('click', () => irParaSetor(feature));
+        li.appendChild(botao);
+        lista.appendChild(li);
+      });
+      lista.hidden = features.length === 0;
+    }
     try {
       const rrisco = await fetch('risco_sgb.geojson');
       if (rrisco.ok) {
-        map.addSource('risco-sgb', { type: 'geojson', data: await rrisco.json() });
+        const dadosRisco = await rrisco.json();
+        map.addSource('risco-sgb', { type: 'geojson', data: dadosRisco });
         const rotuloRisco = map.getStyle().layers.find(l => l.type === 'symbol');
         const antesRisco = rotuloRisco ? rotuloRisco.id : undefined;
         map.addLayer({
@@ -999,6 +1126,19 @@
           id: 'risco-line', type: 'line', source: 'risco-sgb',
           paint: { 'line-color': '#c92a2a', 'line-width': 1.5 }
         }, antesRisco);
+        popupRisco = new maplibregl.Popup({ offset: 16, maxWidth: '300px', closeOnClick: false });
+        const featuresRisco = dadosRisco.features || [];
+        montarListaRisco(featuresRisco);
+        document.getElementById('btn-risco-todas').addEventListener('click', () => {
+          const bounds = boundsVariosRisco(featuresRisco);
+          if (!bounds) return;
+          girando = false;
+          if (popupRisco) popupRisco.remove();
+          map.fitBounds(bounds, {
+            padding: paddingRisco(), maxZoom: 17,
+            pitch: 0, bearing: 0, duration: 1200
+          });
+        });
       }
     } catch (err) {
       console.error('Falha ao carregar risco_sgb.geojson:', err);
@@ -1157,11 +1297,16 @@
       const camadasClique = map.getStyle().layers
         .filter(l => l.type === 'fill-extrusion' || l.id === 'lugares-ponto' || l.id === 'lugares-rotulo')
         .map(l => l.id);
-      if (map.queryRenderedFeatures(e.point, { layers: camadasClique }).length) return;
+      const sobreOutro = map.queryRenderedFeatures(e.point, { layers: camadasClique }).length > 0;
       const p = e.features[0].properties;
-      document.getElementById('info').textContent =
-        'Risco de inundação (estimativa de 2018): ' + p.local +
-        ' | Edificações: ' + p.edificacoes + ' | Pessoas: ' + p.pessoas;
+      if (!sobreOutro) document.getElementById('info').textContent = textoInfoRisco(p);
+      abrirPopupRisco(p, e.lngLat);
+    });
+    map.on('mouseenter', 'risco-fill', () => map.getCanvas().style.cursor = 'pointer');
+    map.on('mouseleave', 'risco-fill', () => map.getCanvas().style.cursor = '');
+    map.on('click', (e) => {
+      if (editando || !popupRisco || !map.getLayer('risco-fill')) return;
+      if (!map.queryRenderedFeatures(e.point, { layers: ['risco-fill'] }).length) popupRisco.remove();
     });
 
     // --- Temas: base do mapa em tons neutros (maquete) ---
