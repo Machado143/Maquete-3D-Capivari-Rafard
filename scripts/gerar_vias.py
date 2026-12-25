@@ -6,8 +6,8 @@ dentro do limite administrativo de Capivari-SP via Overpass API e realiza
 correspondência exata após normalização apenas para busca.
 
 Saídas:
-- vias_ocorrencias.geojson (LineString ou MultiLineString, mantendo propriedades originais)
-- vias_nao_resolvidas.csv (itens sem correspondência exata, ambíguos ou cruzamentos)
+- dados/mapa/vias_ocorrencias.geojson (LineString ou MultiLineString, mantendo propriedades originais)
+- dados/fontes/vias_nao_resolvidas.csv (itens sem correspondência exata, ambíguos ou cruzamentos)
 """
 
 import argparse
@@ -23,10 +23,10 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-CSV_ENTRADA_PADRAO = "dados/vias_84_pontos_20261208.csv"
-APELIDOS_PADRAO = "dados/apelidos_vias.csv"
-GEOJSON_SAIDA_PADRAO = "vias_ocorrencias.geojson"
-CSV_NAO_RESOLVIDAS_PADRAO = "vias_nao_resolvidas.csv"
+CSV_ENTRADA_PADRAO = "dados/fontes/vias_84_pontos_20261208.csv"
+APELIDOS_PADRAO = "dados/fontes/apelidos_vias.csv"
+GEOJSON_SAIDA_PADRAO = "dados/mapa/vias_ocorrencias.geojson"
+CSV_NAO_RESOLVIDAS_PADRAO = "dados/fontes/vias_nao_resolvidas.csv"
 OVERPASS_URL_PADRAO = "https://overpass-api.de/api/interpreter"
 OVERPASS_ENDPOINTS_FALLBACK = (
     "https://overpass.kumi.systems/api/interpreter",
@@ -565,7 +565,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         description=(
             "Consulta a Overpass API pelas vias de Capivari-SP e gera "
-            "vias_ocorrencias.geojson e vias_nao_resolvidas.csv."
+            "dados/mapa/vias_ocorrencias.geojson e dados/fontes/vias_nao_resolvidas.csv."
         )
     )
     parser.add_argument(

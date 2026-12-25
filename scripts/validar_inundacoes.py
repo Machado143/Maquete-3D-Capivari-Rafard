@@ -9,7 +9,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-CAMINHO_PADRAO = "inundacoes.geojson"
+CAMINHO_PADRAO = "dados/mapa/inundacoes.geojson"
 
 PROPRIEDADES_OBRIGATORIAS = (
     "id",

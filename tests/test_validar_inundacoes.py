@@ -264,7 +264,8 @@ class TestValidarInundacoes(unittest.TestCase):
         script = RAIZ / "scripts" / "validar_inundacoes.py"
         ambiente = {**os.environ, "PYTHONIOENCODING": "utf-8"}
         with tempfile.TemporaryDirectory() as diretorio:
-            arquivo = Path(diretorio) / "inundacoes.geojson"
+            arquivo = Path(diretorio) / "dados" / "mapa" / "inundacoes.geojson"
+            arquivo.parent.mkdir(parents=True, exist_ok=True)
             arquivo.write_text(
                 json.dumps(colecao(feature_valida()), ensure_ascii=False),
                 encoding="utf-8",

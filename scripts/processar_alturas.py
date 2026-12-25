@@ -1,10 +1,10 @@
 """Contornos (Open Buildings + OSM) x raster de altura -> GeoJSON com altura.
 
 Uso:
-  python processar_alturas.py --tif altura.tif --out predios_altura.geojson \\
+  python scripts/processar_alturas.py --tif altura.tif --out dados/fontes/predios_altura.geojson \\
       --osm osm.geojson --ruas ruas.geojson \\
       --ob predios_capivari.geojson predios_rafard.geojson \\
-      [--complemento complemento_microsoft.geojson] [--correcoes correcoes_altura.csv] \\
+      [--complemento dados/fontes/complemento_microsoft.geojson] [--correcoes dados/fontes/correcoes_altura.csv] \\
       [--max-altura 40] [--min-restante 0.4]
 
 Requer: pip install numpy shapely pyproj tifffile imagecodecs

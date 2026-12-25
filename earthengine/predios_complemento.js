@@ -25,4 +25,4 @@ Export.table.toDrive({
   folder: 'maquete3d',
   fileFormat: 'GeoJSON'
 });
-// Depois: salve em dados/brutos/ e rode o processar_alturas.py com --complemento dados/brutos/complemento_microsoft.geojson
+// Depois: salve em dados/fontes/ e rode scripts/processar_alturas.py com --complemento dados/fontes/complemento_microsoft.geojson

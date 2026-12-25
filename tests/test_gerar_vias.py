@@ -248,7 +248,7 @@ class TestNormalizacaoVias(unittest.TestCase):
         self.assertEqual(nao_resolvidas[0]["item"], "99")
 
     def test_arquivo_apelidos_projeto_tem_exatamente_itens_esperados(self):
-        apelidos = ler_apelidos_csv(RAIZ / "dados" / "apelidos_vias.csv")
+        apelidos = ler_apelidos_csv(RAIZ / "dados" / "fontes" / "apelidos_vias.csv")
         self.assertEqual(
             set(apelidos.keys()),
             {"2", "20", "52", "53", "65", "78"},

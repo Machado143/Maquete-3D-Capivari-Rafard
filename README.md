@@ -8,9 +8,9 @@ As alturas são **estimativas**, não medições. Veja [Limitações](#limitaç�
 
 ## Estado atual
 
-O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018 e exibe as ocorrências observadas cadastradas em `inundacoes.geojson`, separadas entre áreas verificadas e relatos pendentes não confirmados.
+O mapa mostra os setores de risco alto de inundação do SGB/CPRM de 2018 e exibe as ocorrências observadas cadastradas em `dados/mapa/inundacoes.geojson`, separadas entre áreas verificadas e relatos pendentes não confirmados.
 
-O arquivo `inundacoes.geojson` começa vazio: ainda não há ocorrências observadas revisadas cadastradas. Com o arquivo vazio, o mapa mostra apenas o risco histórico do SGB e a seção de inundações observadas informa que não há ocorrências cadastradas.
+O arquivo `dados/mapa/inundacoes.geojson` começa vazio: ainda não há ocorrências observadas revisadas cadastradas. Com o arquivo vazio, o mapa mostra apenas o risco histórico do SGB e a seção de inundações observadas informa que não há ocorrências cadastradas.
 
 ## Próximos passos
 
@@ -52,11 +52,11 @@ Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lu
 
 ## Áreas de risco
 
-O grupo "Áreas de risco" reúne os setores de risco alto de inundação do SGB/CPRM de 2018. A lista usa o campo `local` de `risco_sgb.geojson`; clicar em um item leva até o setor e abre o popup. O botão **Ver todas** enquadra os 10 setores, e a caixa **Risco de inundação (SGB 2018)** liga ou desliga a camada. No celular, escolher um setor na lista recolhe o painel.
+O grupo "Áreas de risco" reúne os setores de risco alto de inundação do SGB/CPRM de 2018. A lista usa o campo `local` de `dados/mapa/risco_sgb.geojson`; clicar em um item leva até o setor e abre o popup. O botão **Ver todas** enquadra os 10 setores, e a caixa **Risco de inundação (SGB 2018)** liga ou desliga a camada. No celular, escolher um setor na lista recolhe o painel.
 
-## Inundações observadas (`inundacoes.geojson`)
+## Inundações observadas (`dados/mapa/inundacoes.geojson`)
 
-`inundacoes.geojson` armazena as áreas efetivamente atingidas por enchentes em Capivari e Rafard, organizadas como ocorrências datadas. O arquivo começa com uma `FeatureCollection` vazia (`features: []`) e é carregado pelo mapa.
+`dados/mapa/inundacoes.geojson` armazena as áreas efetivamente atingidas por enchentes em Capivari e Rafard, organizadas como ocorrências datadas. O arquivo começa com uma `FeatureCollection` vazia (`features: []`) e é carregado pelo mapa.
 
 Não invente ocorrências, coordenadas ou áreas inundadas. As ocorrências devem vir de fontes identificáveis e ser registradas sem dados pessoais.
 
@@ -75,8 +75,8 @@ Se o arquivo estiver vazio, a seção mostra `Nenhuma ocorrência de inundação
 
 ### Risco histórico x inundação observada
 
-- `risco_sgb.geojson` contém os setores de risco alto de inundação do SGB/CPRM de **2018**. É risco histórico, não a mancha de um evento específico. Não copie setores de `risco_sgb.geojson` para `inundacoes.geojson` como se fossem áreas observadas.
-- `inundacoes.geojson` deve conter apenas áreas atingidas observadas em um evento, com data, fonte e status. Uma ocorrência `pendente` é um relato ainda não verificado e **não deve aparecer nem ser tratada como área confirmada**. Somente ocorrências com status `verificado`, após revisão, podem ser consideradas confirmadas.
+- `dados/mapa/risco_sgb.geojson` contém os setores de risco alto de inundação do SGB/CPRM de **2018**. É risco histórico, não a mancha de um evento específico. Não copie setores de `dados/mapa/risco_sgb.geojson` para `dados/mapa/inundacoes.geojson` como se fossem áreas observadas.
+- `dados/mapa/inundacoes.geojson` deve conter apenas áreas atingidas observadas em um evento, com data, fonte e status. Uma ocorrência `pendente` é um relato ainda não verificado e **não deve aparecer nem ser tratada como área confirmada**. Somente ocorrências com status `verificado`, após revisão, podem ser consideradas confirmadas.
 
 ### Propriedades
 
@@ -104,7 +104,7 @@ python scripts/validar_inundacoes.py
 python scripts/validar_inundacoes.py caminho/para/arquivo.geojson
 ```
 
-Sem argumento, o validador usa `inundacoes.geojson` na raiz. O programa só usa a biblioteca padrão do Python. Ele sai com código `0` quando o arquivo é válido e com código `1` quando encontra erros, mostrando a ocorrência e o problema encontrado.
+Sem argumento, o validador usa `dados/mapa/inundacoes.geojson`. O programa só usa a biblioteca padrão do Python. Ele sai com código `0` quando o arquivo é válido e com código `1` quando encontra erros, mostrando a ocorrência e o problema encontrado.
 
 Testes automatizados:
 
@@ -115,10 +115,10 @@ python -m unittest discover -s tests -v
 ### Como cadastrar uma ocorrência
 
 1. Obtenha a geometria da área atingida com uma fonte identificável (órgão oficial, vistoria, registro comunitário ou imagem), sem dados pessoais.
-2. Adicione uma `Feature` à lista `features` de `inundacoes.geojson`, com geometria `Polygon` ou `MultiPolygon` e anéis fechados. Não há exemplo com coordenadas reais neste repositório porque ainda não há ocorrência cadastrada.
+2. Adicione uma `Feature` à lista `features` de `dados/mapa/inundacoes.geojson`, com geometria `Polygon` ou `MultiPolygon` e anéis fechados. Não há exemplo com coordenadas reais neste repositório porque ainda não há ocorrência cadastrada.
 3. Preencha todas as propriedades obrigatórias da tabela. Use `"status": "pendente"` enquanto a informação não tiver sido revisada. Preencha `descricao` e `precisao_m` apenas se existirem.
 4. Rode o validador e corrija os erros apontados.
-5. Só depois de revisar e obter autorização, uma ocorrência `pendente` pode passar para `verificado`. O mapa lê `inundacoes.geojson` ao carregar: ocorrências `pendente` aparecem como relatos não confirmados e somente `verificado` aparece como área verificada.
+5. Só depois de revisar e obter autorização, uma ocorrência `pendente` pode passar para `verificado`. O mapa lê `dados/mapa/inundacoes.geojson` ao carregar: ocorrências `pendente` aparecem como relatos não confirmados e somente `verificado` aparece como área verificada.
 
 O validador confere a estrutura, os tipos, as datas, os limites e a duplicidade. Ele não comprova que a área foi realmente inundada, não detecta todos os problemas de topologia (como autointerseção) e não substitui revisão humana nem autorização.
 
@@ -128,11 +128,11 @@ O validador confere a estrutura, os tipos, as datas, os limites e a duplicidade.
 - Clique em um resultado, ou aperte Enter para ir ao primeiro.
 - Esc limpa o campo.
 - A busca ignora maiúsculas e acentos.
-- A busca usa `lugares.json` e os prédios com nome de `predios_nomes.geojson`; os itens de `lugares.json` aparecem primeiro.
+- A busca usa `dados/mapa/lugares.json` e os prédios com nome de `dados/mapa/predios_nomes.geojson`; os itens de `dados/mapa/lugares.json` aparecem primeiro.
 
 ## Editor de prédios faltantes
 
-O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `http://localhost:8000/?editar=1`. Sem esse parâmetro, o grupo não é exibido. O carregamento de `predios_manuais.geojson` continua igual.
+O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `http://localhost:8000/?editar=1`. Sem esse parâmetro, o grupo não é exibido. O carregamento de `dados/mapa/predios_manuais.geojson` continua igual.
 
 1. Clique em **Editar**. Os cliques no mapa passam a marcar cantos do prédio.
 2. Marque pelo menos 3 cantos. Use **Desfazer ponto** para remover o último.
@@ -140,11 +140,11 @@ O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `
    - **Altura:** metros (`6`) ou andares (`2a` = 2 andares, 3 m cada). Valores entre 0 e 200 m.
    - **Nome:** opcional.
 4. **Salvar prédio** adiciona o prédio à lista. **Voltar** (ou Esc, com o foco no formulário) fecha o formulário e mantém os cantos marcados.
-5. **Baixar GeoJSON** gera `predios_manuais.geojson`. Coloque o arquivo na raiz do projeto e faça commit. O site carrega o arquivo ao abrir a página.
+5. **Baixar GeoJSON** gera `predios_manuais.geojson`. Coloque o arquivo em `dados/mapa/` e faça commit. O site carrega o arquivo ao abrir a página.
 
 O arquivo baixado inclui os prédios que já estavam nele. Se houver prédios novos ainda não baixados, o navegador pede confirmação antes de fechar a página.
 
-## Lugares (`lugares.json`)
+## Lugares (`dados/mapa/lugares.json`)
 
 Lista curada, editável à mão. Cada item tem:
 
@@ -181,7 +181,7 @@ Os arquivos brutos ficam em `dados/brutos/`, que é ignorada pelo Git.
 
 1. Rode `earthengine/altura.js` e `earthengine/predios.js` no [Earth Engine](https://code.earthengine.google.com) (conta não comercial). Baixe o raster e os GeoJSON do Drive.
 2. Coloque `predios_capivari.geojson` e `predios_rafard.geojson` em `dados/brutos/`. Para os contornos de confiança 0,5 a 0,7, veja o comentário em `predios.js`.
-3. Para o complemento Microsoft, rode `earthengine/predios_complemento.js`. Ele compara os contornos do Google (azul) com os da Microsoft (vermelho) e exporta os da Microsoft. Salve o resultado em `dados/complemento_microsoft.geojson`.
+3. Para o complemento Microsoft, rode `earthengine/predios_complemento.js`. Ele compara os contornos do Google (azul) com os da Microsoft (vermelho) e exporta os da Microsoft. Salve o resultado em `dados/fontes/complemento_microsoft.geojson`.
 
 ### 2. OpenStreetMap (Overpass Turbo)
 
@@ -213,22 +213,22 @@ Salve como `dados/brutos/export.geojson` (prédios) e `dados/brutos/ruas.geojson
 out body geom;
 ```
 
-Salve como `areas_verdes.geojson` e gere o PMTiles (passo 4).
+Salve como `dados/mapa/areas_verdes.geojson` e gere o PMTiles (passo 4).
 
 ### 3. Processar as alturas
 
 ```
 pip install numpy shapely pyproj tifffile imagecodecs
-python processar_alturas.py --tif dados/altura_capivari_rafard.tif \
-  --out predios_altura.geojson --osm dados/brutos/export.geojson \
+python scripts/processar_alturas.py --tif dados/fontes/altura_capivari_rafard.tif \
+  --out dados/fontes/predios_altura.geojson --osm dados/brutos/export.geojson \
   --ruas dados/brutos/ruas.geojson \
   --ob dados/brutos/predios_capivari.geojson dados/brutos/predios_rafard.geojson \
-  --complemento dados/complemento_microsoft.geojson
+  --complemento dados/fontes/complemento_microsoft.geojson
 ```
 
 - `--ob`: contornos do Google. Duplicatas entre os arquivos (prédios que cruzam a linha -47,50) são removidas.
 - `--complemento`: contornos da Microsoft. Só entra o que não sobrepõe mais de 30% da área de um prédio já aceito.
-- `--correcoes correcoes_altura.csv`: opcional; aplica alturas corrigidas à mão.
+- `--correcoes dados/fontes/correcoes_altura.csv`: opcional; aplica alturas corrigidas à mão.
 - `--max-altura` (padrão 40) e `--min-restante` (padrão 0,4).
 
 Para acrescentar contornos do Overture Maps (`pip install overturemaps`), baixe com `overturemaps download --bbox=-47.6828,-23.1480,-47.3622,-22.8254 -f geojson --type=building -o dados/brutos/overture_predios.geojson` e passe o arquivo com `--complemento`, junto com o da Microsoft.
@@ -236,38 +236,38 @@ Para acrescentar contornos do Overture Maps (`pip install overturemaps`), baixe 
 ### 4. Gerar os arquivos que o site usa
 
 ```
-python gerar_nomes.py
-tippecanoe -o predios.pmtiles -l predios -Z13 -z16 -y altura -y fonte -y nome -y tipo --drop-densest-as-needed --force predios_altura.geojson
-tippecanoe -o areas_verdes.pmtiles -l areas_verdes -Z10 -z15 -y natural -y leisure -y landuse -y name --simplification=10 --drop-densest-as-needed --force areas_verdes.geojson
-tippecanoe -o rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplification=5 --force rios_area.geojson
+python scripts/gerar_nomes.py
+tippecanoe -o dados/mapa/predios.pmtiles -l predios -Z13 -z16 -y altura -y fonte -y nome -y tipo --drop-densest-as-needed --force dados/fontes/predios_altura.geojson
+tippecanoe -o dados/mapa/areas_verdes.pmtiles -l areas_verdes -Z10 -z15 -y natural -y leisure -y landuse -y name --simplification=10 --drop-densest-as-needed --force dados/mapa/areas_verdes.geojson
+tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplification=5 --force dados/mapa/rios_area.geojson
 ```
 
-- `gerar_nomes.py` lê `predios_altura.geojson` e escreve `predios_nomes.geojson` (só prédios com nome).
+- `scripts/gerar_nomes.py` lê `dados/fontes/predios_altura.geojson` e escreve `dados/mapa/predios_nomes.geojson` (só prédios com nome).
 - `tippecanoe` roda no Linux ou no WSL (Windows).
-- Sem `predios.pmtiles`, o site não mostra os prédios.
+- Sem `dados/mapa/predios.pmtiles`, o site não mostra os prédios.
 
 ## Arquivos
 
 | Arquivo | Uso no site | Origem |
 |---|---|---|
-| `predios.pmtiles` | Prédios com altura (obrigatório) | `tippecanoe` de `predios_altura.geojson` |
-| `predios_nomes.geojson` | Rótulos dos prédios com nome | `gerar_nomes.py` |
-| `predios_manuais.geojson` | Prédios feitos no editor | Botão "Baixar GeoJSON" |
-| `areas_verdes.pmtiles` | Áreas verdes | `tippecanoe` de `areas_verdes.geojson` |
-| `areas_verdes.geojson` | Fallback se não houver PMTiles | Overpass |
-| `rios_area.pmtiles` | Rios largos (polígonos) | `tippecanoe` de `rios_area.geojson` |
-| `rios_area.geojson` | Fallback se não houver PMTiles | Origem não documentada no repositório |
-| `rios.geojson` | Linhas de rios | Origem não documentada no repositório |
-| `agua_osm.geojson` | Água do OpenStreetMap | Overpass |
-| `lugares.json` | Lugares curados (busca e mapa) | Edição manual |
-| `risco_sgb.geojson` | Setores de risco de inundação (SGB/CPRM, 2018) | SGB/CPRM, setorização de risco |
-| `inundacoes.geojson` | Ocorrências observadas: áreas verificadas e relatos pendentes (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
-| `scripts/validar_inundacoes.py` | Valida `inundacoes.geojson` | Este repositório |
+| `dados/mapa/predios.pmtiles` | Prédios com altura (obrigatório) | `tippecanoe` de `dados/fontes/predios_altura.geojson` |
+| `dados/mapa/predios_nomes.geojson` | Rótulos dos prédios com nome | `scripts/gerar_nomes.py` |
+| `dados/mapa/predios_manuais.geojson` | Prédios feitos no editor | Botão "Baixar GeoJSON" |
+| `dados/mapa/areas_verdes.pmtiles` | Áreas verdes | `tippecanoe` de `dados/mapa/areas_verdes.geojson` |
+| `dados/mapa/areas_verdes.geojson` | Fallback se não houver PMTiles | Overpass |
+| `dados/mapa/rios_area.pmtiles` | Rios largos (polígonos) | `tippecanoe` de `dados/mapa/rios_area.geojson` |
+| `dados/mapa/rios_area.geojson` | Fallback se não houver PMTiles | Origem não documentada no repositório |
+| `dados/mapa/rios.geojson` | Linhas de rios | Origem não documentada no repositório |
+| `dados/mapa/agua_osm.geojson` | Água do OpenStreetMap | Overpass |
+| `dados/mapa/lugares.json` | Lugares curados (busca e mapa) | Edição manual |
+| `dados/mapa/risco_sgb.geojson` | Setores de risco de inundação (SGB/CPRM, 2018) | SGB/CPRM, setorização de risco |
+| `dados/mapa/inundacoes.geojson` | Ocorrências observadas: áreas verificadas e relatos pendentes (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
+| `scripts/validar_inundacoes.py` | Valida `dados/mapa/inundacoes.geojson` | Este repositório |
 | `tests/test_validar_inundacoes.py` | Testes do validador | Este repositório |
-| `altura_capivari_rafard.tif` | Não usado pelo site; entrada de `processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
-| `processar_alturas.py` | Gera `predios_altura.geojson` | Este repositório |
-| `diagnostico.py` | Resumo de `export.geojson` | Este repositório |
-| `correcoes_altura.csv` | Correções de altura à mão | Edição manual |
+| `dados/fontes/altura_capivari_rafard.tif` | Não usado pelo site; entrada de `scripts/processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
+| `scripts/processar_alturas.py` | Gera `dados/fontes/predios_altura.geojson` | Este repositório |
+| `scripts/diagnostico.py` | Resumo de `export.geojson` | Este repositório |
+| `dados/fontes/correcoes_altura.csv` | Correções de altura à mão | Edição manual |
 
 Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 
@@ -281,7 +281,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - O relevo tem exagero vertical de 1,5×, para visualização. Não é escala vertical real.
 - O relevo depende de tiles externos e pode falhar.
 - Os setores de risco de inundação são dados de 2018 do SGB/CPRM e não representam a enchente de dezembro de 2026. O mapa é informativo e não é sistema de alerta; em emergência, ligue 199.
-- `inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados. Ainda não há ocorrências observadas revisadas cadastradas. O mapa só exibe o que estiver no arquivo; relatos `pendente` não são áreas confirmadas e o mapa continua informativo, não sendo sistema de alerta.
+- `dados/mapa/inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados. Ainda não há ocorrências observadas revisadas cadastradas. O mapa só exibe o que estiver no arquivo; relatos `pendente` não são áreas confirmadas e o mapa continua informativo, não sendo sistema de alerta.
 
 ## Atribuição
 
