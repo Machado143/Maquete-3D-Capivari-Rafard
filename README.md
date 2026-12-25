@@ -2,7 +2,7 @@
 
 Projeto integrador com a sociedade do IFSP Capivari para representar e mostrar as áreas de Capivari afetadas por enchentes. O público principal são moradores, muitos acessando pelo celular.
 
-A maquete 3D de Capivari e Rafard (SP) usa MapLibre GL JS 4.7.1 e mostra os prédios extrudados pela altura estimada, com relevo opcional, rios, áreas verdes e dois temas (claro e escuro).
+A maquete 3D de Capivari e Rafard (SP) usa MapLibre GL JS 4.7.1 e mostra os prédios extrudados pela altura estimada (a partir do zoom 14,5), com relevo opcional, rios, áreas verdes e dois temas (claro e escuro).
 
 As alturas são **estimativas**, não medições. Veja [Limitações](#limitações).
 
@@ -41,7 +41,7 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 | Ruas citadas (08/12/2026) | Caixa de seleção, contador, aviso e lista | Liga/desliga linhas tracejadas de ruas citadas (relato não confirmado; trecho não informado) |
 | Câmera | Girar, Vista de cima, Vista inclinada, Área toda | Muda o ângulo e o enquadramento |
 | Camadas | Tema | Alterna claro e escuro |
-| Camadas | Relevo | Liga o relevo (desligado por padrão) |
+| Camadas | Relevo | Liga e desliga o relevo (desligado por padrão) |
 | Camadas | Prédios estimados | Liga e desliga os prédios |
 | Mostrar no mapa | Rios e água, Limites municipais, Lugares, Nomes do mapa base, Áreas verdes, Sombreado do relevo | Mostra ou oculta cada camada |
 | Lugares | Buscar por nome | Localiza um lugar cadastrado (ver abaixo) |
@@ -288,7 +288,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - Os dados da Microsoft no Earth Engine são de 2022. Loteamentos mais recentes não aparecem nessa fonte.
 - A largura das ruas no recorte é uma premissa, não medida.
 - A altura máxima de 40 m é um limite arbitrário.
-- O relevo tem exagero vertical de 1,5×, para visualização. Não é escala vertical real.
+- O relevo e o sombreado começam desligados por padrão para priorizar fluidez (configuração do mapa com `pixelRatio: 1`, `fadeDuration: 0`, `maxPitch: 85` e prédios 3D a partir de `minzoom: 14.5`). Os tiles de terreno usam `maxzoom: 13`.
 - O relevo depende de tiles externos e pode falhar.
 - Os setores de risco de inundação são dados de 2018 do SGB/CPRM e não representam a enchente de dezembro de 2026. O mapa é informativo e não é sistema de alerta; em emergência, ligue 199.
 - `dados/mapa/inundacoes.geojson` começa vazio e o validador verifica apenas a estrutura dos dados. Ainda não há ocorrências observadas revisadas cadastradas. O mapa só exibe o que estiver no arquivo; relatos `pendente` não são áreas confirmadas e o mapa continua informativo, não sendo sistema de alerta.

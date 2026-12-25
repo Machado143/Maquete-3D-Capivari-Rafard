@@ -56,8 +56,10 @@
     zoom: 15.5,
     pitch: 60,
     bearing: -20,
-    maxPitch: 80,
+    maxPitch: 85,
     minZoom: 11,
+    pixelRatio: 1,
+    fadeDuration: 0,
     attributionControl: false,
     hash: true
   });
@@ -568,14 +570,15 @@
       });
 
     // Relevo (Terrarium, AWS Terrain Tiles) + sombreado + luz
-    const EXAGERO = 1.5; // Capivari é pouco acidentada; 1 = escala real
+    const EXAGERO = 1; // escala real
     map.addSource('dem', {
-      type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 15,
+      type: 'raster-dem', encoding: 'terrarium', tileSize: 256, maxzoom: 13,
       tiles: ['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],
       attribution: 'Terrain Tiles (AWS), base SRTM'
     });
     const rot = map.getStyle().layers.find(l => l.type === 'symbol');
     map.addLayer({ id: 'sombreado', type: 'hillshade', source: 'dem',
+      layout: { visibility: 'none' },
       paint: { 'hillshade-exaggeration': 0.4 } }, rot ? rot.id : undefined);
     let relevo = false;
     const btnRelevo = document.getElementById('btn-relevo');
@@ -885,6 +888,7 @@
       const rotuloBase = map.getStyle().layers.find(l => l.type === 'symbol');
       map.addLayer({
         id: 'predios-altura', type: 'fill-extrusion', source: 'predios-altura', 'source-layer': 'predios',
+        minzoom: 14.5,
         layout: { visibility: 'none' },
         paint: {
           'fill-extrusion-height': ['get', 'altura'],
@@ -951,6 +955,7 @@
     // Realce: prédios com uso identificado, 1 m mais altos que o volume, para se destacarem da massa
     map.addLayer({
       id: 'predios-realce', type: 'fill-extrusion', source: 'predios-altura', 'source-layer': 'predios',
+      minzoom: 14.5,
       filter: ['any', ...CATEGORIAS_PREDIO.map(condicaoCategoria)],
       layout: { visibility: camadaPropria ? 'visible' : 'none' },
       paint: {
