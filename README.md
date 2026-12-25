@@ -250,6 +250,9 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 
 | Arquivo | Uso no site | Origem |
 |---|---|---|
+| `index.html` | Estrutura da página e carregamento de estilos, scripts e bibliotecas | Este repositório |
+| `css/estilo.css` | Estilos da interface | Extraído do `index.html` |
+| `js/app.js` | Lógica do mapa, camadas, busca, popups e editor | Extraído do `index.html` |
 | `dados/mapa/predios.pmtiles` | Prédios com altura (obrigatório) | `tippecanoe` de `dados/fontes/predios_altura.geojson` |
 | `dados/mapa/predios_nomes.geojson` | Rótulos dos prédios com nome | `scripts/gerar_nomes.py` |
 | `dados/mapa/predios_manuais.geojson` | Prédios feitos no editor | Botão "Baixar GeoJSON" |
