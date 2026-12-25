@@ -133,7 +133,7 @@ O validador confere a estrutura, os tipos, as datas, os limites e a duplicidade.
 
 ## Editor de prédios faltantes
 
-O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `http://localhost:8000/?editar=1`. Sem esse parâmetro, o grupo não é exibido. O carregamento de `dados/mapa/predios_manuais.geojson` continua igual.
+O grupo **Prédios faltantes** só aparece com `?editar=1` na URL, por exemplo `http://localhost:8000/?editar=1`. Sem esse parâmetro, o grupo não é exibido. O arquivo `dados/mapa/predios_manuais.geojson`, quando existir, é carregado em qualquer visita, com ou sem `?editar=1`.
 
 1. Clique em **Editar**. Os cliques no mapa passam a marcar cantos do prédio.
 2. Marque pelo menos 3 cantos. Use **Desfazer ponto** para remover o último.
@@ -246,6 +246,15 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 - `scripts/gerar_nomes.py` lê `dados/fontes/predios_altura.geojson` e escreve `dados/mapa/predios_nomes.geojson` (só prédios com nome).
 - `tippecanoe` roda no Linux ou no WSL (Windows).
 - Sem `dados/mapa/predios.pmtiles`, o site não mostra os prédios.
+- O site lê `dados/mapa/areas_verdes.pmtiles` e `dados/mapa/rios_area.pmtiles`. Os GeoJSON correspondentes servem para gerar esses arquivos.
+
+### 5. Limites municipais (IBGE)
+
+```
+python scripts/baixar_limites.py
+```
+
+O script usa só a biblioteca padrão. Ele baixa a malha de Capivari (3510401) e Rafard (3542107) na API de malhas do IBGE e grava `dados/mapa/limites.geojson`. A qualidade máxima é a primeira tentativa; se ela falhar, o script usa a intermediária. O site lê esse arquivo ao abrir a página e mantém a atribuição ao IBGE.
 
 ## Arquivos
 
@@ -258,11 +267,12 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 | `dados/mapa/vias_ocorrencias.geojson` | Geometrias das ruas citadas em 08/12/2026 (OpenStreetMap, ODbL) | `scripts/gerar_vias.py` |
 | `dados/mapa/predios.pmtiles` | Prédios com altura (obrigatório) | `tippecanoe` de `dados/fontes/predios_altura.geojson` |
 | `dados/mapa/predios_nomes.geojson` | Rótulos dos prédios com nome | `scripts/gerar_nomes.py` |
-| `dados/mapa/predios_manuais.geojson` | Prédios feitos no editor | Botão "Baixar GeoJSON" |
+| `dados/mapa/predios_manuais.geojson` | Prédios feitos no editor; carregado em qualquer visita quando o arquivo existe | Botão "Baixar GeoJSON" |
+| `dados/mapa/limites.geojson` | Limites municipais de Capivari e Rafard | `scripts/baixar_limites.py` (malhas do IBGE) |
 | `dados/mapa/areas_verdes.pmtiles` | Áreas verdes | `tippecanoe` de `dados/mapa/areas_verdes.geojson` |
-| `dados/mapa/areas_verdes.geojson` | Fallback se não houver PMTiles | Overpass |
+| `dados/mapa/areas_verdes.geojson` | Entrada do `tippecanoe` para `areas_verdes.pmtiles` | Overpass |
 | `dados/mapa/rios_area.pmtiles` | Rios largos (polígonos) | `tippecanoe` de `dados/mapa/rios_area.geojson` |
-| `dados/mapa/rios_area.geojson` | Fallback se não houver PMTiles | Origem não documentada no repositório |
+| `dados/mapa/rios_area.geojson` | Entrada do `tippecanoe` para `rios_area.pmtiles` | Origem não documentada no repositório |
 | `dados/mapa/rios.geojson` | Linhas de rios | Origem não documentada no repositório |
 | `dados/mapa/agua_osm.geojson` | Água do OpenStreetMap | Overpass |
 | `dados/mapa/lugares.json` | Lugares curados (busca e mapa) | Edição manual |
@@ -270,6 +280,8 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 | `dados/mapa/inundacoes.geojson` | Ocorrências observadas: áreas verificadas e relatos pendentes (inicialmente vazio) | Cadastro validado por `scripts/validar_inundacoes.py` |
 | `scripts/validar_inundacoes.py` | Valida `dados/mapa/inundacoes.geojson` | Este repositório |
 | `tests/test_validar_inundacoes.py` | Testes do validador | Este repositório |
+| `scripts/baixar_limites.py` | Baixa as malhas do IBGE e grava `dados/mapa/limites.geojson` | Este repositório |
+| `tests/test_baixar_limites.py` | Testes da leitura da malha, sem rede | Este repositório |
 | `dados/fontes/altura_capivari_rafard.tif` | Não usado pelo site; entrada de `scripts/processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
 | `scripts/processar_alturas.py` | Gera `dados/fontes/predios_altura.geojson` | Este repositório |
 | `scripts/diagnostico.py` | Resumo de `export.geojson` | Este repositório |
@@ -279,7 +291,7 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 | `dados/fontes/vias_nao_resolvidas.csv` | Itens da lista de 08/12/2026 não resolvidos | `scripts/gerar_vias.py` |
 | `tests/test_gerar_vias.py` | Testes de normalização, apelidos e agrupamento de vias | Este repositório |
 
-Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
+Os limites municipais vêm de `dados/mapa/limites.geojson`, gerado por `scripts/baixar_limites.py` a partir da API de malhas do IBGE. A atribuição no mapa continua sendo do IBGE.
 
 ## Limitações
 

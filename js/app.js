@@ -25,20 +25,6 @@
     { nome: 'Capivari', codigo: '3510401' },
     { nome: 'Rafard',   codigo: '3542107' }
   ];
-  const urlLimite = (codigo, qualidade) =>
-    'https://servicodados.ibge.gov.br/api/v3/malhas/municipios/' + codigo +
-    '?formato=application/vnd.geo+json&qualidade=' + qualidade;
-  // Tenta a malha de máxima resolução; se falhar, usa a intermediária
-  async function buscarLimite(codigo) {
-    for (const q of ['maxima', 'intermediaria']) {
-      try {
-        const resp = await fetch(urlLimite(codigo, q));
-        if (resp.ok) return await resp.json();
-        console.warn('Limite ' + codigo + ' (' + q + '): HTTP ' + resp.status);
-      } catch (err) { console.warn('Limite ' + codigo + ' (' + q + '):', err); }
-    }
-    throw new Error('Limite indisponível: ' + codigo);
-  }
 
   // Retângulo de segurança caso os limites do IBGE não carreguem (aproximado)
   const MARGEM_FALLBACK = 0.14; // graus (~15 km)
@@ -170,6 +156,26 @@
     const feat = geojson.type === 'FeatureCollection' ? geojson.features[0] : geojson;
     const geom = feat.geometry || feat;
     return anelExterno(geom);
+  }
+
+  // dados/mapa/limites.geojson: uma feature por município (codigo 3510401 e 3542107)
+  function municipiosDoLimite(geojson) {
+    const features = geojson && geojson.type === 'FeatureCollection' ? geojson.features : [geojson];
+    const carregados = [];
+    (features || []).forEach(feat => {
+      if (!feat) return;
+      const props = feat.properties || {};
+      const codigo = String(props.codigo || props.codarea || '');
+      const conhecido = MUNICIPIOS.find(m => m.codigo === codigo);
+      const aneis = aneisDoGeojson(feat).filter(anel => Array.isArray(anel) && anel.length);
+      if (!aneis.length) return;
+      carregados.push({
+        nome: conhecido ? conhecido.nome : (props.nome || codigo || 'município'),
+        codigo: codigo,
+        aneis: aneis
+      });
+    });
+    return carregados;
   }
 
   function calcularBounds(aneis) {
@@ -533,10 +539,23 @@
   }
   map.on('load', async () => {
     const status = document.getElementById('status');
+    // Os arquivos locais começam juntos; as camadas entram na mesma ordem de antes.
+    const pedidos = {
+      lugares: fetch('dados/mapa/lugares.json'),
+      limites: fetch('dados/mapa/limites.geojson'),
+      rios: fetch('dados/mapa/rios.geojson'),
+      agua: fetch('dados/mapa/agua_osm.geojson'),
+      risco: fetch('dados/mapa/risco_sgb.geojson'),
+      nomes: fetch('dados/mapa/predios_nomes.geojson'),
+      manuais: fetch('dados/mapa/predios_manuais.geojson'),
+      inundacoes: fetch('dados/mapa/inundacoes.geojson')
+    };
+    // Uma requisição pode falhar antes de chegar ao seu bloco de tratamento.
+    Object.values(pedidos).forEach(pedido => pedido.catch(() => {}));
 
     // Lugares: lista editável em dados/mapa/lugares.json
     try {
-      const rl = await fetch('dados/mapa/lugares.json');
+      const rl = await pedidos.lugares;
       if (!rl.ok) throw new Error('HTTP ' + rl.status);
       const lugares = await rl.json();
       lugaresCurados = lugares;
@@ -588,15 +607,18 @@
       btnRelevo.textContent = 'Relevo: ' + (relevo ? 'ligado' : 'desligado');
     });
 
-    const resultados = await Promise.allSettled(
-      MUNICIPIOS.map(async (m) => {
-        return { nome: m.nome, aneis: aneisDoGeojson(await buscarLimite(m.codigo)) };
-      })
-    );
-
-    const ok = resultados.filter(r => r.status === 'fulfilled').map(r => r.value);
-    resultados.filter(r => r.status === 'rejected')
-      .forEach(r => console.error('Falha ao carregar limite:', r.reason));
+    let ok = [];
+    try {
+      const respLimites = await pedidos.limites;
+      if (!respLimites.ok) throw new Error('HTTP ' + respLimites.status);
+      const porCodigo = new Map(municipiosDoLimite(await respLimites.json()).map(m => [m.codigo, m]));
+      ok = MUNICIPIOS.map(m => porCodigo.get(m.codigo)).filter(Boolean);
+      MUNICIPIOS.filter(m => !porCodigo.has(m.codigo)).forEach(m => {
+        console.error('Falha ao carregar limite:', m.nome + ' (' + m.codigo + ') ausente em dados/mapa/limites.geojson');
+      });
+    } catch (err) {
+      console.error('Falha ao carregar limite:', err);
+    }
 
     if (ok.length) {
       aplicarLimites(ok.flatMap(m => m.aneis));
@@ -635,7 +657,7 @@
       return c;
     }
     try {
-      const rr = await fetch('dados/mapa/rios.geojson');
+      const rr = await pedidos.rios;
       if (rr.ok) {
         const dados = await rr.json();
         dados.features.forEach(f => {
@@ -655,34 +677,21 @@
     } catch (err) {
       console.error('Falha ao carregar dados/mapa/rios.geojson:', err);
     }
-    // Rios largos (polígonos). Prefere dados/mapa/rios_area.pmtiles (leve); se não existir, usa dados/mapa/rios_area.geojson.
+    // Rios largos (polígonos) em dados/mapa/rios_area.pmtiles
     try {
-      const temPmtilesRios = (await fetch('dados/mapa/rios_area.pmtiles', { method: 'HEAD' })).ok;
-      let fonteRios = null;
-      if (temPmtilesRios) {
-        map.addSource('rios-area', { type: 'vector', url: 'pmtiles://dados/mapa/rios_area.pmtiles' });
-        fonteRios = { 'source-layer': 'rios_area' };
-      } else {
-        const ra = await fetch('dados/mapa/rios_area.geojson');
-        if (ra.ok) {
-          map.addSource('rios-area', { type: 'geojson', data: await ra.json() });
-          fonteRios = {};
-        }
-      }
-      if (fonteRios) {
-        const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
-        map.addLayer({
-          id: 'rios-area', type: 'fill', source: 'rios-area', ...fonteRios, minzoom: 9,
-          paint: { 'fill-color': '#6fa3c9', 'fill-opacity': 0.95 }
-        }, rioBase ? rioBase.id : undefined);
-      }
+      map.addSource('rios-area', { type: 'vector', url: 'pmtiles://dados/mapa/rios_area.pmtiles' });
+      const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
+      map.addLayer({
+        id: 'rios-area', type: 'fill', source: 'rios-area', 'source-layer': 'rios_area', minzoom: 9,
+        paint: { 'fill-color': '#6fa3c9', 'fill-opacity': 0.95 }
+      }, rioBase ? rioBase.id : undefined);
     } catch (err) {
       console.error('Falha ao carregar rios_area:', err);
     }
 
     // Lagos, açudes e represas (OSM, natural=water): contorno real da água
     try {
-      const ro = await fetch('dados/mapa/agua_osm.geojson');
+      const ro = await pedidos.agua;
       if (ro.ok) {
         map.addSource('agua-osm', { type: 'geojson', data: await ro.json() });
         const rioBase = map.getStyle().layers.find(l => l.type === 'symbol');
@@ -695,28 +704,16 @@
       console.error('Falha ao carregar dados/mapa/agua_osm.geojson:', err);
     }
 
-    // Áreas verdes (OSM: parques, bosques, campos). Prefere dados/mapa/areas_verdes.pmtiles (leve);
-    // se ele não existir, cai para dados/mapa/areas_verdes.geojson. Ambos são opcionais.
+    // Áreas verdes (OSM: parques, bosques, campos) em dados/mapa/areas_verdes.pmtiles
     try {
-      const temPmtiles = (await fetch('dados/mapa/areas_verdes.pmtiles', { method: 'HEAD' })).ok;
-      let fonteVerde = null;
-      if (temPmtiles) {
-        map.addSource('areas-verdes', { type: 'vector', url: 'pmtiles://dados/mapa/areas_verdes.pmtiles' });
-        fonteVerde = { 'source-layer': 'areas_verdes' };
-      } else {
-        const rv = await fetch('dados/mapa/areas_verdes.geojson');
-        if (rv.ok) {
-          map.addSource('areas-verdes', { type: 'geojson', data: await rv.json() });
-          fonteVerde = {};
-        }
-      }
-      if (fonteVerde) {
-        // Abaixo dos rios: insere antes da primeira camada de água já criada
-        const antesAgua = ['rios-corrego', 'rios-area', 'agua-osm'].find(id => map.getLayer(id));
-        const antesSimbolo = antesAgua || (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
-        map.addLayer({ id: 'areas-verdes', type: 'fill', source: 'areas-verdes', ...fonteVerde,
-          paint: { 'fill-color': '#cfdcc4', 'fill-opacity': 0.9 } }, antesSimbolo);
-      }
+      map.addSource('areas-verdes', { type: 'vector', url: 'pmtiles://dados/mapa/areas_verdes.pmtiles' });
+      // Abaixo dos rios: insere antes da primeira camada de água já criada
+      const antesAgua = ['rios-corrego', 'rios-area', 'agua-osm'].find(id => map.getLayer(id));
+      const antesSimbolo = antesAgua || (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+      map.addLayer({
+        id: 'areas-verdes', type: 'fill', source: 'areas-verdes', 'source-layer': 'areas_verdes',
+        paint: { 'fill-color': '#cfdcc4', 'fill-opacity': 0.9 }
+      }, antesSimbolo);
     } catch (err) {
       console.warn('Áreas verdes não carregadas:', err);
     }
@@ -839,7 +836,7 @@
       lista.hidden = features.length === 0;
     }
     try {
-      const rrisco = await fetch('dados/mapa/risco_sgb.geojson');
+      const rrisco = await pedidos.risco;
       if (rrisco.ok) {
         const dadosRisco = await rrisco.json();
         map.addSource('risco-sgb', { type: 'geojson', data: dadosRisco });
@@ -898,7 +895,7 @@
         }
       }, rotuloBase ? rotuloBase.id : undefined);
       try {
-        const rn = await fetch('dados/mapa/predios_nomes.geojson');
+        const rn = await pedidos.nomes;
         if (rn.ok) prediosNomes = await rn.json();
       } catch (err) {
         console.error('Falha ao carregar dados/mapa/predios_nomes.geojson:', err);
@@ -948,7 +945,7 @@
 
     // Prédios manuais (arquivo opcional) e camada de rascunho
     try {
-      const rm = await fetch('dados/mapa/predios_manuais.geojson');
+      const rm = await pedidos.manuais;
       if (rm.ok) manuais = (await rm.json()).features || [];
     } catch (err) { console.warn('dados/mapa/predios_manuais.geojson não carregado:', err); }
     const antesRot = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
@@ -1227,7 +1224,7 @@
     async function carregarInundacoes() {
       let resposta;
       try {
-        resposta = await fetch('dados/mapa/inundacoes.geojson');
+        resposta = await pedidos.inundacoes;
       } catch (err) {
         console.error('Falha ao carregar dados/mapa/inundacoes.geojson:', err);
         mostrarErroInundacoes('Não foi possível carregar dados/mapa/inundacoes.geojson.');
