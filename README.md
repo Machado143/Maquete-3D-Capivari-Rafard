@@ -14,7 +14,7 @@ Localmente, na pasta do projeto:
 python -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funciona, porque a página carrega os dados por `fetch`.
+Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funciona, porque a página carrega os dados por `fetch`. O link guarda a posição da câmera na URL: abrir um link compartilhado mostra o mapa no mesmo ponto, zoom e ângulo.
 
 ## Controles
 
