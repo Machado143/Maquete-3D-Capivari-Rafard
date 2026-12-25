@@ -890,7 +890,7 @@
         paint: {
           'fill-extrusion-height': ['get', 'altura'],
           'fill-extrusion-base': 0,
-          'fill-extrusion-opacity': 0.9,
+          'fill-extrusion-opacity': 1,
           'fill-extrusion-color': '#eeece6'
         }
       }, rotuloBase ? rotuloBase.id : undefined);
@@ -922,18 +922,28 @@
 
       // Dica ao passar o mouse: nome (quando existe) e altura
       const dica = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 8 });
+      let conteudoDica = null;
       map.on('mousemove', 'predios-altura', (e) => {
+        if (map.isMoving()) {
+          if (dica.isOpen()) dica.setLngLat(e.lngLat);
+          return;
+        }
         map.getCanvas().style.cursor = 'pointer';
         const p = e.features[0].properties;
-        const div = document.createElement('div');
-        if (p.nome && p.nome !== 'null') {
-          const b = document.createElement('strong');
-          b.textContent = p.nome;
-          div.appendChild(b);
-          div.appendChild(document.createElement('br'));
+        if (!conteudoDica || conteudoDica.nome !== p.nome || conteudoDica.altura !== p.altura) {
+          const div = document.createElement('div');
+          if (p.nome && p.nome !== 'null') {
+            const b = document.createElement('strong');
+            b.textContent = p.nome;
+            div.appendChild(b);
+            div.appendChild(document.createElement('br'));
+          }
+          div.appendChild(document.createTextNode('Altura: ' + p.altura + ' m'));
+          dica.setDOMContent(div);
+          conteudoDica = { nome: p.nome, altura: p.altura };
         }
-        div.appendChild(document.createTextNode('Altura: ' + p.altura + ' m'));
-        dica.setLngLat(e.lngLat).setDOMContent(div).addTo(map);
+        dica.setLngLat(e.lngLat);
+        if (!dica.isOpen()) dica.addTo(map);
       });
       map.on('mouseleave', 'predios-altura', () => {
         map.getCanvas().style.cursor = '';
