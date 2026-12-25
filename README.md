@@ -38,7 +38,7 @@ Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lu
 - Clique em um resultado, ou aperte Enter para ir ao primeiro.
 - Esc limpa o campo.
 - A busca ignora maiúsculas e acentos.
-- A busca usa apenas `lugares.json`. Prédios com nome em `predios_altura.geojson` não entram na busca; aparecem como rótulos no mapa.
+- A busca usa `lugares.json` e os prédios com nome de `predios_nomes.geojson`; os itens de `lugares.json` aparecem primeiro.
 
 ## Editor de prédios faltantes
 

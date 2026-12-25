@@ -578,6 +578,7 @@
   function montarLugares(curados, predios) {
     const feats = [];
     const fixos = [];
+    const busca = curados.slice();
     curados.filter(l => l.categoria !== 'cidade').forEach(l => {
       feats.push({ type: 'Feature',
         properties: { nome: l.rotulo || l.nome, categoria: l.categoria || 'outro', prioridade: 0 },
@@ -589,15 +590,20 @@
         const p = f.properties;
         if (!p.nome || p.nome === 'null') return;
         const c = centroDoPoligono(f.geometry);
+        const categoria = categoriaDoPredio(p.nome, p.tipo);
+        const nomeBusca = semAcento(p.nome);
+        if (!busca.some(x => semAcento(x.nome) === nomeBusca && distM([x.lon, x.lat], c) < 60)) {
+          busca.push({ nome: p.nome, lat: c[1], lon: c[0], categoria });
+        }
         // evita duplicar o lugar curado ou o mesmo nome em polígonos vizinhos
         if (fixos.some(x => distM(x.c, c) < 60 && (x.nome === null || x.nome === p.nome))) return;
         fixos.push({ c, nome: p.nome });
         feats.push({ type: 'Feature',
-          properties: { nome: p.nome, categoria: categoriaDoPredio(p.nome, p.tipo), prioridade: 1 },
+          properties: { nome: p.nome, categoria, prioridade: 1 },
           geometry: { type: 'Point', coordinates: c } });
       });
     }
-    if (!feats.length) return;
+    if (!feats.length) return busca;
 
     map.addSource('lugares', { type: 'geojson', data: { type: 'FeatureCollection', features: feats } });
     const primeiroSimbolo = map.getStyle().layers.find(l => l.type === 'symbol');
@@ -635,6 +641,7 @@
         document.getElementById('info').textContent = e.features[0].properties.nome;
       });
     });
+    return busca;
   }
 
   // --- Editor de prédios faltantes ---
@@ -794,7 +801,6 @@
       if (!rl.ok) throw new Error('HTTP ' + rl.status);
       const lugares = await rl.json();
       lugaresCurados = lugares;
-      iniciarBuscaLugares(lugares);
     } catch (err) {
       console.error('Falha ao carregar lugares.json:', err);
     }
@@ -1101,7 +1107,8 @@
       desenharRascunho();
     });
 
-    montarLugares(lugaresCurados, prediosNomes);
+    const buscaLugares = montarLugares(lugaresCurados, prediosNomes);
+    iniciarBuscaLugares(buscaLugares);
 
     // Camadas 3D (para clicar nos prédios)
     const camadas = map.getStyle().layers
