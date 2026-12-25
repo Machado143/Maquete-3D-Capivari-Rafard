@@ -173,8 +173,6 @@ tippecanoe -o rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplificat
 | `diagnostico.py` | Resumo de `export.geojson` | Este repositório |
 | `correcoes_altura.csv` | Correções de altura à mão | Edição manual |
 
-Arquivos sem referência no `index.html` (`lugares.geojson`, `santa_cruz.geojson`, `agua_santa_cruz.geojson`, `rios_area_osm.geojson`, `export.geojson`) não são carregados pelo site.
-
 Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 
 ## Limitações
