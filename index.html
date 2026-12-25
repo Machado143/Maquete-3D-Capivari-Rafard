@@ -302,6 +302,13 @@
 <script>
   const modoEditar = new URLSearchParams(location.search).get('editar') === '1';
 
+  function ligarRisco() {
+    const chk = document.getElementById('chk-risco');
+    if (chk.checked) return;
+    chk.checked = true;
+    chk.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
   // Centro aproximado de Capivari-SP: [longitude, latitude]
   const CENTRO = [-47.5069, -22.9953];
 
@@ -1079,6 +1086,7 @@
       return { top: 48, bottom: 48, left: 340, right: 48 };
     }
     function irParaSetor(feature) {
+      ligarRisco();
       girando = false;
       if (window.matchMedia('(max-width: 600px)').matches) {
         const painel = document.querySelector('.painel');
@@ -1127,9 +1135,13 @@
           paint: { 'line-color': '#c92a2a', 'line-width': 1.5 }
         }, antesRisco);
         popupRisco = new maplibregl.Popup({ offset: 16, maxWidth: '300px', closeOnClick: false });
+        document.getElementById('chk-risco').addEventListener('change', (e) => {
+          if (!e.target.checked && popupRisco) popupRisco.remove();
+        });
         const featuresRisco = dadosRisco.features || [];
         montarListaRisco(featuresRisco);
         document.getElementById('btn-risco-todas').addEventListener('click', () => {
+          ligarRisco();
           const bounds = boundsVariosRisco(featuresRisco);
           if (!bounds) return;
           girando = false;
