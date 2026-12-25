@@ -26,11 +26,11 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 | Camadas | Tema | Alterna claro e escuro |
 | Camadas | Relevo | Liga o relevo (desligado por padrão) |
 | Camadas | Prédios estimados | Liga e desliga os prédios |
-| Mostrar no mapa | Rios e água, Limites municipais, Lugares, Nomes do mapa base, Áreas verdes, Sombreado do relevo | Mostra ou oculta cada camada |
+| Mostrar no mapa | Rios e água, Limites municipais, Lugares, Nomes do mapa base, Áreas verdes, Risco de inundação (SGB 2018), Sombreado do relevo | Mostra ou oculta cada camada |
 | Lugares | Buscar por nome | Localiza um lugar cadastrado (ver abaixo) |
 | Prédios faltantes | Editar | Desenha prédios que não aparecem no mapa (ver abaixo) |
 
-Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha.
+Clicar em um prédio mostra seus dados na linha de informação. Clicar em um lugar mostra o nome dele na mesma linha. Clicar em um setor de risco de inundação mostra local, edificações e pessoas (estimativa de 2018).
 
 ## Busca de lugares
 
@@ -168,6 +168,7 @@ tippecanoe -o rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --simplificat
 | `rios.geojson` | Linhas de rios | Origem não documentada no repositório |
 | `agua_osm.geojson` | Água do OpenStreetMap | Overpass |
 | `lugares.json` | Lugares curados (busca e mapa) | Edição manual |
+| `risco_sgb.geojson` | Setores de risco de inundação (SGB/CPRM, 2018) | SGB/CPRM, setorização de risco |
 | `altura_capivari_rafard.tif` | Não usado pelo site; entrada de `processar_alturas.py` | Earth Engine (`earthengine/altura.js`) |
 | `processar_alturas.py` | Gera `predios_altura.geojson` | Este repositório |
 | `diagnostico.py` | Resumo de `export.geojson` | Este repositório |
@@ -184,6 +185,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - A altura máxima de 40 m é um limite arbitrário.
 - O relevo tem exagero vertical de 1,5×, para visualização. Não é escala vertical real.
 - O relevo depende de tiles externos e pode falhar.
+- Os setores de risco de inundação são dados de 2018 do SGB/CPRM e não representam a enchente de dezembro de 2026. O mapa é informativo e não é sistema de alerta; em emergência, ligue 199.
 
 ## Atribuição
 
@@ -192,6 +194,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 - Contornos complementares (quando usados): Microsoft Global ML Building Footprints (ODbL), combinados pela VIDA (Google-Microsoft Open Buildings).
 - Estilo e tiles vetoriais: [OpenFreeMap](https://openfreemap.org). Relevo: Terrain Tiles (AWS), base SRTM.
 - Limites municipais: IBGE.
+- Setores de risco de inundação: SGB/CPRM, setorização de risco, 2018.
 - Biblioteca de mapa: [MapLibre GL JS](https://maplibre.org); leitura de PMTiles: [PMTiles](https://github.com/protomaps/PMTiles).
 
 ## Licenças
