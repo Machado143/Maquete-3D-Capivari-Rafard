@@ -98,7 +98,7 @@
   (() => {
     const CHAVE = 'maquete-grupos-abertos';
     // true = aberto por padrão
-    const PADRAO = { 'g-risco': true, 'g-inundacoes': true, 'g-camera': false, 'g-camadas': false, 'g-mostrar': false, 'g-lugares': true, 'g-editar': modoEditar };
+    const PADRAO = { 'g-risco': true, 'g-inundacoes': true, 'g-vias': true, 'g-camera': false, 'g-camadas': false, 'g-mostrar': false, 'g-lugares': true, 'g-editar': modoEditar };
     document.getElementById('g-editar').closest('.grupo').hidden = !modoEditar;
     const estado = Object.assign({}, PADRAO);
     try { Object.assign(estado, JSON.parse(localStorage.getItem(CHAVE) || '{}')); }
@@ -722,6 +722,7 @@
     let popupRisco = null;
     let popupInundacao = null;
     let popupInundacaoStatus = null;
+    let fecharPopupVias = null;
     function aneisRisco(geom) {
       if (!geom) return [];
       if (geom.type === 'Polygon') return geom.coordinates;
@@ -780,6 +781,7 @@
         popupInundacao.remove();
         popupInundacaoStatus = null;
       }
+      if (fecharPopupVias) fecharPopupVias();
       const div = document.createElement('div');
       div.className = 'popup-risco-conteudo';
       const titulo = document.createElement('strong');
@@ -860,6 +862,7 @@
           if (!bounds) return;
           girando = false;
           if (popupRisco) popupRisco.remove();
+          if (fecharPopupVias) fecharPopupVias();
           if (popupInundacao) {
             popupInundacao.remove();
             popupInundacaoStatus = null;
@@ -1125,6 +1128,7 @@
     function abrirPopupInundacao(props, lngLat) {
       if (!popupInundacao) return;
       if (popupRisco) popupRisco.remove();
+      if (fecharPopupVias) fecharPopupVias();
       const p = props || {};
       const div = document.createElement('div');
       div.className = 'popup-inundacao-conteudo';
@@ -1487,6 +1491,27 @@
     document.getElementById('btn-tema').addEventListener('click', () =>
       aplicarTema(temaAtual === 'claro' ? 'escuro' : 'claro'));
     aplicarTema('claro');
+    window.dispatchEvent(new CustomEvent('maquete:camadas-prontas', {
+      detail: {
+        map,
+        fecharPopupsOutros: () => {
+          if (popupRisco) popupRisco.remove();
+          if (popupInundacao) {
+            popupInundacao.remove();
+            popupInundacaoStatus = null;
+          }
+        },
+        registrarFechadorPopup: (fn) => { fecharPopupVias = fn; },
+        obterModoEditar: () => editando,
+        pararGiro: () => { girando = false; },
+        recolherPainelMobile: () => {
+          if (window.matchMedia('(max-width: 600px)').matches) {
+            const painel = document.querySelector('.painel');
+            if (painel && !painel.classList.contains('recolhido')) document.getElementById('btn-recolher').click();
+          }
+        }
+      }
+    }));
   });
 
   // --- Caixas de seleção de camadas ---

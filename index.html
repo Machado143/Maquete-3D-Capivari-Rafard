@@ -60,6 +60,20 @@
     </div>
   </section>
 
+  <section class="grupo" aria-labelledby="g-vias">
+    <h2 id="g-vias">Ruas citadas (08/12/2026)</h2>
+    <div id="vias-aviso" class="vazio vias-aviso">Carregando ruas citadas...</div>
+    <div id="vias-erro" class="aviso" role="alert"></div>
+    <div class="lista">
+      <label class="chave"><input type="checkbox" id="chk-vias" checked> <span>Ruas com linha no mapa</span><span id="conta-vias" class="contagem" aria-hidden="true">—</span></label>
+      <ul id="lista-vias" class="resultados lista-vias" aria-label="Ruas citadas em 08/12/2026" hidden></ul>
+    </div>
+    <div class="especial legenda-vias">
+      <span class="swatch swatch-via-citada" aria-hidden="true"></span>
+      <span>Rua citada; trecho alagado não informado</span>
+    </div>
+  </section>
+
   <section class="grupo" aria-labelledby="g-camera">
     <h2 id="g-camera">Câmera</h2>
     <div class="grade">
@@ -150,5 +164,6 @@
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.0/dist/pmtiles.js"></script>
 <script src="js/app.js"></script>
+<script src="js/vias.js"></script>
 </body>
 </html>

@@ -131,6 +131,22 @@
   .popup-inundacao-conteudo strong { display: block; margin-bottom: 4px; }
   .popup-inundacao-aviso { margin-top: 8px; padding-top: 6px; border-top: 1px solid #dedcd4; font-size: 12px; color: #5b6468; }
   .popup-inundacao-aviso.pendente { color: #9a3412; font-weight: 600; }
+  .vias-aviso { margin-top: 0; margin-bottom: 6px; display: grid; gap: 2px; font-size: 12px; }
+  .lista-vias { max-height: 200px; }
+  .legenda-vias { margin-top: 8px; font-size: 12px; color: var(--tinta-2); }
+  .swatch-via-citada { width: 14px; height: 0; border-top: 2.5px dashed #6d28d9; border-radius: 0; background: transparent; }
+  .via-so-lista {
+    padding: 7px 10px; font-size: 13px; color: var(--tinta-2);
+    border: 1px dashed var(--linha); border-radius: 6px;
+  }
+  .via-so-lista .cat { color: var(--tinta-2); }
+  .vias-so-lista-titulo { margin-top: 6px; font-size: 11.5px; font-weight: 600; color: var(--tinta-2); }
+  .popup-via-conteudo { color: #1d2326; font-family: var(--sans); font-size: 13px; line-height: 1.4; }
+  .popup-via-conteudo strong { display: block; margin-bottom: 4px; }
+  .popup-via-ocorrencias { margin: 4px 0 6px; padding-left: 16px; display: grid; gap: 2px; }
+  .popup-via-fonte { font-size: 12px; color: #5b6468; }
+  .popup-via-fonte a { color: #17555a; }
+  .popup-via-aviso { margin-top: 8px; padding-top: 6px; border-top: 1px solid #dedcd4; font-size: 12px; color: #5b21b6; font-weight: 600; }
   .vazio { margin-top: 6px; font-size: 12.5px; color: var(--tinta-2); }
   .campo { display: grid; gap: 4px; margin-bottom: 10px; }
   .campo label { font-size: 12.5px; color: var(--tinta-2); }

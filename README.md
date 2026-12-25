@@ -38,6 +38,7 @@ Abra `http://localhost:8000`. Abrir o `index.html` com duplo clique não funcion
 |---|---|---|
 | Áreas de risco | Ver todas, lista de setores, Risco de inundação (SGB 2018) | Enquadra os 10 setores, leva até um setor e liga/desliga a camada |
 | Inundações observadas | Áreas verificadas, Relatos pendentes (não confirmados), listas de ocorrências | Liga/desliga cada camada, leva até a ocorrência e abre o popup |
+| Ruas citadas (08/12/2026) | Caixa de seleção, contador, aviso e lista | Liga/desliga linhas tracejadas de ruas citadas (relato não confirmado; trecho não informado) |
 | Câmera | Girar, Vista de cima, Vista inclinada, Área toda | Muda o ângulo e o enquadramento |
 | Camadas | Tema | Alterna claro e escuro |
 | Camadas | Relevo | Liga o relevo (desligado por padrão) |
@@ -253,6 +254,8 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 | `index.html` | Estrutura da página e carregamento de estilos, scripts e bibliotecas | Este repositório |
 | `css/estilo.css` | Estilos da interface | Extraído do `index.html` |
 | `js/app.js` | Lógica do mapa, camadas, busca, popups e editor | Extraído do `index.html` |
+| `js/vias.js` | Camada, lista, aviso e popup das ruas citadas (08/12/2026) | Este repositório |
+| `dados/mapa/vias_ocorrencias.geojson` | Geometrias das ruas citadas em 08/12/2026 (OpenStreetMap, ODbL) | `scripts/gerar_vias.py` |
 | `dados/mapa/predios.pmtiles` | Prédios com altura (obrigatório) | `tippecanoe` de `dados/fontes/predios_altura.geojson` |
 | `dados/mapa/predios_nomes.geojson` | Rótulos dos prédios com nome | `scripts/gerar_nomes.py` |
 | `dados/mapa/predios_manuais.geojson` | Prédios feitos no editor | Botão "Baixar GeoJSON" |
@@ -271,6 +274,10 @@ tippecanoe -o dados/mapa/rios_area.pmtiles -l rios_area -Z9 -z15 -y largura_m --
 | `scripts/processar_alturas.py` | Gera `dados/fontes/predios_altura.geojson` | Este repositório |
 | `scripts/diagnostico.py` | Resumo de `export.geojson` | Este repositório |
 | `dados/fontes/correcoes_altura.csv` | Correções de altura à mão | Edição manual |
+| `scripts/gerar_vias.py` | Gera `dados/mapa/vias_ocorrencias.geojson` e `dados/fontes/vias_nao_resolvidas.csv` via Overpass API | Este repositório |
+| `dados/fontes/apelidos_vias.csv` | Apelidos de correspondência exata no OSM para `scripts/gerar_vias.py` | Edição manual |
+| `dados/fontes/vias_nao_resolvidas.csv` | Itens da lista de 08/12/2026 não resolvidos | `scripts/gerar_vias.py` |
+| `tests/test_gerar_vias.py` | Testes de normalização, apelidos e agrupamento de vias | Este repositório |
 
 Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 
@@ -289,6 +296,7 @@ Os limites municipais vêm da API do IBGE, buscada ao carregar a página.
 ## Atribuição
 
 - Dados de prédios, ruas, áreas verdes, rios e estilo base: © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
+- Geometrias das ruas citadas (`dados/mapa/vias_ocorrencias.geojson`): © colaboradores do [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL), obtidas via Overpass API. A lista de ocorrências de 08/12/2026 é relato não confirmado, com trecho não informado.
 - Contornos e alturas estimadas: Google Open Buildings (contornos v3 e 2.5D Temporal).
 - Contornos complementares (quando usados): Microsoft Global ML Building Footprints (ODbL), combinados pela VIDA (Google-Microsoft Open Buildings).
 - Estilo e tiles vetoriais: [OpenFreeMap](https://openfreemap.org). Relevo: Terrain Tiles (AWS), base SRTM.

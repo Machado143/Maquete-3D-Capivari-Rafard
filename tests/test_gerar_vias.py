@@ -185,6 +185,14 @@ class TestNormalizacaoVias(unittest.TestCase):
         )
         self.assertEqual(
             classificar_extensao("Rua Bento Dias (Ponte do Posto Petronas)"),
+            "ponto_de_referencia",
+        )
+        self.assertEqual(
+            classificar_extensao("Rua X (SP-101)"),
+            "nao_informada",
+        )
+        self.assertEqual(
+            classificar_extensao("Rua da Ponte"),
             "nao_informada",
         )
 

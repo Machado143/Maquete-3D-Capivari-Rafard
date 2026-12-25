@@ -74,6 +74,7 @@ _PADRAO_TRECHO = re.compile(r"^\s*trecho\s+(?:d[aoe]s?\s+)?")
 _PADRAO_ALTURA = re.compile(r"(?:[,;\-–—]\s*|\s+)altura\s+d[aoe]s?\b.*$")
 _PADRAO_NAO_ALFANUM = re.compile(r"[^a-z0-9]+")
 _PADRAO_PALAVRA_ALTURA = re.compile(r"\baltura\b")
+_PADRAO_PALAVRA_PONTE = re.compile(r"\bponte\b")
 _PADRAO_PALAVRA_TRECHO = re.compile(r"\btrecho\b")
 
 _TIPOS_VIA_REGEX = r"(?:rua|avenida|av|alameda|travessa|praca|pca|rodovia|estrada)"
@@ -120,6 +121,11 @@ def classificar_extensao(texto):
         return "nao_informada"
     limpo = remover_acentos(texto).lower()
     if _PADRAO_PALAVRA_ALTURA.search(limpo):
+        return "ponto_de_referencia"
+    if any(
+        _PADRAO_PALAVRA_PONTE.search(trecho)
+        for trecho in _PADRAO_PARENTESES.findall(limpo)
+    ):
         return "ponto_de_referencia"
     if _PADRAO_PALAVRA_TRECHO.search(limpo):
         return "trecho_nao_delimitado"
