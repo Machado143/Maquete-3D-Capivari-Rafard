@@ -905,6 +905,9 @@
       const pessoas = document.createElement('div');
       pessoas.textContent = 'Pessoas: ' + props.pessoas + ' (estimativa de 2018)';
       div.appendChild(pessoas);
+      const fonte = document.createElement('div');
+      fonte.textContent = 'Fonte: SGB, 2018. Não indica enchente atual.';
+      div.appendChild(fonte);
       popupRisco.setLngLat(lngLat).setDOMContent(div).addTo(map);
     }
     function paddingRisco() {
@@ -1488,9 +1491,26 @@
         texto: '#9aa7b6', halo: '#12161b', mascara: '#000000', mascaraOp: 0.65,
         sombra: '#000000', luz: { intensity: 0.3, position: [1.15, 210, 40] },
         predios: ['interpolate', ['linear'], ['get', 'altura'],
-          3, '#3d8c87', 4.5, '#5aa9a1', 5.5, '#7fc2b8', 6.5, '#a6d9cf', 10, '#cdeee6', 16, '#f2fbf8']
+          3, '#347a76', 4.5, '#4b918a', 5.5, '#69a89f', 6.5, '#88bdb4', 10, '#a9d0c7', 16, '#c6ded6']
       }
     };
+    const camadasEstilo = map.getStyle().layers;
+    const indiceRisco = camadasEstilo.findIndex(l => l.id === 'risco-line');
+    const depoisLinhaRisco = indiceRisco >= 0 ? (camadasEstilo[indiceRisco + 1] || {}).id : undefined;
+    const iconesOriginais = new Map();
+    function reduzirIcone(valor, fator) {
+      if (typeof valor === 'number') return valor * fator;
+      if (valor && !Array.isArray(valor) && Array.isArray(valor.stops)) {
+        return { ...valor, stops: valor.stops.map(([z, v]) => [z, v * fator]) };
+      }
+      if (Array.isArray(valor) && valor[0] === 'interpolate') {
+        return valor.map((v, i) => i >= 4 && i % 2 === 0 ? reduzirIcone(v, fator) : v);
+      }
+      if (Array.isArray(valor) && valor[0] === 'step') {
+        return valor.map((v, i) => i >= 2 && i % 2 === 0 ? reduzirIcone(v, fator) : v);
+      }
+      return ['*', valor, fator];
+    }
     const NOSSAS = ['predios-realce', 'areas-verdes', 'risco-fill', 'risco-line', 'inundacoes-verificadas-fill', 'inundacoes-verificadas-line', 'inundacoes-pendentes-fill', 'inundacoes-pendentes-line', 'limite-mascara', 'limite-linha', 'sombreado', 'rios-corrego', 'rios-area', 'agua-osm', 'predios-altura', 'manuais', 'rascunho-linha', 'rascunho-ponto', 'lugares-ponto', 'lugares-rotulo'];
     // --- Ruas: hierarquia por classe (OpenMapTiles: motorway, trunk, primary, ...) ---
     // Larguras em px nos zooms 11, 14, 16 e 18
@@ -1535,9 +1555,30 @@
       temaAtual = nome;
       const T = TEMAS[nome];
       const set = (id, tipo, prop, val) => { try { map.setPaintProperty(id, prop, val); } catch (e) {} };
+      map.getStyle().layers.filter(l => l.id === 'risco-line').forEach(l => {
+        set(l.id, l.type, 'line-color', nome === 'escuro' ? '#ff6666' : '#c92a2a');
+        set(l.id, l.type, 'line-width', nome === 'escuro' ? 3.5 : 2.25);
+        if (nome === 'escuro') map.moveLayer(l.id);
+        else map.moveLayer(l.id, depoisLinhaRisco);
+      });
       const ocultadas = [];
       map.getStyle().layers.forEach(l => {
         if (NOSSAS.includes(l.id)) return;
+        if (l.type === 'symbol' && l['source-layer'] === 'poi' && (l.layout || {})['icon-image']) {
+          if (!iconesOriginais.has(l.id)) {
+            iconesOriginais.set(l.id, {
+              tamanho: map.getLayoutProperty(l.id, 'icon-size'),
+              opacidade: map.getPaintProperty(l.id, 'icon-opacity')
+            });
+          }
+          const original = iconesOriginais.get(l.id);
+          try {
+            map.setLayoutProperty(l.id, 'icon-size', nome === 'escuro'
+              ? reduzirIcone(original.tamanho ?? 1, 0.75) : (original.tamanho ?? null));
+            set(l.id, l.type, 'icon-opacity', nome === 'escuro'
+              ? reduzirIcone(original.opacidade ?? 1, 0.55) : (original.opacidade ?? null));
+          } catch (erro) { console.warn('Falha ao ajustar ícone de lugar:', l.id, erro); }
+        }
         const id = l.id.toLowerCase();
         const agua = id.includes('water');
         if (l.type === 'background') set(l.id, l.type, 'background-color', T.fundo);
