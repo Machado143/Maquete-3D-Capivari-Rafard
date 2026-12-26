@@ -33,7 +33,93 @@
     [CENTRO[0] + MARGEM_FALLBACK, CENTRO[1] + MARGEM_FALLBACK]
   ];
 
-  maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile);
+  const protocoloPmtiles = new pmtiles.Protocol();
+  maplibregl.addProtocol('pmtiles', protocoloPmtiles.tile);
+
+  // O mesmo endereço serve para a fonte em memória e para o fallback por Range.
+  const ARQUIVO_PREDIOS = 'dados/mapa/predios.pmtiles';
+  const telaCarga = document.createElement('div');
+  telaCarga.id = 'carregamento-mapa';
+  telaCarga.setAttribute('role', 'status');
+  telaCarga.setAttribute('aria-live', 'polite');
+  telaCarga.style.cssText = 'position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--papel,#f2f1ed);color:var(--tinta,#1d2326);padding:20px;box-sizing:border-box';
+  const caixaCarga = document.createElement('div');
+  caixaCarga.style.cssText = 'width:min(320px,100%);text-align:center;font:16px system-ui,sans-serif';
+  const textoCarga = document.createElement('p');
+  textoCarga.textContent = 'Carregando o mapa…';
+  const progressoCarga = document.createElement('progress');
+  progressoCarga.max = 100;
+  progressoCarga.setAttribute('aria-label', 'Carregamento do mapa');
+  progressoCarga.style.cssText = 'width:100%;accent-color:#17555a';
+  caixaCarga.append(textoCarga, progressoCarga);
+  telaCarga.appendChild(caixaCarga);
+  document.body.appendChild(telaCarga);
+  function esconderCarga() {
+    clearTimeout(limiteTelaCarga);
+    telaCarga.remove();
+  }
+  // Se o mapa base não terminar de carregar, a tela nunca bloqueia a página.
+  const limiteTelaCarga = setTimeout(esconderCarga, 30000);
+
+  class FontePrediosMemoria {
+    constructor(dados) { this.dados = dados; }
+    getKey() { return ARQUIVO_PREDIOS; }
+    async getBytes(offset, length) {
+      return { data: this.dados.slice(offset, offset + length) };
+    }
+  }
+
+  async function baixarPrediosEmMemoria() {
+    const controle = new AbortController();
+    const limite = setTimeout(() => {
+      controle.abort();
+      esconderCarga();
+    }, 15000);
+    try {
+      const resposta = await fetch(ARQUIVO_PREDIOS, { signal: controle.signal });
+      if (!resposta.ok || resposta.status !== 200) throw new Error('HTTP ' + resposta.status);
+      const total = Number(resposta.headers.get('Content-Length')) || 0;
+      const partes = [];
+      let recebido = 0;
+      if (resposta.body && resposta.body.getReader) {
+        const leitor = resposta.body.getReader();
+        while (true) {
+          const { done, value } = await leitor.read();
+          if (done) break;
+          partes.push(value);
+          recebido += value.byteLength;
+          if (total > 0) {
+            const percentual = Math.min(100, Math.floor(recebido * 100 / total));
+            progressoCarga.value = percentual;
+            textoCarga.textContent = 'Carregando prédios… ' + percentual + '%';
+          }
+        }
+      } else {
+        const parte = new Uint8Array(await resposta.arrayBuffer());
+        partes.push(parte);
+        recebido = parte.byteLength;
+      }
+      const dados = new Uint8Array(recebido);
+      let posicao = 0;
+      for (const parte of partes) {
+        dados.set(parte, posicao);
+        posicao += parte.byteLength;
+      }
+      const arquivo = new pmtiles.PMTiles(new FontePrediosMemoria(dados.buffer));
+      await arquivo.getHeader();
+      if (controle.signal.aborted) throw new Error('Tempo esgotado');
+      protocoloPmtiles.add(arquivo);
+      progressoCarga.value = 100;
+      textoCarga.textContent = 'Preparando o mapa…';
+      progressoCarga.removeAttribute('value');
+    } catch (erro) {
+      console.warn('Download dos prédios indisponível. Usando HTTP Range:', erro);
+      esconderCarga();
+    } finally {
+      clearTimeout(limite);
+    }
+  }
+  const prediosPreparados = baixarPrediosEmMemoria();
 
   const map = new maplibregl.Map({
     container: 'map',
@@ -56,6 +142,15 @@
     customAttribution: ['Prédios: Google Open Buildings, Microsoft, OpenStreetMap', 'Limites: IBGE']
   }), 'bottom-right');
   map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+  // O MapLibre empilha a legenda acima da escala e da atribuição.
+  const legendaAltura = document.getElementById('legenda-altura');
+  map.addControl({
+    onAdd() {
+      legendaAltura.hidden = false;
+      return legendaAltura;
+    },
+    onRemove() { legendaAltura.remove(); }
+  }, 'bottom-right');
 
   // --- Painel recolhível (lembra a escolha; em tela estreita começa recolhido) ---
   (() => {
@@ -599,12 +694,29 @@
     map.addLayer({ id: 'sombreado', type: 'hillshade', source: 'dem',
       layout: { visibility: 'none' },
       paint: { 'hillshade-exaggeration': 0.4 } }, rot ? rot.id : undefined);
-    let relevo = false;
-    const btnRelevo = document.getElementById('btn-relevo');
-    btnRelevo.addEventListener('click', () => {
-      relevo = !relevo;
+    const chkRelevo = document.getElementById('chk-relevo');
+    // Só esta chave registra uma escolha explícita. O padrão antigo não conta.
+    const CHAVE_RELEVO = 'maquete-relevo-escolha';
+    let relevo = true;
+    try { relevo = localStorage.getItem(CHAVE_RELEVO) !== 'desligado'; }
+    catch (erro) { console.warn('Preferência de relevo não lida:', erro); }
+    function aplicarRelevo() {
       map.setTerrain(relevo ? { source: 'dem', exaggeration: EXAGERO } : null);
-      btnRelevo.textContent = 'Relevo: ' + (relevo ? 'ligado' : 'desligado');
+      chkRelevo.checked = relevo;
+    }
+    aplicarRelevo();
+    map.on('error', evento => {
+      if (evento.sourceId !== 'dem' || !relevo) return;
+      console.warn('Relevo indisponível. Abrindo o mapa sem relevo:', evento.error);
+      relevo = false;
+      aplicarRelevo();
+      esconderCarga();
+    });
+    chkRelevo.addEventListener('change', () => {
+      relevo = chkRelevo.checked;
+      aplicarRelevo();
+      try { localStorage.setItem(CHAVE_RELEVO, relevo ? 'ligado' : 'desligado'); }
+      catch (erro) { console.warn('Preferência de relevo não salva:', erro); }
     });
 
     let ok = [];
@@ -844,11 +956,12 @@
         const antesRisco = rotuloRisco ? rotuloRisco.id : undefined;
         map.addLayer({
           id: 'risco-fill', type: 'fill', source: 'risco-sgb',
-          paint: { 'fill-color': '#ff5722', 'fill-opacity': 0.28 }
+          paint: { 'fill-color': '#ff5722', 'fill-opacity': 0.4 }
         }, antesRisco);
         map.addLayer({
           id: 'risco-line', type: 'line', source: 'risco-sgb',
-          paint: { 'line-color': '#c92a2a', 'line-width': 1.5 }
+          paint: { 'line-color': '#c92a2a', 'line-width': 2.25, 'line-opacity': 1,
+            'line-dasharray': [3, 2] }
         }, antesRisco);
         popupRisco = new maplibregl.Popup({ offset: 16, maxWidth: '300px', closeOnClick: false });
         document.getElementById('chk-risco').addEventListener('change', (e) => {
@@ -881,6 +994,7 @@
     let camadaPropria = false;
     let prediosNomes = null;
     try {
+      await prediosPreparados;
       map.addSource('predios-altura', { type: 'vector', url: 'pmtiles://dados/mapa/predios.pmtiles' });
       const rotuloBase = map.getStyle().layers.find(l => l.type === 'symbol');
       map.addLayer({
@@ -900,17 +1014,17 @@
       } catch (err) {
         console.error('Falha ao carregar dados/mapa/predios_nomes.geojson:', err);
       }
-      const btn = document.getElementById('btn-est');
+      const btn = document.getElementById('chk-est');
       btn.disabled = false;
-      btn.addEventListener('click', () => {
-        camadaPropria = !camadaPropria;
+      btn.addEventListener('change', () => {
+        camadaPropria = btn.checked;
         map.setLayoutProperty('predios-altura', 'visibility', camadaPropria ? 'visible' : 'none');
         if (map.getLayer('predios-realce')) map.setLayoutProperty('predios-realce', 'visibility', camadaPropria ? 'visible' : 'none');
         map.getStyle().layers.filter(l => l.type === 'fill-extrusion' && l.id !== 'predios-altura' && l.id !== 'predios-realce' && l.id !== 'manuais')
           .forEach(l => map.setLayoutProperty(l.id, 'visibility', camadaPropria ? 'none' : 'visible'));
-        btn.textContent = 'Prédios estimados: ' + (camadaPropria ? 'ligado' : 'desligado');
       });
-      btn.click(); // ligado por padrão
+      btn.checked = true; // ligado por padrão
+      btn.dispatchEvent(new Event('change'));
       map.on('click', 'predios-altura', (e) => {
         if (editando) return;
         const p = e.features[0].properties;
@@ -1352,6 +1466,12 @@
       });
     }
     await carregarInundacoes();
+    if (map.getLayer('predios-altura')) {
+      map.once('idle', esconderCarga);
+      map.triggerRepaint();
+    } else {
+      esconderCarga();
+    }
 
     // --- Temas: base do mapa em tons neutros (maquete) ---
     const TEMAS = {
@@ -1409,7 +1529,8 @@
       return ['match', ['get', 'class'], ...casos, c._padrao];
     }
 
-    let temaAtual = 'claro';
+    const CHAVE_TEMA = 'maquete-tema-escolha';
+    let temaAtual = document.documentElement.dataset.tema === 'claro' ? 'claro' : 'escuro';
     function aplicarTema(nome) {
       temaAtual = nome;
       const T = TEMAS[nome];
@@ -1497,12 +1618,16 @@
         linha.append(cor, texto);
         caixaEsp.appendChild(linha);
       });
-      document.getElementById('btn-tema').textContent = 'Tema: ' + nome;
+      document.getElementById('chk-tema').checked = nome === 'escuro';
+      document.documentElement.dataset.tema = nome;
       document.body.classList.toggle('escuro', nome === 'escuro');
     }
-    document.getElementById('btn-tema').addEventListener('click', () =>
-      aplicarTema(temaAtual === 'claro' ? 'escuro' : 'claro'));
-    aplicarTema('claro');
+    document.getElementById('chk-tema').addEventListener('change', (evento) => {
+      aplicarTema(evento.target.checked ? 'escuro' : 'claro');
+      try { localStorage.setItem(CHAVE_TEMA, temaAtual); }
+      catch (erro) { console.warn('Preferência de tema não salva:', erro); }
+    });
+    aplicarTema(temaAtual);
     window.dispatchEvent(new CustomEvent('maquete:camadas-prontas', {
       detail: {
         map,

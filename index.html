@@ -3,6 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Apenas escolhas feitas no botão são salvas nesta chave.
+  let temaInicial = 'escuro';
+  try {
+    if (localStorage.getItem('maquete-tema-escolha') === 'claro') temaInicial = 'claro';
+  } catch (erro) {}
+  document.documentElement.dataset.tema = temaInicial;
+</script>
+<style>
+  html[data-tema="escuro"] { background: #0f1417; color-scheme: dark; }
+  html[data-tema="claro"] { background: #f2f1ed; color-scheme: light; }
+</style>
 <title>Enchentes em Capivari — Maquete 3D de Capivari e Rafard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,7 +22,10 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
+<body class="escuro">
+<script>
+  document.body.classList.toggle('escuro', document.documentElement.dataset.tema !== 'claro');
+</script>
 <div id="map"></div>
 <div class="painel" role="region" aria-label="Controles do mapa">
   <header class="cabecalho">
@@ -31,8 +46,8 @@
     </div>
     <ul id="lista-risco" class="resultados lista-risco" aria-label="Setores de risco de inundação" hidden></ul>
     <div class="especial legenda-risco">
-      <span class="swatch" style="background:#c92a2a"></span>
-      <span>Risco alto de inundação (SGB, 2018)</span>
+      <span class="swatch swatch-risco" aria-hidden="true"></span>
+      <span>Risco alto de inundação (SGB 2018, histórico)</span>
     </div>
   </section>
 
@@ -87,9 +102,9 @@
   <section class="grupo" aria-labelledby="g-camadas">
     <h2 id="g-camadas">Camadas</h2>
     <div class="lista">
-      <button id="btn-tema">Tema: claro</button>
-      <button id="btn-relevo">Relevo: desligado</button>
-      <button id="btn-est" disabled>Prédios estimados: desligado</button>
+      <label class="chave"><input type="checkbox" id="chk-tema" checked> Tema escuro</label>
+      <label class="chave"><input type="checkbox" id="chk-relevo" checked> Relevo</label>
+      <label class="chave"><input type="checkbox" id="chk-est" disabled> Prédios estimados</label>
     </div>
   </section>
 
@@ -146,10 +161,7 @@
   </section>
 
   <section class="grupo grupo-legenda" aria-labelledby="g-legenda">
-    <h2 id="g-legenda" class="legenda-titulo">Altura dos prédios</h2>
-    <div id="legenda-barra"></div>
-    <div id="legenda-escala" class="legenda-escala"></div>
-    <div class="legenda-titulo legenda-uso" style="margin-top:12px">Prédios com uso identificado</div>
+    <h2 id="g-legenda" class="legenda-titulo legenda-uso">Prédios com uso identificado</h2>
     <div id="legenda-especiais" class="especiais"></div>
   </section>
 
@@ -160,6 +172,12 @@
     <div id="coord"></div>
   </div>
 </div>
+
+<aside id="legenda-altura" class="maplibregl-ctrl legenda-altura" aria-labelledby="titulo-altura" hidden>
+  <h2 id="titulo-altura" class="legenda-titulo">Altura dos prédios</h2>
+  <div id="legenda-barra" aria-hidden="true"></div>
+  <div id="legenda-escala" class="legenda-escala"></div>
+</aside>
 
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pmtiles@3.2.0/dist/pmtiles.js"></script>
