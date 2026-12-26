@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -c \"import os,runpy,subprocess; os.chdir(subprocess.check_output(['git','rev-parse','--show-toplevel'],text=True).strip()); runpy.run_path('.codex/hooks/testar.py',run_name='__main__')\""
+          }
+        ]
+      }
+    ]
+  }
+}

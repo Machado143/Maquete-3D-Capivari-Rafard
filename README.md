@@ -214,7 +214,7 @@ Salve como `dados/brutos/export.geojson` (prédios) e `dados/brutos/ruas.geojson
 out body geom;
 ```
 
-Salve como `dados/mapa/areas_verdes.geojson` e gere o PMTiles (passo 4).
+Gere `dados/mapa/areas_verdes.geojson` com a consulta acima antes de executar o tippecanoe (passo 4).
 
 ### 3. Processar as alturas
 
@@ -295,7 +295,7 @@ Os limites municipais vêm de `dados/mapa/limites.geojson`, gerado por `scripts/
 
 ## Limitações
 
-- A altura vem de um raster de resolução efetiva de 4 m. Validação contra 17 prédios com altura no OSM: erro absoluto médio de 2,4 m. Amostra pequena e enviesada (8 dos 17 são currais).
+- A altura vem de um raster de resolução efetiva de 4 m. Validação contra 43 prédios com altura no OSM: erro absoluto médio de 3,5 m.
 - Os contornos vêm de detecção por satélite. Prédios colados podem virar um só, alguns podem faltar e há falsos positivos, principalmente na faixa de confiança 0,5 a 0,7.
 - Os dados da Microsoft no Earth Engine são de 2022. Loteamentos mais recentes não aparecem nessa fonte.
 - A largura das ruas no recorte é uma premissa, não medida.
